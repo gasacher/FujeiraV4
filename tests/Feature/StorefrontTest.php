@@ -115,12 +115,15 @@ class StorefrontTest extends TestCase
         $this->get('/producto/FU-NOV-04')
             ->assertOk()
             ->assertSee('$70.000')
-            ->assertSee('Calidad G5');
+            ->assertSee('Composición')
+            ->assertSee('Calidad G5')
+            ->assertDontSee('100% algodón');
 
         $this->get('/producto/FU-NOV-03')
             ->assertOk()
             ->assertSee('$70.000')
-            ->assertSee('Calidad G5');
+            ->assertSee('Calidad G5')
+            ->assertDontSee('100% algodón');
 
         $this->get('/')
             ->assertOk()

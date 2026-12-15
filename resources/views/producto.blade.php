@@ -108,10 +108,7 @@
             <div class="product-material-callout__icon" aria-hidden="true"><i class="bi bi-droplet"></i></div>
             <div class="product-material-callout__body">
               <span class="product-material-callout__label">Composición</span>
-              <p class="product-material-callout__value">100% algodón</p>
-              @if ($producto->calidad)
-                <p class="product-material-callout__value">Calidad {{ $producto->calidad }}</p>
-              @endif
+              <p class="product-material-callout__value">{{ $producto->calidad ? 'Calidad '.$producto->calidad : '100% algodón' }}</p>
             </div>
           </div>
         @endunless
