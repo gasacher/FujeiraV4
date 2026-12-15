@@ -42,6 +42,8 @@ class StorefrontTest extends TestCase
             ->assertSee('48 cm ancho × 70 cm largo')
             ->assertSee('¿No ves tu talle disponible?')
             ->assertSee('También te puede interesar')
+            ->assertSee('catalog-product-card', false)
+            ->assertDontSee('related-card', false)
             ->assertSee('mainProductImg', false)
             ->assertSee('data-full', false)
             ->assertSee('property="og:image"', false)
@@ -69,12 +71,93 @@ class StorefrontTest extends TestCase
             ->assertSee('id="searchInput"', false);
     }
 
+    public function test_novedades_is_its_own_shelf_in_the_catalog(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('id="novedades"', false)
+            ->assertSee('id="buscador"', false)
+            ->assertSee('Buscá en todo el catálogo')
+            ->assertSee('>Buscar<', false)
+            ->assertSee('Manchester City – Retro 90s Brother')
+            ->assertSee('Ver novedades');
+
+        $inicio = $this->get('/')->getContent();
+        $this->assertLessThan(strpos($inicio, 'id="novedades"'), strpos($inicio, 'id="buscador"'));
+        $this->assertLessThan(strpos($inicio, 'Ver novedades'), strpos($inicio, 'id="buscador"'));
+
+        $this->get('/catalogo?categoria=Fujeira%20Retro%20Series')
+            ->assertOk()
+            ->assertDontSee('Manchester City')
+            ->assertDontSee('Sin permiso');
+
+        $this->get('/producto/FU-PREV-SP1')->assertNotFound();
+
+        $this->get('/catalogo?categoria=novedades')
+            ->assertOk()
+            ->assertSee('Manchester City – Retro 90s Brother')
+            ->assertSee('Palmeiras – Retro 90s Parmalat')
+            ->assertSee('FC St. Pauli – Brown & White')
+            ->assertSee('Argentina – Tres Estrellas')
+            ->assertSee('Nigeria – Retro 90s Super Eagles')
+            ->assertSee('Manchester United – Retro Paint')
+            ->assertDontSee('Todavía no hay novedades.')
+            ->assertDontSee('Los diablos rojos')
+            ->assertDontSee('Román');
+
+        $this->get('/producto/FU-NOV-01')
+            ->assertOk()
+            ->assertSee('Novedad')
+            ->assertSee('Una joya de los noventa')
+            ->assertSee('cultura de Manchester en una sola prenda')
+            ->assertSee('$60.000')
+            ->assertDontSee('$52.500')
+            ->assertSee('Rebajado')
+            ->assertSee('Novedad')
+            ->assertSee('value="L"', false)
+            ->assertDontSee('value="S"', false)
+            ->assertDontSee('value="XL"', false)
+            ->assertDontSee('100% algodón');
+
+        $this->get('/producto/FU-01')
+            ->assertOk()
+            ->assertSee('Rebajado')
+            ->assertSee('$30.000')
+            ->assertDontSee('$40.000');
+
+        $this->get('/producto/FU-NOV-04')
+            ->assertOk()
+            ->assertSee('$70.000')
+            ->assertSee('Composición')
+            ->assertSee('Calidad G5')
+            ->assertDontSee('100% algodón');
+
+        $this->get('/producto/FU-NOV-03')
+            ->assertOk()
+            ->assertSee('$70.000')
+            ->assertSee('Calidad G5')
+            ->assertDontSee('100% algodón');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Descuento del 25% en toda la web')
+            ->assertSee('MANCHESTER')
+            ->assertSee('PALMEIRAS')
+            ->assertSee('NIGERIA')
+            ->assertSee('manchester_city01', false);
+    }
+
     public function test_catalog_search_filters_on_the_server(): void
     {
         $this->get('/catalogo?q=Dinho')
             ->assertOk()
             ->assertSee('Dinho')
             ->assertDontSee('Román');
+
+        $this->get('/catalogo?categoria=cuadros&q=Manchester')
+            ->assertOk()
+            ->assertSee('Manchester City – Retro 90s Brother')
+            ->assertDontSee('Román · DEC-CUA-02');
     }
 
     public function test_faqs_expose_faqpage_schema(): void

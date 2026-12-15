@@ -1,7 +1,7 @@
 @extends('layouts.store')
 
 @section('title', $producto->nombreVisible().' | FUJEIRA')
-@section('description', $producto->nombreVisible().'. '.$producto->descripcionPublica().' $'.number_format($producto->precio, 0, ',', '.').' ARS.')
+@section('description', $producto->nombreVisible().'. '.preg_replace('/\s+/u', ' ', $producto->descripcionPublica()).' $'.number_format($producto->precio, 0, ',', '.').' ARS.')
 @section('canonical', \App\Support\Site::url('/producto/'.$producto->codigo))
 @section('og-type', 'product')
 @section('og-image', $producto->fotoAbsoluta())
@@ -52,9 +52,17 @@
       <div class="col-md-6">
         <div class="product-gallery">
           <div class="product-gallery__hero">
-            @if ($producto->preventa)
-              <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
-            @endif
+            <span class="catalog-card__badges">
+              @if ($producto->preventa)
+                <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
+              @endif
+              @if ($producto->novedad)
+                <span class="catalog-card__badge catalog-card__badge--novedad">Novedad</span>
+              @endif
+              @if ($producto->rebajado())
+                <span class="catalog-card__badge catalog-card__badge--rebaja">Rebajado</span>
+              @endif
+            </span>
             <img id="mainProductImg" src="{{ $producto->fotoPublica() }}" alt="{{ $producto->nombreVisible() }}" class="product-main-img" width="800" height="1000" fetchpriority="high" decoding="async">
           </div>
           @if (count($producto->fotos) > 1)
@@ -71,7 +79,12 @@
       <div class="col-md-6 text-light">
         <p class="catalog-product-category">{{ $producto->categoria }}</p>
         <h1 class="product-title">{{ $producto->nombreVisible() }}</h1>
-        <p class="price-text">${{ number_format($producto->precio, 0, ',', '.') }}</p>
+        <p class="price-text">
+          @if ($producto->precioAnterior)
+            <span class="catalog-price__before">${{ number_format($producto->precioAnterior, 0, ',', '.') }}</span>
+          @endif
+          ${{ number_format($producto->precio, 0, ',', '.') }}
+        </p>
         <p class="product-code">Código {{ $producto->codigo }}</p>
 
         @if ($producto->descripcionEsIdentidadRetro())
@@ -81,15 +94,21 @@
             <p class="product-desc__tagline">El apodo. La fecha. La mística que nunca se estampó.</p>
           </div>
         @else
-          <p class="product-desc">{{ $producto->descripcionPublica() }}</p>
+          <div class="product-desc">
+            @foreach (preg_split('/\R\s*\R/u', trim($producto->descripcionPublica())) as $parrafo)
+              @if (trim($parrafo) !== '')
+                <p>{{ trim($parrafo) }}</p>
+              @endif
+            @endforeach
+          </div>
         @endif
 
-        @unless ($producto->esCuadro())
+        @unless ($producto->esCuadro() || ($producto->novedad && ! $producto->calidad))
           <div class="product-material-callout" role="note" aria-label="Composición de la prenda">
             <div class="product-material-callout__icon" aria-hidden="true"><i class="bi bi-droplet"></i></div>
             <div class="product-material-callout__body">
               <span class="product-material-callout__label">Composición</span>
-              <p class="product-material-callout__value">100% algodón</p>
+              <p class="product-material-callout__value">{{ $producto->calidad ? 'Calidad '.$producto->calidad : '100% algodón' }}</p>
             </div>
           </div>
         @endunless
@@ -102,12 +121,21 @@
         @elseif ($producto->esRemera())
           <div class="mt-3">
             <p class="fw-bold mb-1">Guía de talles</p>
+            @php
+              $guiaTalles = [
+                'S' => '48 cm ancho × 70 cm largo',
+                'M' => '50 cm ancho × 73 cm largo',
+                'L' => '54 cm ancho × 76 cm largo',
+                'XL' => '56 cm ancho × 79 cm largo',
+                'XXL' => '58 cm ancho × 82 cm largo',
+              ];
+            @endphp
             <ul class="small ps-3 mb-2">
-              <li>S: 48 cm ancho × 70 cm largo</li>
-              <li>M: 50 cm ancho × 73 cm largo</li>
-              <li>L: 54 cm ancho × 76 cm largo</li>
-              <li>XL: 56 cm ancho × 79 cm largo</li>
-              <li>XXL: 58 cm ancho × 82 cm largo</li>
+              @foreach ($producto->talles as $talle)
+                @if (isset($guiaTalles[$talle]))
+                  <li>{{ $talle }}: {{ $guiaTalles[$talle] }}</li>
+                @endif
+              @endforeach
             </ul>
             <p class="small mb-0">Calce clásico. Tomá una remera que te quede bien y comparala con estas medidas.</p>
           </div>
@@ -156,12 +184,7 @@
       <h2 class="text-light mb-3">También te puede interesar</h2>
       <div class="row g-4">
         @forelse ($relacionados as $relacionado)
-          <div class="col-6 col-md-3">
-            <a href="{{ route('producto.show', $relacionado->codigo) }}" class="related-card">
-              <img src="{{ $relacionado->fotoPublica() }}" class="related-img" alt="{{ $relacionado->nombreVisible() }}" width="600" height="750" loading="lazy" decoding="async">
-              <p class="related-name">{{ $relacionado->nombreVisible() }}</p>
-            </a>
-          </div>
+          <div class="col-6 col-md-3">@include('partials.product-card', ['producto' => $relacionado])</div>
         @empty
           <p class="text-light">No hay productos relacionados.</p>
         @endforelse

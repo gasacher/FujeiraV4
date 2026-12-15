@@ -3,57 +3,60 @@
 @section('title', 'FUJEIRA | Remeras de diseño propio, cuadros y arte futbolero')
 @section('description', 'FUJEIRA: remeras de diseño propio de Fujeira Retro Series y cuadros de arte futbolero. Edición limitada, con envío que se confirma por WhatsApp.')
 @section('canonical', \App\Support\Site::url('/'))
-@section('og-image', \App\Support\Site::imageAbsolute('assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png'))
+@section('og-image', \App\Support\Site::imageAbsolute('assets/catalogo/novedades/manchester_city/manchester_city01.jpg'))
 @section('body-class', 'home-page')
 
 @push('head')
   <link rel="preload" as="image" href="{{ \App\Support\Site::image('assets/img/Logolima_transparente.png') }}">
-  <link rel="preload" as="image" href="{{ \App\Support\Site::image('assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png') }}" fetchpriority="high">
+  <link rel="preload" as="image" href="{{ \App\Support\Site::image('assets/catalogo/novedades/manchester_city/manchester_city01.jpg') }}" fetchpriority="high">
 @endpush
 
 @section('content')
 @php
   $slides = [
     [
-      'modifier' => 'diablos',
-      'codigo' => 'FU-01',
-      'tag' => 'Nueva colección',
-      'title' => 'LOS<br><span>DIABLOS</span><br>ROJOS',
-      'desc' => 'Rey de Copas desde 1905. Edición limitada disponible.',
-      'feature' => 'assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png',
-      'featureAlt' => 'Remera Fujeira Retro Series Diablos Rojos',
-      'left' => 'assets/catalogo/retro_series/los xeneixes/boca01.png',
-      'leftAlt' => 'Remera Fujeira Retro Series Los Xeneixes',
-      'right' => 'assets/catalogo/retro_series/cuervos/cuervos01.png',
-      'rightAlt' => 'Remera Fujeira Retro Series Cuervos',
+      'modifier' => 'city',
+      'codigo' => 'FU-NOV-01',
+      'tag' => 'Novedades',
+      'title' => 'MANCHESTER<br><span>CITY</span>',
+      'subtitle' => 'Novedades',
+      'desc' => 'Celeste clásico, cuello polo y el sponsor Brother.',
+      'feature' => 'assets/catalogo/novedades/manchester_city/manchester_city01.jpg',
+      'featureAlt' => 'Manchester City – Retro 90s Brother',
+      'left' => 'assets/catalogo/novedades/palmeiras/palmeiras01.jpg',
+      'leftAlt' => 'Palmeiras – Retro 90s Parmalat',
+      'right' => 'assets/catalogo/novedades/nigeria/nigeria01.jpg',
+      'rightAlt' => 'Nigeria – Retro 90s Super Eagles',
       'eager' => true,
     ],
     [
-      'modifier' => 'xeneizes',
-      'codigo' => 'FU-PREV-02',
-      'tag' => 'Retro Series',
-      'title' => 'LOS<br><span>XENEIZES</span>',
-      'desc' => 'Azul y oro en el pecho. Diseño propio, mística de La Boca.',
-      'feature' => 'assets/catalogo/retro_series/los xeneixes/boca01.png',
-      'featureAlt' => 'Remera Fujeira Retro Series Los Xeneixes',
-      'left' => 'assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png',
-      'leftAlt' => 'Remera Fujeira Retro Series Diablos Rojos',
-      'right' => 'assets/catalogo/retro_series/cuervos/cuervos01.png',
-      'rightAlt' => 'Remera Fujeira Retro Series Cuervos',
+      'modifier' => 'palmeiras',
+      'codigo' => 'FU-NOV-02',
+      'tag' => 'Novedades',
+      'title' => '<span>PALMEIRAS</span>',
+      'subtitle' => 'Novedades',
+      'desc' => 'Franjas verdes y blancas, y el sponsor Parmalat.',
+      'feature' => 'assets/catalogo/novedades/palmeiras/palmeiras01.jpg',
+      'featureAlt' => 'Palmeiras – Retro 90s Parmalat',
+      'left' => 'assets/catalogo/novedades/nigeria/nigeria01.jpg',
+      'leftAlt' => 'Nigeria – Retro 90s Super Eagles',
+      'right' => 'assets/catalogo/novedades/manchester_city/manchester_city01.jpg',
+      'rightAlt' => 'Manchester City – Retro 90s Brother',
       'eager' => false,
     ],
     [
-      'modifier' => 'cuervos',
-      'codigo' => 'FU-PREV-03',
-      'tag' => 'Retro Series',
-      'title' => '<span>CUERVOS</span>',
-      'desc' => 'El Ciclón de Boedo. Azulgrana y alma de tribuna.',
-      'feature' => 'assets/catalogo/retro_series/cuervos/cuervos01.png',
-      'featureAlt' => 'Remera Fujeira Retro Series Cuervos',
-      'left' => 'assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png',
-      'leftAlt' => 'Remera Fujeira Retro Series Diablos Rojos',
-      'right' => 'assets/catalogo/retro_series/los xeneixes/boca01.png',
-      'rightAlt' => 'Remera Fujeira Retro Series Los Xeneixes',
+      'modifier' => 'nigeria',
+      'codigo' => 'FU-NOV-05',
+      'tag' => 'Novedades',
+      'title' => '<span>NIGERIA</span>',
+      'subtitle' => 'Novedades',
+      'desc' => 'Verde intenso, cuello en V y el águila nigeriana.',
+      'feature' => 'assets/catalogo/novedades/nigeria/nigeria01.jpg',
+      'featureAlt' => 'Nigeria – Retro 90s Super Eagles',
+      'left' => 'assets/catalogo/novedades/manchester_city/manchester_city01.jpg',
+      'leftAlt' => 'Manchester City – Retro 90s Brother',
+      'right' => 'assets/catalogo/novedades/palmeiras/palmeiras01.jpg',
+      'rightAlt' => 'Palmeiras – Retro 90s Parmalat',
       'eager' => false,
     ],
   ];
@@ -96,7 +99,7 @@
         <div class="hero-slide__left">
           <span class="hero-slide__tag">{{ $slide['tag'] }}</span>
           <h2 class="hero-slide__title">{!! $slide['title'] !!}</h2>
-          <p class="hero-slide__subtitle">Fujeira Retro Series</p>
+          <p class="hero-slide__subtitle">{{ $slide['subtitle'] }}</p>
           <div class="hero-slide__divider"></div>
           <p class="hero-slide__desc">{{ $slide['desc'] }}</p>
         </div>
@@ -108,21 +111,36 @@
   @endforeach
 </header>
 
+<section id="buscador" class="pt-4 pb-2">
+  <div class="container">
+    @include('partials.catalog-search', ['live' => true])
+    <script type="application/json" id="catalogIndex">{!! json_encode($indice, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+  </div>
+</section>
+
+<section id="novedades" class="section-destacados pt-4 pb-2">
+  <div class="container">
+    <h2 class="section-title text-center mb-2">Novedades</h2>
+    <p class="home-kicker text-center mb-4">Remeras nuevas</p>
+    @if ($novedades->isEmpty())
+      <p class="text-center mb-4">Las próximas remeras van a aparecer acá.</p>
+    @else
+      <div class="row g-4 mb-4">
+        @foreach ($novedades as $producto)
+          <div class="col-6 col-md-4">@include('partials.product-card', ['producto' => $producto, 'cardClass' => 'featured-card', 'loading' => 'eager'])</div>
+        @endforeach
+      </div>
+    @endif
+    <div class="text-center mt-3">
+      <a href="{{ route('catalogo', ['categoria' => 'novedades']) }}" class="cta-fujeira">Ver novedades</a>
+    </div>
+  </div>
+</section>
+
 <section id="destacados" class="section-destacados pt-4 pb-5">
   <div class="container">
     <h2 class="section-title text-center mb-2">Destacados</h2>
     <p class="home-kicker text-center mb-4">Fujeira Retro Series</p>
-    <form class="catalog-search mb-4 d-flex justify-content-center" action="{{ route('catalogo') }}" method="get" role="search">
-      <div class="search-field">
-        <label class="visually-hidden" for="searchInput">Buscar en la tienda</label>
-        <div class="input-group">
-          <span class="input-group-text bg-dark text-light border-secondary"><i class="bi bi-search"></i></span>
-          <input type="search" id="searchInput" name="q" class="form-control bg-dark text-light border-secondary" placeholder="Buscar remera, cuadro, diseño..." autocomplete="off">
-        </div>
-        <div id="searchLive" class="search-live" hidden></div>
-      </div>
-    </form>
-    <script type="application/json" id="catalogIndex">{!! json_encode($indice, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
     <div class="row g-4 mb-4">
       @foreach ($remeras as $producto)
         <div class="col-6 col-md-3">@include('partials.product-card', ['producto' => $producto, 'cardClass' => 'featured-card'])</div>
