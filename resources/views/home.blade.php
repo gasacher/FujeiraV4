@@ -113,7 +113,8 @@
 
 <section id="buscador" class="pt-4 pb-2">
   <div class="container">
-    @include('partials.catalog-search')
+    @include('partials.catalog-search', ['live' => true])
+    <script type="application/json" id="catalogIndex">{!! json_encode($indice, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
   </div>
 </section>
 

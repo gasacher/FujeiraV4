@@ -77,7 +77,8 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertSee('id="novedades"', false)
             ->assertSee('id="buscador"', false)
-            ->assertSee('Buscar en todo el catálogo')
+            ->assertSee('Buscá en todo el catálogo')
+            ->assertSee('>Buscar<', false)
             ->assertSee('Manchester City – Retro 90s Brother')
             ->assertSee('Ver novedades');
 

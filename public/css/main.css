@@ -2838,9 +2838,72 @@ body .text-secondary {
   text-decoration: none;
 }
 
+.catalog-search--bar {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.catalog-search__hint {
+  margin: 0;
+  color: #d6ff4a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.catalog-search__row {
+  display: flex;
+  gap: 0.5rem;
+  width: min(100%, 640px);
+}
+
+.catalog-search__row input {
+  flex: 1;
+  min-width: 0;
+  background: #111;
+  color: #fff;
+  border: 1px solid rgba(204, 255, 0, 0.45);
+  border-radius: 999px;
+  padding: 0.8rem 1.05rem;
+}
+
+.catalog-search__row input:focus {
+  outline: 2px solid #ccff00;
+  outline-offset: 2px;
+}
+
+.catalog-search__submit {
+  border: 0;
+  border-radius: 999px;
+  background: #ccff00;
+  color: #111;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.15rem;
+  white-space: nowrap;
+}
+
+.catalog-search__submit:hover {
+  background: #d8ff4a;
+}
+
+@media (max-width: 480px) {
+  .catalog-search__row {
+    flex-direction: column;
+  }
+
+  .catalog-search__submit {
+    width: 100%;
+  }
+}
+
 .search-field {
   position: relative;
-  width: min(100%, 420px);
+  width: min(100%, 640px);
 }
 
 .search-live {
