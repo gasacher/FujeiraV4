@@ -106,7 +106,8 @@ class StorefrontTest extends TestCase
             ->assertSee('Novedad')
             ->assertSee('value="L"', false)
             ->assertDontSee('value="S"', false)
-            ->assertDontSee('value="XL"', false);
+            ->assertDontSee('value="XL"', false)
+            ->assertDontSee('100% algodón');
 
         $this->get('/producto/FU-01')
             ->assertOk()

@@ -103,7 +103,7 @@
           </div>
         @endif
 
-        @unless ($producto->esCuadro())
+        @unless ($producto->esCuadro() || ($producto->novedad && ! $producto->calidad))
           <div class="product-material-callout" role="note" aria-label="Composición de la prenda">
             <div class="product-material-callout__icon" aria-hidden="true"><i class="bi bi-droplet"></i></div>
             <div class="product-material-callout__body">
