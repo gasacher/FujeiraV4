@@ -2179,10 +2179,19 @@ body {
   position: relative;
 }
 
-.catalog-card__badge {
+.catalog-card__badges {
   position: absolute;
   top: 0.6rem;
   left: 0.6rem;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-width: calc(100% - 1.2rem);
+}
+
+.catalog-card__badge {
+  position: static;
   z-index: 4;
   font-size: 0.62rem;
   font-weight: 800;
@@ -2581,8 +2590,7 @@ body {
   line-height: 0;
 }
 
-.product-gallery__hero .catalog-card__badge {
-  position: absolute;
+.product-gallery__hero .catalog-card__badges {
   top: 0.65rem;
   left: 0.65rem;
   z-index: 2;

@@ -52,13 +52,17 @@
       <div class="col-md-6">
         <div class="product-gallery">
           <div class="product-gallery__hero">
-            @if ($producto->preventa)
-              <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
-            @elseif ($producto->novedad)
-              <span class="catalog-card__badge catalog-card__badge--novedad">Novedad</span>
-            @elseif ($producto->rebajado())
-              <span class="catalog-card__badge catalog-card__badge--rebaja">Rebajado</span>
-            @endif
+            <span class="catalog-card__badges">
+              @if ($producto->preventa)
+                <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
+              @endif
+              @if ($producto->novedad)
+                <span class="catalog-card__badge catalog-card__badge--novedad">Novedad</span>
+              @endif
+              @if ($producto->rebajado())
+                <span class="catalog-card__badge catalog-card__badge--rebaja">Rebajado</span>
+              @endif
+            </span>
             <img id="mainProductImg" src="{{ $producto->fotoPublica() }}" alt="{{ $producto->nombreVisible() }}" class="product-main-img" width="800" height="1000" fetchpriority="high" decoding="async">
           </div>
           @if (count($producto->fotos) > 1)

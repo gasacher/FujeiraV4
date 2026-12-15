@@ -2,15 +2,21 @@
   <a href="{{ route('producto.show', $producto->codigo) }}" class="catalog-card-link text-decoration-none">
     <figure class="catalog-img-wrapper mb-0">
       <img src="{{ $producto->fotoPublica() }}" alt="{{ $producto->nombreVisible() }}" width="800" height="1000" loading="lazy" decoding="async">
-      @if ($producto->sinStock())
-        <span class="catalog-card__badge catalog-card__badge--no-stock">Sin stock</span>
-      @elseif ($producto->preventa)
-        <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
-      @elseif ($producto->novedad)
-        <span class="catalog-card__badge catalog-card__badge--novedad">Novedad</span>
-      @elseif ($producto->rebajado())
-        <span class="catalog-card__badge catalog-card__badge--rebaja">Rebajado</span>
-      @endif
+      <span class="catalog-card__badges">
+        @if ($producto->sinStock())
+          <span class="catalog-card__badge catalog-card__badge--no-stock">Sin stock</span>
+        @else
+          @if ($producto->preventa)
+            <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
+          @endif
+          @if ($producto->novedad)
+            <span class="catalog-card__badge catalog-card__badge--novedad">Novedad</span>
+          @endif
+          @if ($producto->rebajado())
+            <span class="catalog-card__badge catalog-card__badge--rebaja">Rebajado</span>
+          @endif
+        @endif
+      </span>
     </figure>
     <div class="catalog-info">
       <p class="catalog-product-name">{{ $producto->nombreVisible() }}</p>
