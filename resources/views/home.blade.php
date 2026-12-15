@@ -120,7 +120,7 @@
     @else
       <div class="row g-4 mb-4">
         @foreach ($novedades as $producto)
-          <div class="col-6 col-md-4">@include('partials.product-card', ['producto' => $producto, 'cardClass' => 'featured-card'])</div>
+          <div class="col-6 col-md-4">@include('partials.product-card', ['producto' => $producto, 'cardClass' => 'featured-card', 'loading' => 'eager'])</div>
         @endforeach
       </div>
     @endif

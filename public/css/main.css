@@ -405,7 +405,7 @@ body {
 .hero-slide__mockup {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr) minmax(0, 1fr);
   gap: clamp(0.3rem, 1.6vw, 0.95rem);
@@ -475,16 +475,18 @@ body {
     display: none;
   }
   .hero-mockup__cell.hero-mockup__cell--feature {
-    width: min(82vw, 20rem);
-    max-height: min(34vh, 17rem);
+    width: min(78vw, 18rem);
+    height: min(38vh, 16rem);
+    max-height: none;
     flex: 0 0 auto;
   }
   .hero-mockup__cell.hero-mockup__cell--feature img {
-    max-height: min(34vh, 17rem);
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    margin: 0 auto;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: center bottom;
   }
 }
 
@@ -814,6 +816,15 @@ body {
 }
 .hero-slide--nigeria .hero-slide__cta:hover {
   background: #0b6128;
+}
+
+.hero-slide--diablos::before,
+.hero-slide--xeneizes::before,
+.hero-slide--cuervos::before,
+.hero-slide--city::before,
+.hero-slide--palmeiras::before,
+.hero-slide--nigeria::before {
+  z-index: 1;
 }
 
 @keyframes heroPaneDiablos {
@@ -1409,18 +1420,20 @@ body {
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
 }
 #novedades .catalog-img-wrapper {
+  display: grid;
+  width: 100%;
   aspect-ratio: 3 / 4;
+  flex: 0 0 auto;
   background: #000;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 #novedades .catalog-img-wrapper img {
+  grid-area: 1 / 1;
   width: 100%;
   height: 100%;
+  min-height: 0;
   object-fit: cover;
-  object-position: center 38%;
+  object-position: center 30%;
 }
 #novedades .catalog-info {
   padding: 0.95rem 0.85rem 1.25rem;
@@ -2143,6 +2156,14 @@ body {
   text-decoration: underline;
 }
 
+.catalog-page .catalog-card-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
 .catalog-page .catalog-product-card {
   background: radial-gradient(120% 120% at top left, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.9));
   border-radius: 1rem;
@@ -2157,16 +2178,20 @@ body {
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
 }
 .catalog-page .catalog-img-wrapper {
-  position: relative;
-  aspect-ratio: 1/1;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
   overflow: hidden;
   background: #000;
   border-top-left-radius: 1rem;
   border-top-right-radius: 1rem;
 }
 .catalog-page .catalog-img-wrapper img {
+  grid-area: 1 / 1;
   width: 100%;
   height: 100%;
+  min-height: 0;
   object-fit: cover;
   object-position: center top;
   display: block;
@@ -2667,8 +2692,10 @@ body {
 
 .product-main-img {
   width: 100%;
+  height: auto;
+  max-height: 78vh;
   border-radius: 12px;
-  object-fit: cover;
+  object-fit: contain;
   background: #000;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
 }
@@ -2727,15 +2754,20 @@ body {
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
 }
 .related-section .catalog-img-wrapper {
+  display: grid;
+  width: 100%;
   aspect-ratio: 3 / 4;
+  flex: 0 0 auto;
   background: #000;
   overflow: hidden;
 }
 .related-section .catalog-img-wrapper img {
+  grid-area: 1 / 1;
   width: 100%;
   height: 100%;
+  min-height: 0;
   object-fit: cover;
-  object-position: center 38%;
+  object-position: center 30%;
   display: block;
 }
 .related-section .catalog-info {

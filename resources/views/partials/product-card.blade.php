@@ -1,7 +1,7 @@
 <article class="catalog-product-card {{ $cardClass ?? '' }} h-100 {{ $producto->sinStock() ? 'catalog-product-card--no-stock' : '' }}" data-search="{{ $producto->nombreVisible() }} {{ $producto->codigo }} {{ $producto->categoria }}">
   <a href="{{ route('producto.show', $producto->codigo) }}" class="catalog-card-link text-decoration-none">
     <figure class="catalog-img-wrapper mb-0">
-      <img src="{{ $producto->fotoPublica() }}" alt="{{ $producto->nombreVisible() }}" width="800" height="1000" loading="lazy" decoding="async">
+      <img src="{{ $producto->fotoPublica() }}" alt="{{ $producto->nombreVisible() }}" width="800" height="1000" loading="{{ $loading ?? 'lazy' }}" decoding="async">
       <span class="catalog-card__badges">
         @if ($producto->sinStock())
           <span class="catalog-card__badge catalog-card__badge--no-stock">Sin stock</span>
