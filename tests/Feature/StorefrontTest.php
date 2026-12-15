@@ -88,7 +88,10 @@ class StorefrontTest extends TestCase
 
         $this->get('/catalogo?categoria=Fujeira%20Retro%20Series')
             ->assertOk()
-            ->assertDontSee('Manchester City');
+            ->assertDontSee('Manchester City')
+            ->assertDontSee('Sin permiso');
+
+        $this->get('/producto/FU-PREV-SP1')->assertNotFound();
 
         $this->get('/catalogo?categoria=novedades')
             ->assertOk()

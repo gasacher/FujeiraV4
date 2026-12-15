@@ -116,34 +116,5 @@
       "XXL": 0
     },
     "rebajado": true
-  },
-  {
-    "codigo": "FU-PREV-SP1",
-    "proveedor": "retro_series",
-    "nombre": "Sin permiso",
-    "categoria": "Fujeira Retro Series",
-    "precio": 30000,
-    "destacado": false,
-    "fotos": [
-      "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov1_blanca.png",
-      "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov1.png",
-      "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov2.png",
-      "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov3.png"
-    ],
-    "talles": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "stock": {
-      "S": 0,
-      "M": 0,
-      "L": 5,
-      "XL": 5,
-      "XXL": 0
-    },
-    "rebajado": true
   }
 ]
