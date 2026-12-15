@@ -111,6 +111,12 @@
   @endforeach
 </header>
 
+<section id="buscador" class="pt-4 pb-2">
+  <div class="container">
+    @include('partials.catalog-search')
+  </div>
+</section>
+
 <section id="novedades" class="section-destacados pt-4 pb-2">
   <div class="container">
     <h2 class="section-title text-center mb-2">Novedades</h2>
@@ -127,12 +133,6 @@
     <div class="text-center mt-3">
       <a href="{{ route('catalogo', ['categoria' => 'novedades']) }}" class="cta-fujeira">Ver novedades</a>
     </div>
-  </div>
-</section>
-
-<section id="buscador" class="pt-4 pb-2">
-  <div class="container">
-    @include('partials.catalog-search')
   </div>
 </section>
 
