@@ -2698,45 +2698,64 @@ body {
 .related-section {
   margin-top: 80px;
 }
-.related-section h3 {
+.related-section h2 {
   font-family: "Bebas Neue", system-ui, sans-serif;
-  font-size: 1.4rem;
-  margin-bottom: 24px;
-  text-transform: uppercase;
+  font-size: 1.6rem;
   letter-spacing: 0.08em;
-  opacity: 0.9;
+  text-transform: uppercase;
 }
-
-.related-card {
-  display: block;
+.related-section .catalog-product-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(140% 140% at top left, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.95));
+  border: 3px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+}
+.related-section .catalog-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
   text-decoration: none;
-  padding: 12px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.03);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.related-card .related-img {
-  width: 100%;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-  border-radius: 12px;
-  transition: transform 0.25s ease;
+.related-section .catalog-product-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(204, 255, 0, 0.6);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
 }
-.related-card .related-name {
-  margin-top: 10px;
-  font-size: 0.85rem;
-  line-height: 1.25;
-  color: #fff;
-  opacity: 0.85;
-  max-height: 2.5em;
+.related-section .catalog-img-wrapper {
+  aspect-ratio: 3 / 4;
+  background: #000;
   overflow: hidden;
 }
-.related-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+.related-section .catalog-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  display: block;
 }
-.related-card:hover .related-img {
-  transform: scale(1.03);
+.related-section .catalog-info {
+  padding: 0.9rem 0.75rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.related-section .catalog-product-name {
+  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+.related-section .catalog-product-category {
+  margin-bottom: 0.4rem;
 }
 
 .catalog-product-card > a,

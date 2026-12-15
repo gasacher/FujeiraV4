@@ -42,6 +42,8 @@ class StorefrontTest extends TestCase
             ->assertSee('48 cm ancho × 70 cm largo')
             ->assertSee('¿No ves tu talle disponible?')
             ->assertSee('También te puede interesar')
+            ->assertSee('catalog-product-card', false)
+            ->assertDontSee('related-card', false)
             ->assertSee('mainProductImg', false)
             ->assertSee('data-full', false)
             ->assertSee('property="og:image"', false)

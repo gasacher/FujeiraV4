@@ -184,12 +184,7 @@
       <h2 class="text-light mb-3">También te puede interesar</h2>
       <div class="row g-4">
         @forelse ($relacionados as $relacionado)
-          <div class="col-6 col-md-3">
-            <a href="{{ route('producto.show', $relacionado->codigo) }}" class="related-card">
-              <img src="{{ $relacionado->fotoPublica() }}" class="related-img" alt="{{ $relacionado->nombreVisible() }}" width="600" height="750" loading="lazy" decoding="async">
-              <p class="related-name">{{ $relacionado->nombreVisible() }}</p>
-            </a>
-          </div>
+          <div class="col-6 col-md-3">@include('partials.product-card', ['producto' => $relacionado])</div>
         @empty
           <p class="text-light">No hay productos relacionados.</p>
         @endforelse
