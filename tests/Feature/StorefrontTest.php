@@ -76,13 +76,9 @@ class StorefrontTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('id="novedades"', false)
-            ->assertSee('id="buscador"', false)
+            ->assertDontSee('id="buscador"', false)
             ->assertSee('Manchester City – Retro 90s Brother')
             ->assertSee('Ver novedades');
-
-        $inicio = $this->get('/')->getContent();
-        $this->assertLessThan(strpos($inicio, 'id="buscador"'), strpos($inicio, 'id="novedades"'));
-        $this->assertLessThan(strpos($inicio, 'id="destacados"'), strpos($inicio, 'id="buscador"'));
 
         $this->get('/catalogo?categoria=Fujeira%20Retro%20Series')
             ->assertOk()
@@ -148,6 +144,11 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertSee('Dinho')
             ->assertDontSee('Román');
+
+        $this->get('/catalogo?categoria=cuadros&q=Manchester')
+            ->assertOk()
+            ->assertSee('Manchester City – Retro 90s Brother')
+            ->assertDontSee('Román · DEC-CUA-02');
     }
 
     public function test_faqs_expose_faqpage_schema(): void

@@ -130,22 +130,6 @@
   </div>
 </section>
 
-<section id="buscador" class="pt-4 pb-2">
-  <div class="container">
-    <form class="catalog-search mb-0 d-flex justify-content-center" action="{{ route('catalogo') }}" method="get" role="search">
-      <div class="search-field">
-        <label class="visually-hidden" for="searchInput">Buscar en la tienda</label>
-        <div class="input-group">
-          <span class="input-group-text bg-dark text-light border-secondary"><i class="bi bi-search"></i></span>
-          <input type="search" id="searchInput" name="q" class="form-control bg-dark text-light border-secondary" placeholder="Buscar remera, cuadro, diseño..." autocomplete="off">
-        </div>
-        <div id="searchLive" class="search-live" hidden></div>
-      </div>
-    </form>
-    <script type="application/json" id="catalogIndex">{!! json_encode($indice, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
-  </div>
-</section>
-
 <section id="destacados" class="section-destacados pt-4 pb-5">
   <div class="container">
     <h2 class="section-title text-center mb-2">Destacados</h2>

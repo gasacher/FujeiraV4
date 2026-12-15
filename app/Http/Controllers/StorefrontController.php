@@ -32,6 +32,10 @@ class StorefrontController extends Controller
         $categoria = $request->string('categoria')->toString();
         $q = trim($request->string('q')->toString());
 
+        if ($q !== '') {
+            $categoria = '';
+        }
+
         return view('catalogo', [
             'productos' => $catalog->buscar($categoria !== '' ? $categoria : null, $q),
             'categoria' => $categoria,
