@@ -1,7 +1,7 @@
 @extends('layouts.store')
 
 @section('title', $producto->nombreVisible().' | FUJEIRA')
-@section('description', $producto->nombreVisible().'. '.$producto->descripcionPublica().' $'.number_format($producto->precio, 0, ',', '.').' ARS.')
+@section('description', $producto->nombreVisible().'. '.preg_replace('/\s+/u', ' ', $producto->descripcionPublica()).' $'.number_format($producto->precio, 0, ',', '.').' ARS.')
 @section('canonical', \App\Support\Site::url('/producto/'.$producto->codigo))
 @section('og-type', 'product')
 @section('og-image', $producto->fotoAbsoluta())
@@ -83,7 +83,13 @@
             <p class="product-desc__tagline">El apodo. La fecha. La mística que nunca se estampó.</p>
           </div>
         @else
-          <p class="product-desc">{{ $producto->descripcionPublica() }}</p>
+          <div class="product-desc">
+            @foreach (preg_split('/\R\s*\R/u', trim($producto->descripcionPublica())) as $parrafo)
+              @if (trim($parrafo) !== '')
+                <p>{{ trim($parrafo) }}</p>
+              @endif
+            @endforeach
+          </div>
         @endif
 
         @unless ($producto->esCuadro())

@@ -74,14 +74,31 @@ class StorefrontTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('id="novedades"', false)
+            ->assertSee('Manchester City – Retro 90s Brother')
             ->assertSee('Ver novedades');
+
+        $this->get('/catalogo?categoria=Fujeira%20Retro%20Series')
+            ->assertOk()
+            ->assertDontSee('Manchester City');
 
         $this->get('/catalogo?categoria=novedades')
             ->assertOk()
-            ->assertSee('Novedades')
-            ->assertSee('Todavía no hay novedades.')
+            ->assertSee('Manchester City – Retro 90s Brother')
+            ->assertSee('Palmeiras – Retro 90s Parmalat')
+            ->assertSee('FC St. Pauli – Brown & White')
+            ->assertSee('Argentina – Tres Estrellas')
+            ->assertSee('Nigeria – Retro 90s Super Eagles')
+            ->assertSee('Manchester United – Retro Paint')
+            ->assertDontSee('Todavía no hay novedades.')
             ->assertDontSee('Los diablos rojos')
             ->assertDontSee('Román');
+
+        $this->get('/producto/FU-NOV-01')
+            ->assertOk()
+            ->assertSee('Novedad')
+            ->assertSee('Una joya de los noventa')
+            ->assertSee('cultura de Manchester en una sola prenda')
+            ->assertSee('$40.000');
     }
 
     public function test_catalog_search_filters_on_the_server(): void
