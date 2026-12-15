@@ -80,7 +80,7 @@
         <p class="catalog-product-category">{{ $producto->categoria }}</p>
         <h1 class="product-title">{{ $producto->nombreVisible() }}</h1>
         <p class="price-text">
-          @if ($producto->rebajado())
+          @if ($producto->precioAnterior)
             <span class="catalog-price__before">${{ number_format($producto->precioAnterior, 0, ',', '.') }}</span>
           @endif
           ${{ number_format($producto->precio, 0, ',', '.') }}
@@ -109,6 +109,9 @@
             <div class="product-material-callout__body">
               <span class="product-material-callout__label">Composición</span>
               <p class="product-material-callout__value">100% algodón</p>
+              @if ($producto->calidad)
+                <p class="product-material-callout__value">Calidad {{ $producto->calidad }}</p>
+              @endif
             </div>
           </div>
         @endunless
@@ -121,12 +124,21 @@
         @elseif ($producto->esRemera())
           <div class="mt-3">
             <p class="fw-bold mb-1">Guía de talles</p>
+            @php
+              $guiaTalles = [
+                'S' => '48 cm ancho × 70 cm largo',
+                'M' => '50 cm ancho × 73 cm largo',
+                'L' => '54 cm ancho × 76 cm largo',
+                'XL' => '56 cm ancho × 79 cm largo',
+                'XXL' => '58 cm ancho × 82 cm largo',
+              ];
+            @endphp
             <ul class="small ps-3 mb-2">
-              <li>S: 48 cm ancho × 70 cm largo</li>
-              <li>M: 50 cm ancho × 73 cm largo</li>
-              <li>L: 54 cm ancho × 76 cm largo</li>
-              <li>XL: 56 cm ancho × 79 cm largo</li>
-              <li>XXL: 58 cm ancho × 82 cm largo</li>
+              @foreach ($producto->talles as $talle)
+                @if (isset($guiaTalles[$talle]))
+                  <li>{{ $talle }}: {{ $guiaTalles[$talle] }}</li>
+                @endif
+              @endforeach
             </ul>
             <p class="small mb-0">Calce clásico. Tomá una remera que te quede bien y comparala con estas medidas.</p>
           </div>

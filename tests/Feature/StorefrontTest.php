@@ -62,9 +62,6 @@ class StorefrontTest extends TestCase
     {
         $this->get('/catalogo?categoria=cuadros')
             ->assertOk()
-            ->assertSee('$22.500')
-            ->assertSee('$30.000')
-            ->assertSee('Rebajado')
             ->assertSee('Román · DEC-CUA-02')
             ->assertSee('Román · DEC-CUA-17')
             ->assertSee('Messi · DEC-CUA-04')
@@ -101,16 +98,29 @@ class StorefrontTest extends TestCase
             ->assertSee('Novedad')
             ->assertSee('Una joya de los noventa')
             ->assertSee('cultura de Manchester en una sola prenda')
-            ->assertSee('$52.500')
-            ->assertSee('$70.000')
+            ->assertSee('$60.000')
+            ->assertDontSee('$52.500')
             ->assertSee('Rebajado')
-            ->assertSee('Novedad');
+            ->assertSee('Novedad')
+            ->assertSee('value="L"', false)
+            ->assertDontSee('value="S"', false)
+            ->assertDontSee('value="XL"', false);
 
         $this->get('/producto/FU-01')
             ->assertOk()
             ->assertSee('Rebajado')
             ->assertSee('$30.000')
-            ->assertSee('$40.000');
+            ->assertDontSee('$40.000');
+
+        $this->get('/producto/FU-NOV-04')
+            ->assertOk()
+            ->assertSee('$70.000')
+            ->assertSee('Calidad G5');
+
+        $this->get('/producto/FU-NOV-03')
+            ->assertOk()
+            ->assertSee('$70.000')
+            ->assertSee('Calidad G5');
 
         $this->get('/')
             ->assertOk()

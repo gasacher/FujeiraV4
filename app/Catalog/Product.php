@@ -19,7 +19,9 @@ class Product
         public readonly bool $destacado,
         public readonly bool $preventa,
         public readonly bool $novedad = false,
+        public readonly bool $rebaja = false,
         public readonly ?int $precioAnterior = null,
+        public readonly ?string $calidad = null,
         public readonly array $medidas = [],
         public readonly ?string $descripcion = null,
         public readonly ?string $preventaDetalle = null,
@@ -41,7 +43,9 @@ class Product
             destacado: (bool) ($row['destacado'] ?? false),
             preventa: (bool) ($row['preventa'] ?? false),
             novedad: (bool) ($row['novedad'] ?? false),
+            rebaja: (bool) ($row['rebajado'] ?? false),
             precioAnterior: isset($row['precio_anterior']) ? (int) $row['precio_anterior'] : null,
+            calidad: isset($row['calidad']) ? (string) $row['calidad'] : null,
             medidas: array_values($row['medidas'] ?? []),
             descripcion: isset($row['descripcion']) ? (string) $row['descripcion'] : null,
             preventaDetalle: isset($row['preventa_detalle']) ? (string) $row['preventa_detalle'] : null,
@@ -63,7 +67,9 @@ class Product
             destacado: $this->destacado,
             preventa: $this->preventa,
             novedad: $this->novedad,
+            rebaja: $this->rebaja,
             precioAnterior: $this->precioAnterior,
+            calidad: $this->calidad,
             medidas: $this->medidas,
             descripcion: $this->descripcion,
             preventaDetalle: $this->preventaDetalle,
@@ -78,7 +84,7 @@ class Product
 
     public function rebajado(): bool
     {
-        return $this->precioAnterior !== null && $this->precioAnterior > $this->precio;
+        return $this->rebaja || ($this->precioAnterior !== null && $this->precioAnterior > $this->precio);
     }
 
     public function esRemera(): bool

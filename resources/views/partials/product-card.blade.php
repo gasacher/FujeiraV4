@@ -22,7 +22,7 @@
       <p class="catalog-product-name">{{ $producto->nombreVisible() }}</p>
       <p class="catalog-product-category {{ $producto->esRemera() ? 'catalog-product-category--retro-series' : '' }}">{{ $producto->categoria }}</p>
       <p class="catalog-product-name">
-        @if ($producto->rebajado())
+        @if ($producto->precioAnterior)
           <span class="catalog-price__before">${{ number_format($producto->precioAnterior, 0, ',', '.') }}</span>
         @endif
         ${{ number_format($producto->precio, 0, ',', '.') }}

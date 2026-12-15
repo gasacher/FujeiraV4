@@ -5,7 +5,6 @@
     "nombre": "Los diablos rojos",
     "categoria": "Fujeira Retro Series",
     "precio": 30000,
-    "precio_anterior": 40000,
     "destacado": true,
     "fotos": [
       "assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png",
@@ -14,8 +13,21 @@
       "assets/catalogo/retro_series/diablos_rojos/diablos_rojos05.png",
       "assets/catalogo/retro_series/diablos_rojos/diablos_rojos01.png"
     ],
-    "talles": ["S", "M", "L", "XL", "XXL"],
-    "stock": { "S": 0, "M": 0, "L": 5, "XL": 5, "XXL": 0 }
+    "talles": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock": {
+      "S": 0,
+      "M": 0,
+      "L": 5,
+      "XL": 5,
+      "XXL": 0
+    },
+    "rebajado": true
   },
   {
     "codigo": "FU-PREV-02",
@@ -23,7 +35,6 @@
     "nombre": "Los Xeneizes",
     "categoria": "Fujeira Retro Series",
     "precio": 30000,
-    "precio_anterior": 40000,
     "destacado": false,
     "fotos": [
       "assets/catalogo/retro_series/los xeneixes/boca01.png",
@@ -32,8 +43,21 @@
       "assets/catalogo/retro_series/los xeneixes/boca02.png",
       "assets/catalogo/retro_series/los xeneixes/boca03.png"
     ],
-    "talles": ["S", "M", "L", "XL", "XXL"],
-    "stock": { "S": 0, "M": 0, "L": 5, "XL": 5, "XXL": 0 }
+    "talles": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock": {
+      "S": 0,
+      "M": 0,
+      "L": 5,
+      "XL": 5,
+      "XXL": 0
+    },
+    "rebajado": true
   },
   {
     "codigo": "FU-PREV-03",
@@ -41,7 +65,6 @@
     "nombre": "Cuervos",
     "categoria": "Fujeira Retro Series",
     "precio": 30000,
-    "precio_anterior": 40000,
     "destacado": false,
     "fotos": [
       "assets/catalogo/retro_series/cuervos/cuervos01.png",
@@ -50,8 +73,21 @@
       "assets/catalogo/retro_series/cuervos/cuervos04.png",
       "assets/catalogo/retro_series/cuervos/cuervos05.png"
     ],
-    "talles": ["S", "M", "L", "XL", "XXL"],
-    "stock": { "S": 0, "M": 0, "L": 2, "XL": 5, "XXL": 0 }
+    "talles": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock": {
+      "S": 0,
+      "M": 0,
+      "L": 2,
+      "XL": 5,
+      "XXL": 0
+    },
+    "rebajado": true
   },
   {
     "codigo": "FU-PREV-04",
@@ -59,15 +95,27 @@
     "nombre": "El Fortín",
     "categoria": "Fujeira Retro Series",
     "precio": 30000,
-    "precio_anterior": 40000,
     "destacado": false,
     "fotos": [
       "assets/catalogo/retro_series/el_fortin/el_fortin01.png",
       "assets/catalogo/retro_series/el_fortin/el_fortin03.png",
       "assets/catalogo/retro_series/el_fortin/el_fortin02.png"
     ],
-    "talles": ["S", "M", "L", "XL", "XXL"],
-    "stock": { "S": 0, "M": 0, "L": 5, "XL": 5, "XXL": 0 }
+    "talles": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock": {
+      "S": 0,
+      "M": 0,
+      "L": 5,
+      "XL": 5,
+      "XXL": 0
+    },
+    "rebajado": true
   },
   {
     "codigo": "FU-PREV-SP1",
@@ -75,7 +123,6 @@
     "nombre": "Sin permiso",
     "categoria": "Fujeira Retro Series",
     "precio": 30000,
-    "precio_anterior": 40000,
     "destacado": false,
     "fotos": [
       "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov1_blanca.png",
@@ -83,7 +130,20 @@
       "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov2.png",
       "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov3.png"
     ],
-    "talles": ["S", "M", "L", "XL", "XXL"],
-    "stock": { "S": 0, "M": 0, "L": 5, "XL": 5, "XXL": 0 }
+    "talles": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock": {
+      "S": 0,
+      "M": 0,
+      "L": 5,
+      "XL": 5,
+      "XXL": 0
+    },
+    "rebajado": true
   }
 ]
