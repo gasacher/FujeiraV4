@@ -54,6 +54,8 @@
           <div class="product-gallery__hero">
             @if ($producto->preventa)
               <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
+            @elseif ($producto->novedad)
+              <span class="catalog-card__badge catalog-card__badge--novedad">Novedad</span>
             @endif
             <img id="mainProductImg" src="{{ $producto->fotoPublica() }}" alt="{{ $producto->nombreVisible() }}" class="product-main-img" width="800" height="1000" fetchpriority="high" decoding="async">
           </div>

@@ -2091,6 +2091,12 @@ body {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
+.catalog-card__badge--novedad {
+  background: #ccff00;
+  color: #111;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
 .catalog-card__badge--no-stock {
   background: linear-gradient(145deg, #555, #2b2b2b);
   color: #f5f5f5;

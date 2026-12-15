@@ -6,6 +6,8 @@
         <span class="catalog-card__badge catalog-card__badge--no-stock">Sin stock</span>
       @elseif ($producto->preventa)
         <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
+      @elseif ($producto->novedad)
+        <span class="catalog-card__badge catalog-card__badge--novedad">Novedad</span>
       @endif
     </figure>
     <div class="catalog-info">

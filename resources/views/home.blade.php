@@ -108,6 +108,25 @@
   @endforeach
 </header>
 
+<section id="novedades" class="section-destacados pt-4 pb-2">
+  <div class="container">
+    <h2 class="section-title text-center mb-2">Novedades</h2>
+    <p class="home-kicker text-center mb-4">Remeras nuevas</p>
+    @if ($novedades->isEmpty())
+      <p class="text-center mb-4">Las próximas remeras van a aparecer acá.</p>
+    @else
+      <div class="row g-4 mb-4">
+        @foreach ($novedades as $producto)
+          <div class="col-6 col-md-4">@include('partials.product-card', ['producto' => $producto, 'cardClass' => 'featured-card'])</div>
+        @endforeach
+      </div>
+    @endif
+    <div class="text-center mt-3">
+      <a href="{{ route('catalogo', ['categoria' => 'novedades']) }}" class="cta-fujeira">Ver novedades</a>
+    </div>
+  </div>
+</section>
+
 <section id="destacados" class="section-destacados pt-4 pb-5">
   <div class="container">
     <h2 class="section-title text-center mb-2">Destacados</h2>

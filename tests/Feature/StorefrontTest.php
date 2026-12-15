@@ -69,6 +69,21 @@ class StorefrontTest extends TestCase
             ->assertSee('id="searchInput"', false);
     }
 
+    public function test_novedades_is_its_own_shelf_in_the_catalog(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('id="novedades"', false)
+            ->assertSee('Ver novedades');
+
+        $this->get('/catalogo?categoria=novedades')
+            ->assertOk()
+            ->assertSee('Novedades')
+            ->assertSee('Todavía no hay novedades.')
+            ->assertDontSee('Los diablos rojos')
+            ->assertDontSee('Román');
+    }
+
     public function test_catalog_search_filters_on_the_server(): void
     {
         $this->get('/catalogo?q=Dinho')
