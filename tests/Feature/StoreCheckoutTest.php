@@ -21,7 +21,8 @@ class StoreCheckoutTest extends TestCase
             ->assertSee('Cuadros destacados')
             ->assertSee('hero-nav--next', false)
             ->assertSee('instagram-strip', false)
-            ->assertDontSee('id="searchInput"', false)
+            ->assertSee('id="searchInput"', false)
+            ->assertSee('Buscar en todo el catálogo')
             ->assertSee('rel="preconnect"', false);
     }
 

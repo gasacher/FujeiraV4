@@ -130,6 +130,12 @@
   </div>
 </section>
 
+<section id="buscador" class="pt-4 pb-2">
+  <div class="container">
+    @include('partials.catalog-search')
+  </div>
+</section>
+
 <section id="destacados" class="section-destacados pt-4 pb-5">
   <div class="container">
     <h2 class="section-title text-center mb-2">Destacados</h2>
