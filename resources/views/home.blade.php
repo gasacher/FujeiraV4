@@ -130,11 +130,9 @@
   </div>
 </section>
 
-<section id="destacados" class="section-destacados pt-4 pb-5">
+<section id="buscador" class="pt-4 pb-2">
   <div class="container">
-    <h2 class="section-title text-center mb-2">Destacados</h2>
-    <p class="home-kicker text-center mb-4">Fujeira Retro Series</p>
-    <form class="catalog-search mb-4 d-flex justify-content-center" action="{{ route('catalogo') }}" method="get" role="search">
+    <form class="catalog-search mb-0 d-flex justify-content-center" action="{{ route('catalogo') }}" method="get" role="search">
       <div class="search-field">
         <label class="visually-hidden" for="searchInput">Buscar en la tienda</label>
         <div class="input-group">
@@ -145,6 +143,13 @@
       </div>
     </form>
     <script type="application/json" id="catalogIndex">{!! json_encode($indice, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+  </div>
+</section>
+
+<section id="destacados" class="section-destacados pt-4 pb-5">
+  <div class="container">
+    <h2 class="section-title text-center mb-2">Destacados</h2>
+    <p class="home-kicker text-center mb-4">Fujeira Retro Series</p>
     <div class="row g-4 mb-4">
       @foreach ($remeras as $producto)
         <div class="col-6 col-md-3">@include('partials.product-card', ['producto' => $producto, 'cardClass' => 'featured-card'])</div>

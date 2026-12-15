@@ -76,8 +76,13 @@ class StorefrontTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('id="novedades"', false)
+            ->assertSee('id="buscador"', false)
             ->assertSee('Manchester City – Retro 90s Brother')
             ->assertSee('Ver novedades');
+
+        $inicio = $this->get('/')->getContent();
+        $this->assertLessThan(strpos($inicio, 'id="buscador"'), strpos($inicio, 'id="novedades"'));
+        $this->assertLessThan(strpos($inicio, 'id="destacados"'), strpos($inicio, 'id="buscador"'));
 
         $this->get('/catalogo?categoria=Fujeira%20Retro%20Series')
             ->assertOk()
