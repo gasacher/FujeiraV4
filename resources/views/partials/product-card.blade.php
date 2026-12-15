@@ -8,12 +8,19 @@
         <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
       @elseif ($producto->novedad)
         <span class="catalog-card__badge catalog-card__badge--novedad">Novedad</span>
+      @elseif ($producto->rebajado())
+        <span class="catalog-card__badge catalog-card__badge--rebaja">Rebajado</span>
       @endif
     </figure>
     <div class="catalog-info">
       <p class="catalog-product-name">{{ $producto->nombreVisible() }}</p>
       <p class="catalog-product-category {{ $producto->esRemera() ? 'catalog-product-category--retro-series' : '' }}">{{ $producto->categoria }}</p>
-      <p class="catalog-product-name">${{ number_format($producto->precio, 0, ',', '.') }}</p>
+      <p class="catalog-product-name">
+        @if ($producto->rebajado())
+          <span class="catalog-price__before">${{ number_format($producto->precioAnterior, 0, ',', '.') }}</span>
+        @endif
+        ${{ number_format($producto->precio, 0, ',', '.') }}
+      </p>
     </div>
   </a>
 </article>

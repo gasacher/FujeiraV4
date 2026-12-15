@@ -3,57 +3,60 @@
 @section('title', 'FUJEIRA | Remeras de diseño propio, cuadros y arte futbolero')
 @section('description', 'FUJEIRA: remeras de diseño propio de Fujeira Retro Series y cuadros de arte futbolero. Edición limitada, con envío que se confirma por WhatsApp.')
 @section('canonical', \App\Support\Site::url('/'))
-@section('og-image', \App\Support\Site::imageAbsolute('assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png'))
+@section('og-image', \App\Support\Site::imageAbsolute('assets/catalogo/novedades/manchester_city/manchester_city01.jpg'))
 @section('body-class', 'home-page')
 
 @push('head')
   <link rel="preload" as="image" href="{{ \App\Support\Site::image('assets/img/Logolima_transparente.png') }}">
-  <link rel="preload" as="image" href="{{ \App\Support\Site::image('assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png') }}" fetchpriority="high">
+  <link rel="preload" as="image" href="{{ \App\Support\Site::image('assets/catalogo/novedades/manchester_city/manchester_city01.jpg') }}" fetchpriority="high">
 @endpush
 
 @section('content')
 @php
   $slides = [
     [
-      'modifier' => 'diablos',
-      'codigo' => 'FU-01',
-      'tag' => 'Nueva colección',
-      'title' => 'LOS<br><span>DIABLOS</span><br>ROJOS',
-      'desc' => 'Rey de Copas desde 1905. Edición limitada disponible.',
-      'feature' => 'assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png',
-      'featureAlt' => 'Remera Fujeira Retro Series Diablos Rojos',
-      'left' => 'assets/catalogo/retro_series/los xeneixes/boca01.png',
-      'leftAlt' => 'Remera Fujeira Retro Series Los Xeneixes',
-      'right' => 'assets/catalogo/retro_series/cuervos/cuervos01.png',
-      'rightAlt' => 'Remera Fujeira Retro Series Cuervos',
+      'modifier' => 'city',
+      'codigo' => 'FU-NOV-01',
+      'tag' => 'Novedades',
+      'title' => 'MANCHESTER<br><span>CITY</span>',
+      'subtitle' => 'Novedades',
+      'desc' => 'Celeste clásico, cuello polo y el sponsor Brother.',
+      'feature' => 'assets/catalogo/novedades/manchester_city/manchester_city01.jpg',
+      'featureAlt' => 'Manchester City – Retro 90s Brother',
+      'left' => 'assets/catalogo/novedades/palmeiras/palmeiras01.jpg',
+      'leftAlt' => 'Palmeiras – Retro 90s Parmalat',
+      'right' => 'assets/catalogo/novedades/nigeria/nigeria01.jpg',
+      'rightAlt' => 'Nigeria – Retro 90s Super Eagles',
       'eager' => true,
     ],
     [
-      'modifier' => 'xeneizes',
-      'codigo' => 'FU-PREV-02',
-      'tag' => 'Retro Series',
-      'title' => 'LOS<br><span>XENEIZES</span>',
-      'desc' => 'Azul y oro en el pecho. Diseño propio, mística de La Boca.',
-      'feature' => 'assets/catalogo/retro_series/los xeneixes/boca01.png',
-      'featureAlt' => 'Remera Fujeira Retro Series Los Xeneixes',
-      'left' => 'assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png',
-      'leftAlt' => 'Remera Fujeira Retro Series Diablos Rojos',
-      'right' => 'assets/catalogo/retro_series/cuervos/cuervos01.png',
-      'rightAlt' => 'Remera Fujeira Retro Series Cuervos',
+      'modifier' => 'palmeiras',
+      'codigo' => 'FU-NOV-02',
+      'tag' => 'Novedades',
+      'title' => '<span>PALMEIRAS</span>',
+      'subtitle' => 'Novedades',
+      'desc' => 'Franjas verdes y blancas, y el sponsor Parmalat.',
+      'feature' => 'assets/catalogo/novedades/palmeiras/palmeiras01.jpg',
+      'featureAlt' => 'Palmeiras – Retro 90s Parmalat',
+      'left' => 'assets/catalogo/novedades/nigeria/nigeria01.jpg',
+      'leftAlt' => 'Nigeria – Retro 90s Super Eagles',
+      'right' => 'assets/catalogo/novedades/manchester_city/manchester_city01.jpg',
+      'rightAlt' => 'Manchester City – Retro 90s Brother',
       'eager' => false,
     ],
     [
-      'modifier' => 'cuervos',
-      'codigo' => 'FU-PREV-03',
-      'tag' => 'Retro Series',
-      'title' => '<span>CUERVOS</span>',
-      'desc' => 'El Ciclón de Boedo. Azulgrana y alma de tribuna.',
-      'feature' => 'assets/catalogo/retro_series/cuervos/cuervos01.png',
-      'featureAlt' => 'Remera Fujeira Retro Series Cuervos',
-      'left' => 'assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png',
-      'leftAlt' => 'Remera Fujeira Retro Series Diablos Rojos',
-      'right' => 'assets/catalogo/retro_series/los xeneixes/boca01.png',
-      'rightAlt' => 'Remera Fujeira Retro Series Los Xeneixes',
+      'modifier' => 'nigeria',
+      'codigo' => 'FU-NOV-05',
+      'tag' => 'Novedades',
+      'title' => '<span>NIGERIA</span>',
+      'subtitle' => 'Novedades',
+      'desc' => 'Verde intenso, cuello en V y el águila nigeriana.',
+      'feature' => 'assets/catalogo/novedades/nigeria/nigeria01.jpg',
+      'featureAlt' => 'Nigeria – Retro 90s Super Eagles',
+      'left' => 'assets/catalogo/novedades/manchester_city/manchester_city01.jpg',
+      'leftAlt' => 'Manchester City – Retro 90s Brother',
+      'right' => 'assets/catalogo/novedades/palmeiras/palmeiras01.jpg',
+      'rightAlt' => 'Palmeiras – Retro 90s Parmalat',
       'eager' => false,
     ],
   ];
@@ -96,7 +99,7 @@
         <div class="hero-slide__left">
           <span class="hero-slide__tag">{{ $slide['tag'] }}</span>
           <h2 class="hero-slide__title">{!! $slide['title'] !!}</h2>
-          <p class="hero-slide__subtitle">Fujeira Retro Series</p>
+          <p class="hero-slide__subtitle">{{ $slide['subtitle'] }}</p>
           <div class="hero-slide__divider"></div>
           <p class="hero-slide__desc">{{ $slide['desc'] }}</p>
         </div>

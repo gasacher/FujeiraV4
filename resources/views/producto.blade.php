@@ -56,6 +56,8 @@
               <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
             @elseif ($producto->novedad)
               <span class="catalog-card__badge catalog-card__badge--novedad">Novedad</span>
+            @elseif ($producto->rebajado())
+              <span class="catalog-card__badge catalog-card__badge--rebaja">Rebajado</span>
             @endif
             <img id="mainProductImg" src="{{ $producto->fotoPublica() }}" alt="{{ $producto->nombreVisible() }}" class="product-main-img" width="800" height="1000" fetchpriority="high" decoding="async">
           </div>
@@ -73,7 +75,12 @@
       <div class="col-md-6 text-light">
         <p class="catalog-product-category">{{ $producto->categoria }}</p>
         <h1 class="product-title">{{ $producto->nombreVisible() }}</h1>
-        <p class="price-text">${{ number_format($producto->precio, 0, ',', '.') }}</p>
+        <p class="price-text">
+          @if ($producto->rebajado())
+            <span class="catalog-price__before">${{ number_format($producto->precioAnterior, 0, ',', '.') }}</span>
+          @endif
+          ${{ number_format($producto->precio, 0, ',', '.') }}
+        </p>
         <p class="product-code">Código {{ $producto->codigo }}</p>
 
         @if ($producto->descripcionEsIdentidadRetro())

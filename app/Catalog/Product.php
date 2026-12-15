@@ -19,6 +19,7 @@ class Product
         public readonly bool $destacado,
         public readonly bool $preventa,
         public readonly bool $novedad = false,
+        public readonly ?int $precioAnterior = null,
         public readonly array $medidas = [],
         public readonly ?string $descripcion = null,
         public readonly ?string $preventaDetalle = null,
@@ -40,6 +41,7 @@ class Product
             destacado: (bool) ($row['destacado'] ?? false),
             preventa: (bool) ($row['preventa'] ?? false),
             novedad: (bool) ($row['novedad'] ?? false),
+            precioAnterior: isset($row['precio_anterior']) ? (int) $row['precio_anterior'] : null,
             medidas: array_values($row['medidas'] ?? []),
             descripcion: isset($row['descripcion']) ? (string) $row['descripcion'] : null,
             preventaDetalle: isset($row['preventa_detalle']) ? (string) $row['preventa_detalle'] : null,
@@ -61,6 +63,7 @@ class Product
             destacado: $this->destacado,
             preventa: $this->preventa,
             novedad: $this->novedad,
+            precioAnterior: $this->precioAnterior,
             medidas: $this->medidas,
             descripcion: $this->descripcion,
             preventaDetalle: $this->preventaDetalle,
@@ -71,6 +74,11 @@ class Product
     public function nombreVisible(): string
     {
         return $this->etiqueta ?? $this->nombre;
+    }
+
+    public function rebajado(): bool
+    {
+        return $this->precioAnterior !== null && $this->precioAnterior > $this->precio;
     }
 
     public function esRemera(): bool

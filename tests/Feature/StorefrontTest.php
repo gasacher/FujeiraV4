@@ -98,7 +98,22 @@ class StorefrontTest extends TestCase
             ->assertSee('Novedad')
             ->assertSee('Una joya de los noventa')
             ->assertSee('cultura de Manchester en una sola prenda')
+            ->assertSee('$70.000')
+            ->assertDontSee('Rebajado');
+
+        $this->get('/producto/FU-01')
+            ->assertOk()
+            ->assertSee('Rebajado')
+            ->assertSee('$30.000')
             ->assertSee('$40.000');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Descuento del 25% en Retro Series')
+            ->assertSee('MANCHESTER')
+            ->assertSee('PALMEIRAS')
+            ->assertSee('NIGERIA')
+            ->assertSee('manchester_city01', false);
     }
 
     public function test_catalog_search_filters_on_the_server(): void
