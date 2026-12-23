@@ -867,7 +867,7 @@ body {
     padding: 0.55rem 0;
     font-size: 0.65rem;
     letter-spacing: 0.14em;
-    border-radius: 12px;
+    border-radius: 9999px;
     margin-top: 0.75rem;
   }
 }
@@ -2890,7 +2890,7 @@ img {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.12em;
-  border-radius: 2px;
+  border-radius: 9999px;
   background: var(--fujeira-accent);
   color: var(--bg);
   text-decoration: none;
@@ -3195,6 +3195,7 @@ img {
   height: 44px;
   padding: 0 16px;
   border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -3345,7 +3346,7 @@ img {
 }
 
 .cta-fujeira-outline {
-  border-radius: 2px;
+  border-radius: 9999px;
   color: var(--text);
   border-color: rgba(255, 255, 255, 0.18);
 }
@@ -3621,7 +3622,7 @@ img {
 }
 
 .catalog-page .catalog-filters .btn {
-  border-radius: 2px;
+  border-radius: 9999px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: 0.72rem;
@@ -3637,9 +3638,17 @@ img {
 }
 
 .catalog-page .search-field,
-.catalog-page .input-group-text,
+.catalog-page .input-group {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.catalog-page .input-group-text {
+  border-radius: 10px 0 0 10px;
+}
+
 .catalog-page .form-control {
-  border-radius: 2px;
+  border-radius: 0 10px 10px 0;
 }
 
 .product-page .product-gallery__hero,
@@ -3708,7 +3717,7 @@ img {
 .product-page .form-control,
 .cart-page .form-control,
 .checkout-page .form-control {
-  border-radius: 2px;
+  border-radius: 10px;
   min-height: 46px;
 }
 
@@ -3824,4 +3833,66 @@ img {
     font-size: 11px;
     padding: 0 10px;
   }
+}
+
+.btn--primary,
+.cta-fujeira,
+.cta-fujeira-outline,
+.card__cta,
+.catalog-page .catalog-filters .btn,
+.cart-page .btn,
+.cart-drawer .cta-fujeira,
+.cart-drawer .cta-fujeira-outline,
+.btn-outline-light,
+.btn-outline-danger,
+.size-btn {
+  border-radius: 9999px;
+}
+
+.form-control,
+.form-select,
+.input-group-text {
+  border-radius: 10px;
+}
+
+.navbar-toggler {
+  border-radius: 10px;
+}
+
+.card__media,
+.catalog-img-wrapper,
+.catalog-page .catalog-img-wrapper,
+#destacados .catalog-img-wrapper,
+.product-page .product-gallery__hero,
+.product-page .product-main-img,
+.product-page .related-img,
+.nosotros-figure,
+.product-thumb,
+.product-thumb-btn {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card__tag,
+.catalog-card__badge,
+.card__num {
+  border-radius: 6px;
+}
+
+.product-page .product-desc--retro-identity,
+.product-page .product-material-callout,
+.nosotros-hero__panel,
+.contact-panel,
+.cart-panel,
+.cart-empty,
+.checkout-panel,
+.faqs-page .accordion-item {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.faqs-page .accordion,
+.faqs-page .accordion-button,
+.faqs-page .accordion-body {
+  border-radius: 0;
 }

@@ -51,7 +51,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda5">
+  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda6">
   @stack('head')
 </head>
 <body class="@yield('body-class')">
@@ -163,6 +163,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="{{ asset('js/tienda.js') }}?v=tienda5"></script>
+  <script src="{{ asset('js/tienda.js') }}?v=tienda6"></script>
 </body>
 </html>
