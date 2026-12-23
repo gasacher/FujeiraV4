@@ -15,7 +15,7 @@ class CheckoutController extends Controller
     public function show(CartSession $cart): View|RedirectResponse
     {
         if ($cart->detailed() === []) {
-            return redirect()->route('carrito.show')->withErrors(['carrito' => 'El carrito está vacío.']);
+            return redirect()->route('carrito.show')->withErrors(['carrito' => 'Tu carrito está vacío.']);
         }
 
         return view('checkout', [
@@ -29,7 +29,7 @@ class CheckoutController extends Controller
         $lineas = $cart->detailed();
 
         if ($lineas === []) {
-            return redirect()->route('carrito.show')->withErrors(['carrito' => 'El carrito está vacío.']);
+            return redirect()->route('carrito.show')->withErrors(['carrito' => 'Tu carrito está vacío.']);
         }
 
         $data = $request->validate([

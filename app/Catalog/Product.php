@@ -134,10 +134,6 @@ class Product
 
     public function descripcionPublica(): string
     {
-        if ($this->precio === 80000) {
-            return 'Camisetas importadas calidad G5';
-        }
-
         if ($this->descripcion) {
             return $this->descripcion;
         }
@@ -151,10 +147,10 @@ class Product
         }
 
         if ($this->esCuadro()) {
-            return 'Una pieza decorativa con identidad futbolera, ideal para llevar la pasión a tu espacio.';
+            return 'Cuadro de arte futbolero para tu pared, con marco a elección.';
         }
 
-        return 'Una retro con historia, seleccionada por FUJEIRA.';
+        return 'Remera Fujeira de diseño propio.';
     }
 
     public function descripcionEsIdentidadRetro(): bool

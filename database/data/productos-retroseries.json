@@ -2,9 +2,9 @@
   {
     "codigo": "FU-01",
     "proveedor": "retro_series",
-    "nombre": "Los diablos rojos",
+    "nombre": "Los Diablos Rojos",
     "categoria": "Fujeira Retro Series",
-    "precio": 40000,
+    "precio": 30000,
     "destacado": true,
     "fotos": [
       "assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png",
@@ -21,7 +21,7 @@
     "proveedor": "retro_series",
     "nombre": "Los Xeneizes",
     "categoria": "Fujeira Retro Series",
-    "precio": 40000,
+    "precio": 30000,
     "destacado": false,
     "fotos": [
       "assets/catalogo/retro_series/los xeneixes/boca01.png",
@@ -38,7 +38,7 @@
     "proveedor": "retro_series",
     "nombre": "Cuervos",
     "categoria": "Fujeira Retro Series",
-    "precio": 40000,
+    "precio": 30000,
     "destacado": false,
     "fotos": [
       "assets/catalogo/retro_series/cuervos/cuervos01.png",
@@ -55,28 +55,12 @@
     "proveedor": "retro_series",
     "nombre": "El Fortín",
     "categoria": "Fujeira Retro Series",
-    "precio": 40000,
+    "precio": 30000,
     "destacado": false,
     "fotos": [
       "assets/catalogo/retro_series/el_fortin/el_fortin01.png",
       "assets/catalogo/retro_series/el_fortin/el_fortin03.png",
       "assets/catalogo/retro_series/el_fortin/el_fortin02.png"
-    ],
-    "talles": ["S", "M", "L", "XL", "XXL"],
-    "stock": { "S": 0, "M": 0, "L": 5, "XL": 5, "XXL": 0 }
-  },
-  {
-    "codigo": "FU-PREV-SP1",
-    "proveedor": "retro_series",
-    "nombre": "Sin permiso",
-    "categoria": "Fujeira Retro Series",
-    "precio": 40000,
-    "destacado": false,
-    "fotos": [
-      "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov1_blanca.png",
-      "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov1.png",
-      "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov2.png",
-      "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov3.png"
     ],
     "talles": ["S", "M", "L", "XL", "XXL"],
     "stock": { "S": 0, "M": 0, "L": 5, "XL": 5, "XXL": 0 }

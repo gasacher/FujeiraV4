@@ -15,13 +15,29 @@ class StoreCheckoutTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Los diablos rojos')
-            ->assertSee('hero-slide__mockup', false)
-            ->assertSee('id="destacados"', false)
-            ->assertSee('Cuadros destacados')
-            ->assertSee('hero-nav--next', false)
-            ->assertSee('instagram-strip', false)
-            ->assertSee('id="searchInput"', false)
+            ->assertSee('Los Diablos Rojos')
+            ->assertSee('Los Xeneizes')
+            ->assertSee('Retro Series')
+            ->assertSee('Cómo funciona')
+            ->assertSee('DISEÑOS PROPIOS EN EDICIÓN LIMITADA · ENVÍOS A CABA, GBA Y TODO EL PAÍS')
+            ->assertSee('data-hero-series', false)
+            ->assertSee('id="retro-series"', false)
+            ->assertDontSee('Nº01')
+            ->assertSee('$30.000')
+            ->assertDontSee('$40.000')
+            ->assertDontSee('Sin permiso')
+            ->assertDontSee('FU-PREV-SP1')
+            ->assertSee('Carrito')
+            ->assertSee('(0)')
+            ->assertDontSee('25%')
+            ->assertSee('css/main.css?v=tienda8', false)
+            ->assertSee('Space+Grotesk', false)
+            ->assertDontSee('Bebas+Neue', false)
+            ->assertSee('Seguinos en Instagram')
+            ->assertSee('assets/img/ig1.webp', false)
+            ->assertDontSee('>Edición limitada<', false)
+            ->assertDontSee('Algodón 100% · Diseño propio')
+            ->assertDontSee('Rebajado')
             ->assertSee('rel="preconnect"', false);
     }
 
@@ -30,8 +46,10 @@ class StoreCheckoutTest extends TestCase
         $this->get('/catalogo?categoria=Fujeira%20Retro%20Series')
             ->assertOk()
             ->assertSee('catalog-page', false)
-            ->assertSee('Los diablos rojos')
-            ->assertDontSee('Román');
+            ->assertSee('Los Diablos Rojos')
+            ->assertDontSee('Román')
+            ->assertDontSee('Sin permiso')
+            ->assertSee('$30.000');
     }
 
     public function test_out_of_stock_size_cannot_be_added(): void
@@ -42,7 +60,7 @@ class StoreCheckoutTest extends TestCase
             'cantidad' => 1,
         ])->assertRedirect()->assertSessionHasErrors('carrito');
 
-        $this->get('/carrito')->assertSee('Tu carrito está vacío');
+        $this->get('/carrito')->assertSee('Todavía no sumaste nada');
     }
 
     public function test_checkout_charges_the_catalog_price_and_redirects_to_mercado_pago(): void
@@ -74,7 +92,7 @@ class StoreCheckoutTest extends TestCase
 
         $order = Order::first();
         $this->assertNotNull($order);
-        $this->assertSame(80000, $order->total);
+        $this->assertSame(60000, $order->total);
         $this->assertSame('pref-1', $order->mp_preference_id);
         $this->assertSame('pendiente_pago', $order->estado);
 
@@ -82,7 +100,7 @@ class StoreCheckoutTest extends TestCase
             $item = $request->data()['items'][0];
 
             return $request->hasHeader('Authorization', 'Bearer TEST-placeholder-token')
-                && (float) $item['unit_price'] === 40000.0
+                && (float) $item['unit_price'] === 30000.0
                 && $item['quantity'] === 2
                 && $item['currency_id'] === 'ARS';
         });
