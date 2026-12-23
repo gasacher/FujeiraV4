@@ -30,7 +30,11 @@ class StoreCheckoutTest extends TestCase
             ->assertSee('Carrito')
             ->assertSee('(0)')
             ->assertDontSee('25%')
-            ->assertSee('css/main.css?v=tienda6', false)
+            ->assertSee('css/main.css?v=tienda7', false)
+            ->assertSee('Seguinos en Instagram')
+            ->assertSee('assets/img/ig1.webp', false)
+            ->assertDontSee('>Edición limitada<', false)
+            ->assertDontSee('Algodón 100% · Diseño propio')
             ->assertDontSee('Rebajado')
             ->assertSee('rel="preconnect"', false);
     }

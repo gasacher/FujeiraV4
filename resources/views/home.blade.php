@@ -116,10 +116,38 @@
       <h2 class="how__title">CÓMO FUNCIONA</h2>
     </div>
     <div class="how__grid">
-      <div class="step"><span class="step__n">01</span><h3 class="step__t">Elegís tu remera</h3><p class="step__d">Diseños propios en edición limitada. La que te representa.</p></div>
-      <div class="step"><span class="step__n">02</span><h3 class="step__t">La sumás al carrito</h3><p class="step__d">Abonás fácil y seguro por Mercado Pago.</p></div>
-      <div class="step"><span class="step__n">03</span><h3 class="step__t">Coordinamos el envío</h3><p class="step__d">Te escribimos por WhatsApp para definir envío o retiro y seguir tu pedido.</p></div>
-      <div class="step"><span class="step__n">04</span><h3 class="step__t">Llega tu Fujeira</h3><p class="step__d">Recibís tu prenda con el sello Retro Series.</p></div>
+      <div class="step" tabindex="0"><span class="step__n">01</span><h3 class="step__t">Elegís tu remera</h3><p class="step__d">Diseños propios en edición limitada. La que te representa.</p></div>
+      <div class="step" tabindex="0"><span class="step__n">02</span><h3 class="step__t">La sumás al carrito</h3><p class="step__d">Abonás fácil y seguro por Mercado Pago.</p></div>
+      <div class="step" tabindex="0"><span class="step__n">03</span><h3 class="step__t">Coordinamos el envío</h3><p class="step__d">Te escribimos por WhatsApp para definir envío o retiro y seguir tu pedido.</p></div>
+      <div class="step" tabindex="0"><span class="step__n">04</span><h3 class="step__t">Llega tu Fujeira</h3><p class="step__d">Recibís tu prenda con el sello Retro Series.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="instagram-strip">
+  <div class="wrap">
+    <div class="instagram-strip__head">
+      <div>
+        <div class="eyebrow">Comunidad FUJEIRA</div>
+        <h2 class="catalog__title">Seguinos en Instagram</h2>
+      </div>
+      <a href="https://instagram.com/fujeirastore" target="_blank" rel="noopener noreferrer" class="cta-fujeira">@fujeirastore</a>
+    </div>
+    <div class="insta-grid">
+      @foreach ([
+        ['assets/img/ig1.png', 'Post de FUJEIRA: El Fortín Retro Series en un bar de Vélez'],
+        ['assets/img/ig2.png', 'Post de FUJEIRA: remera El Fortín en la tribuna'],
+        ['assets/img/ig3.png', 'Post de FUJEIRA: ilustración El Fortín, Orgullo de Liniers'],
+        ['assets/img/ig4.png', 'Post de FUJEIRA: remera Retro Series en un bar de San Lorenzo'],
+        ['assets/img/ig5.png', 'Post de FUJEIRA: ilustración Cuervos, El Ciclón de Boedo'],
+        ['assets/img/ig6.png', 'Post de FUJEIRA: remera Cuervos en la calle'],
+      ] as [$foto, $alt])
+        <div class="insta-item">
+          <a class="insta-link" href="https://instagram.com/fujeirastore" target="_blank" rel="noopener noreferrer" aria-label="{{ $alt }}">
+            <img src="{{ \App\Support\Site::image($foto) }}" alt="{{ $alt }}" width="800" height="800" loading="lazy" decoding="async">
+          </a>
+        </div>
+      @endforeach
     </div>
   </div>
 </section>

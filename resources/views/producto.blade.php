@@ -59,8 +59,6 @@
               <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
             @elseif ($producto->sinStock())
               <span class="catalog-card__badge catalog-card__badge--no-stock">Sin stock</span>
-            @elseif (strcasecmp($producto->categoria, 'Fujeira Retro Series') === 0)
-              <span class="card__tag">Edición limitada</span>
             @endif
             @if ($serieNumero)
               <span class="card__num">Nº{{ str_pad((string) $serieNumero, 2, '0', STR_PAD_LEFT) }}</span>

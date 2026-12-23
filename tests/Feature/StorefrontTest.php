@@ -88,7 +88,9 @@ class StorefrontTest extends TestCase
             $this->get($path)
                 ->assertOk()
                 ->assertSee('DISEÑOS PROPIOS EN EDICIÓN LIMITADA · ENVÍOS A CABA, GBA Y TODO EL PAÍS')
-                ->assertSee('css/main.css?v=tienda6', false)
+                ->assertSee('css/main.css?v=tienda7', false)
+                ->assertSee('bi-instagram', false)
+                ->assertSee('hilo-mark', false)
                 ->assertSee('Carrito')
                 ->assertDontSee('25%');
         }

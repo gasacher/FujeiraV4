@@ -51,7 +51,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda6">
+  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda7">
   @stack('head')
 </head>
 <body class="@yield('body-class')">
@@ -115,14 +115,45 @@
         </nav>
         <div class="footer__contact">
           <a href="mailto:fujeiraretrostore@gmail.com">fujeiraretrostore@gmail.com</a>
-          <span>
-            <a href="https://instagram.com/fujeirastore" target="_blank" rel="noopener noreferrer">Instagram</a>
-            ·
-            <a href="https://wa.me/5491130124589" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          </span>
+          <div class="footer__socials">
+            <a href="https://instagram.com/fujeirastore" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://wa.me/5491130124589" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          </div>
         </div>
       </div>
-      <div class="footer-copy">© {{ date('Y') }} FUJEIRA Retro Store — Hecho con alma de potrero · Design by hilo</div>
+      <div class="footer-copy">
+        <span>© {{ date('Y') }} FUJEIRA Retro Store — Hecho con alma de potrero.</span>
+        <span class="hilo-credit">
+          <span>Design by</span>
+          <span class="hilo-mark" aria-label="Hilo">
+            <svg class="hilo-mark__icon" width="16" height="16" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="hilo-lv" x1="55" y1="20" x2="20" y2="76" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#C6FF34"></stop>
+                  <stop offset="1" stop-color="#8B5CF6"></stop>
+                </linearGradient>
+                <linearGradient id="hilo-vw" x1="20" y1="76" x2="80" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#8B5CF6"></stop>
+                  <stop offset="1" stop-color="#F4F3EF"></stop>
+                </linearGradient>
+                <linearGradient id="hilo-wl" x1="80" y1="64" x2="55" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#F4F3EF"></stop>
+                  <stop offset="1" stop-color="#C6FF34"></stop>
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke-width="4.5" stroke-linecap="round">
+                <line x1="55" y1="20" x2="20" y2="76" stroke="url(#hilo-lv)"></line>
+                <line x1="20" y1="76" x2="80" y2="64" stroke="url(#hilo-vw)"></line>
+                <line x1="80" y1="64" x2="55" y2="20" stroke="url(#hilo-wl)"></line>
+              </g>
+              <circle cx="55" cy="20" r="9" fill="#C6FF34"></circle>
+              <circle cx="20" cy="76" r="10.5" fill="#8B5CF6"></circle>
+              <circle cx="80" cy="64" r="8.5" fill="#F4F3EF"></circle>
+            </svg>
+            <span class="hilo-mark__word">hilo</span>
+          </span>
+        </span>
+      </div>
     </div>
   </footer>
 
@@ -163,6 +194,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="{{ asset('js/tienda.js') }}?v=tienda6"></script>
+  <script src="{{ asset('js/tienda.js') }}?v=tienda7"></script>
 </body>
 </html>
