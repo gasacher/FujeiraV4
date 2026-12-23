@@ -176,6 +176,7 @@
             <input class="form-control mb-3" id="cantidad" name="cantidad" type="number" min="1" max="10" value="1" required>
             <button class="cta-fujeira" type="submit">Agregar al carrito</button>
           </form>
+          <p class="product-shipping-note small mt-3 mb-0">Enviamos a CABA, Gran Buenos Aires y Provincia de Buenos Aires. El envío lo paga el comprador y suele demorar entre 5 y 7 días hábiles.</p>
         @endif
       </div>
     </div>

@@ -1126,6 +1126,46 @@ body {
   flex-shrink: 0;
 }
 
+.cart-item--store {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.cart-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+.cart-item-update {
+  display: flex;
+  gap: 0.5rem;
+}
+.cart-item-update .form-control {
+  width: 5rem;
+}
+.product-shipping-note {
+  color: rgba(255, 255, 255, 0.72);
+}
+@media (max-width: 768px) {
+  .cart-item--store {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .cart-item-actions {
+    grid-column: 1 / -1;
+    justify-content: stretch;
+  }
+  .cart-item-update {
+    flex: 1 1 auto;
+  }
+  .cart-item-actions .btn {
+    white-space: nowrap;
+  }
+}
+
 .checkout-mp-note {
   margin-top: 0.75rem;
   text-align: center;
@@ -1290,6 +1330,32 @@ body {
   text-align: center;
   font-size: 0.82rem;
   opacity: 0.75;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+.hilo-credit,
+.hilo-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: inherit;
+  text-decoration: none;
+}
+.hilo-mark__icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+.hilo-mark__word {
+  font-family: "Unbounded", "League Spartan", sans-serif;
+  font-weight: 800;
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
 @media (max-width: 768px) {
   .footer-fujeira {

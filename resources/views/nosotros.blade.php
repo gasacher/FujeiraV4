@@ -1,7 +1,7 @@
 @extends('layouts.store')
 
 @section('title', 'Nosotros | FUJEIRA')
-@section('description', 'FUJEIRA diseña remeras Retro Series y cuadros de arte futbolero. Diseños que nacen del apodo, la fecha y la mística de la tribuna.')
+@section('description', 'FUJEIRA diseña remeras Retro Series. Diseños que nacen del apodo, la fecha y la mística de la tribuna.')
 @section('canonical', \App\Support\Site::url('/nosotros'))
 @section('body-class', 'inner-page nosotros-page')
 
@@ -20,8 +20,7 @@
         <img src="{{ \App\Support\Site::image('assets/img/retroseries_serie01.png') }}" alt="Fujeira Retro Series" class="img-fluid" width="900" height="1200" loading="lazy" decoding="async">
       </div>
       <div class="col-md-6">
-        <p>FUJEIRA es una marca de remeras de diseño propio y cuadros de arte futbolero. La línea Retro Series toma apodos, fechas y colores de la tribuna y los convierte en prendas de edición limitada.</p>
-        <p>Los cuadros son para el espacio del hincha: piezas para colgar, con marco a elección.</p>
+        <p>FUJEIRA es una marca de remeras de diseño propio. La línea Retro Series toma apodos, fechas y colores de la tribuna y los convierte en prendas de edición limitada.</p>
         <a class="cta-fujeira" href="{{ route('catalogo') }}">Ver el catálogo</a>
       </div>
     </div>

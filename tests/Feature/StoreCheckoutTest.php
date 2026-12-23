@@ -18,7 +18,8 @@ class StoreCheckoutTest extends TestCase
             ->assertSee('Los diablos rojos')
             ->assertSee('hero-slide__mockup', false)
             ->assertSee('id="destacados"', false)
-            ->assertSee('Cuadros destacados')
+            ->assertDontSee('Cuadros destacados')
+            ->assertDontSee('Novedades')
             ->assertSee('hero-nav--next', false)
             ->assertSee('instagram-strip', false)
             ->assertSee('id="searchInput"', false)
@@ -94,8 +95,8 @@ class StoreCheckoutTest extends TestCase
         Http::fake();
 
         $this->post('/carrito', [
-            'codigo' => 'DEC-CUA-01',
-            'marco' => 'Negro',
+            'codigo' => 'FU-01',
+            'talle' => 'L',
             'cantidad' => 1,
         ]);
 

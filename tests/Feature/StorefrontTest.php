@@ -25,9 +25,10 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
             ->assertSee('https://fujeiraretrostore.com/producto/FU-01', false)
-            ->assertSee('https://fujeiraretrostore.com/producto/DEC-CUA-01', false)
-            ->assertSee('https://fujeiraretrostore.com/producto/DEC-CUA-16', false)
+            ->assertSee('https://fujeiraretrostore.com/producto/FU-PREV-02', false)
             ->assertSee('https://fujeiraretrostore.com/catalogo', false)
+            ->assertDontSee('DEC-CUA-', false)
+            ->assertDontSee('FU-NOV-', false)
             ->assertDontSee('github.io', false)
             ->assertDontSee('.html', false);
     }
@@ -50,74 +51,52 @@ class StorefrontTest extends TestCase
             ->assertSee('https://fujeiraretrostore.com/', false)
             ->assertSee('"priceCurrency":"ARS"', false)
             ->assertSee('BreadcrumbList', false)
-            ->assertSee('InStock', false);
-
-        $this->get('/producto/DEC-CUA-16')
-            ->assertOk()
-            ->assertSee('Dinho')
-            ->assertDontSee('Dinhno')
-            ->assertSee('30×40 cm')
-            ->assertDontSee('100% algodón');
+            ->assertSee('InStock', false)
+            ->assertSee('CABA, Gran Buenos Aires y Provincia de Buenos Aires');
     }
 
-    public function test_duplicate_cuadro_names_keep_their_code(): void
-    {
-        $this->get('/catalogo?categoria=cuadros')
-            ->assertOk()
-            ->assertSee('Román · DEC-CUA-02')
-            ->assertSee('Román · DEC-CUA-17')
-            ->assertSee('Messi · DEC-CUA-04')
-            ->assertSee('Messi · DEC-CUA-15')
-            ->assertSee('id="searchInput"', false);
-    }
-
-    public function test_novedades_is_its_own_shelf_in_the_catalog(): void
+    public function test_store_only_sells_retro_series(): void
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('id="novedades"', false)
+            ->assertSee('id="destacados"', false)
             ->assertSee('id="buscador"', false)
             ->assertSee('Buscá en todo el catálogo')
             ->assertSee('>Buscar<', false)
-            ->assertSee('Manchester City – Retro 90s Brother')
-            ->assertSee('Ver novedades');
+            ->assertSee('Los diablos rojos')
+            ->assertSee('Los Xeneizes')
+            ->assertSee('Cuervos')
+            ->assertSee('El Fortín')
+            ->assertSee('LOS')
+            ->assertSee('DIABLOS')
+            ->assertSee('XENEIZES')
+            ->assertSee('CUERVOS')
+            ->assertSee('diablos_rojos02', false)
+            ->assertSee('Design by')
+            ->assertSee('hilo')
+            ->assertDontSee('Novedades')
+            ->assertDontSee('Manchester City')
+            ->assertDontSee('Cuadros destacados')
+            ->assertDontSee('Román');
 
         $inicio = $this->get('/')->getContent();
-        $this->assertLessThan(strpos($inicio, 'id="novedades"'), strpos($inicio, 'id="buscador"'));
-        $this->assertLessThan(strpos($inicio, 'Ver novedades'), strpos($inicio, 'id="buscador"'));
+        $this->assertLessThan(strpos($inicio, 'id="destacados"'), strpos($inicio, 'id="buscador"'));
 
-        $this->get('/catalogo?categoria=Fujeira%20Retro%20Series')
+        $this->get('/catalogo')
             ->assertOk()
+            ->assertSee('Los diablos rojos')
             ->assertDontSee('Manchester City')
-            ->assertDontSee('Sin permiso');
-
-        $this->get('/producto/FU-PREV-SP1')->assertNotFound();
+            ->assertDontSee('Román')
+            ->assertDontSee('Novedades');
 
         $this->get('/catalogo?categoria=novedades')
             ->assertOk()
-            ->assertSee('Manchester City – Retro 90s Brother')
-            ->assertSee('Palmeiras – Retro 90s Parmalat')
-            ->assertSee('FC St. Pauli – Brown & White')
-            ->assertSee('Argentina – Tres Estrellas')
-            ->assertSee('Nigeria – Retro 90s Super Eagles')
-            ->assertSee('Manchester United – Retro Paint')
-            ->assertDontSee('Todavía no hay novedades.')
-            ->assertDontSee('Los diablos rojos')
-            ->assertDontSee('Román');
+            ->assertSee('Los diablos rojos')
+            ->assertDontSee('Manchester City');
 
-        $this->get('/producto/FU-NOV-01')
-            ->assertOk()
-            ->assertSee('Novedad')
-            ->assertSee('Una joya de los noventa')
-            ->assertSee('cultura de Manchester en una sola prenda')
-            ->assertSee('$60.000')
-            ->assertDontSee('$52.500')
-            ->assertSee('Rebajado')
-            ->assertSee('Novedad')
-            ->assertSee('value="L"', false)
-            ->assertDontSee('value="S"', false)
-            ->assertDontSee('value="XL"', false)
-            ->assertDontSee('100% algodón');
+        $this->get('/producto/FU-NOV-01')->assertNotFound();
+        $this->get('/producto/DEC-CUA-01')->assertNotFound();
+        $this->get('/producto/FU-PREV-SP1')->assertNotFound();
 
         $this->get('/producto/FU-01')
             ->assertOk()
@@ -125,39 +104,22 @@ class StorefrontTest extends TestCase
             ->assertSee('$30.000')
             ->assertDontSee('$40.000');
 
-        $this->get('/producto/FU-NOV-04')
-            ->assertOk()
-            ->assertSee('$70.000')
-            ->assertSee('Composición')
-            ->assertSee('Calidad G5')
-            ->assertDontSee('100% algodón');
-
-        $this->get('/producto/FU-NOV-03')
-            ->assertOk()
-            ->assertSee('$70.000')
-            ->assertSee('Calidad G5')
-            ->assertDontSee('100% algodón');
-
         $this->get('/')
             ->assertOk()
-            ->assertSee('Descuento del 25% en toda la web')
-            ->assertSee('MANCHESTER')
-            ->assertSee('PALMEIRAS')
-            ->assertSee('NIGERIA')
-            ->assertSee('manchester_city01', false);
+            ->assertSee('Descuento del 25% en toda la web');
     }
 
     public function test_catalog_search_filters_on_the_server(): void
     {
-        $this->get('/catalogo?q=Dinho')
+        $this->get('/catalogo?q=Xeneizes')
             ->assertOk()
-            ->assertSee('Dinho')
-            ->assertDontSee('Román');
+            ->assertSee('Los Xeneizes')
+            ->assertDontSee('Los diablos rojos');
 
-        $this->get('/catalogo?categoria=cuadros&q=Manchester')
+        $this->get('/catalogo?q=Manchester')
             ->assertOk()
-            ->assertSee('Manchester City – Retro 90s Brother')
-            ->assertDontSee('Román · DEC-CUA-02');
+            ->assertDontSee('Manchester City')
+            ->assertDontSee('Los diablos rojos');
     }
 
     public function test_faqs_expose_faqpage_schema(): void
@@ -165,7 +127,8 @@ class StorefrontTest extends TestCase
         $this->get('/faqs')
             ->assertOk()
             ->assertSee('FAQPage', false)
-            ->assertSee('¿Qué voy a encontrar en FUJEIRA?');
+            ->assertSee('¿Qué voy a encontrar en FUJEIRA?')
+            ->assertDontSee('cuadros de arte');
     }
 
     public function test_cart_keeps_a_way_back_and_checkout_shows_the_variant(): void
@@ -184,22 +147,34 @@ class StorefrontTest extends TestCase
         $this->get('/carrito')
             ->assertOk()
             ->assertSee('Seguir comprando')
-            ->assertSee('Talle: L');
+            ->assertSee('Talle: L')
+            ->assertSee('Quitar')
+            ->assertSee('CABA, GBA y Provincia de Buenos Aires');
 
         $this->get('/checkout')
             ->assertOk()
             ->assertSee('Talle L')
-            ->assertSee('El envío se confirma por WhatsApp después del pago');
+            ->assertSee('CABA, GBA y Provincia de Buenos Aires')
+            ->assertDontSee('El precio lo define el catálogo del servidor');
     }
 
-    public function test_checkout_summary_shows_the_frame(): void
+    public function test_expired_form_returns_to_the_product_with_a_message(): void
     {
-        $this->post('/carrito', [
-            'codigo' => 'DEC-CUA-01',
-            'marco' => 'Negro',
-            'cantidad' => 1,
-        ]);
+        $this->app['env'] = 'local';
 
-        $this->get('/checkout')->assertOk()->assertSee('Marco Negro');
+        $this->from('/producto/FU-01')->post('/carrito', [
+            'codigo' => 'FU-01',
+            'talle' => 'L',
+            'cantidad' => 1,
+            '_token' => 'vencido',
+        ])->assertRedirect('/producto/FU-01')
+            ->assertSessionHasErrors('carrito');
+    }
+
+    public function test_www_host_redirects_to_the_canonical_domain(): void
+    {
+        $this->get('https://www.fujeiraretrostore.com/catalogo')
+            ->assertStatus(301)
+            ->assertRedirect('https://fujeiraretrostore.com/catalogo');
     }
 }

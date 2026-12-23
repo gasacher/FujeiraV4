@@ -7,7 +7,7 @@
 
 @php
   $faqs = [
-      ['q' => '¿Qué voy a encontrar en FUJEIRA?', 'a' => 'Dos líneas: Fujeira Retro Series, remeras de diseño propio, y cuadros de arte para el espacio del hincha.'],
+      ['q' => '¿Qué voy a encontrar en FUJEIRA?', 'a' => 'Fujeira Retro Series: remeras de diseño propio, con estética retro y referencias de la tribuna.'],
       ['q' => '¿El catálogo muestra el stock?', 'a' => 'Sí. En cada remera se habilitan solo los talles con unidades. La confirmación final del pedido se coordina antes del despacho.'],
       ['q' => '¿Cómo es la compra y el envío?', 'a' => 'Elegís el producto, lo sumás al carrito, completás tus datos y pagás con Mercado Pago. Enviamos a CABA, Gran Buenos Aires y Provincia de Buenos Aires. El envío lo paga el comprador y suele demorar entre 5 y 7 días hábiles.'],
       ['q' => '¿Puedo cambiar una camiseta?', 'a' => 'Sí, si está en las mismas condiciones en que fue entregada. El cambio de talle o modelo se coordina por WhatsApp.'],

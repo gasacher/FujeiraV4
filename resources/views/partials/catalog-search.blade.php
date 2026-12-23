@@ -3,7 +3,7 @@
   <div class="search-field">
     <label class="visually-hidden" for="searchInput">Buscar en todo el catálogo</label>
     <div class="catalog-search__row">
-      <input type="search" id="searchInput" name="q" value="{{ $q ?? '' }}" placeholder="Remera, cuadro o diseño" autocomplete="off">
+      <input type="search" id="searchInput" name="q" value="{{ $q ?? '' }}" placeholder="Remera o diseño" autocomplete="off">
       <button class="catalog-search__submit" type="submit">Buscar</button>
     </div>
     @if (! empty($live))

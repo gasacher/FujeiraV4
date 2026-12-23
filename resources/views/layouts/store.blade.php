@@ -6,11 +6,11 @@
   @php
     $pageTitle = trim($__env->yieldContent('title'));
     if ($pageTitle === '') {
-        $pageTitle = 'FUJEIRA | Remeras de diseño propio, cuadros y arte futbolero';
+        $pageTitle = 'FUJEIRA | Remeras de diseño propio Retro Series';
     }
     $pageDescription = trim($__env->yieldContent('description'));
     if ($pageDescription === '') {
-        $pageDescription = 'FUJEIRA: remeras de diseño propio, cuadros y arte futbolero. Fujeira Retro Series y envíos en Argentina.';
+        $pageDescription = 'FUJEIRA: remeras de diseño propio Fujeira Retro Series. Envíos en Argentina.';
     }
     $canonical = trim($__env->yieldContent('canonical'));
     if ($canonical === '') {
@@ -42,9 +42,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&family=League+Spartan:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&family=League+Spartan:wght@400;600;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda10">
+  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda11">
   @stack('head')
 </head>
 <body class="@yield('body-class')">
@@ -63,7 +63,6 @@
       <div class="collapse navbar-collapse justify-content-end" id="mainNav">
         <ul class="navbar-nav align-items-lg-center gap-lg-3">
           <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ route('catalogo', ['categoria' => 'novedades']) }}">Novedades</a></li>
           <li class="nav-item"><a class="nav-link" href="{{ route('catalogo') }}">Catálogo</a></li>
           <li class="nav-item"><a class="nav-link" href="{{ route('nosotros') }}">Nosotros</a></li>
           <li class="nav-item"><a class="nav-link" href="{{ route('faqs') }}">FAQs</a></li>
@@ -101,7 +100,6 @@
         </div>
         <div class="col-md-6 text-center">
           <nav class="footer-links-line d-flex justify-content-center align-items-center gap-4 flex-wrap">
-            <a href="{{ route('catalogo', ['categoria' => 'novedades']) }}" class="footer-link">Novedades</a>
             <a href="{{ route('catalogo') }}" class="footer-link">Catálogo</a>
             <a href="{{ route('faqs') }}" class="footer-link">Preguntas frecuentes</a>
             <a href="{{ route('contacto') }}" class="footer-link">Contacto</a>
@@ -115,7 +113,10 @@
           </div>
         </div>
       </div>
-      <div class="footer-copy">© {{ date('Y') }} FUJEIRA Retro Store — Hecho con alma de potrero.</div>
+      <div class="footer-copy">
+        <span>© {{ date('Y') }} FUJEIRA Retro Store — Hecho con alma de potrero.</span>
+        @include('partials.hilo-mark')
+      </div>
     </div>
   </footer>
 

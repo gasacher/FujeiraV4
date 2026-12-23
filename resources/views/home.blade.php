@@ -1,69 +1,69 @@
 @extends('layouts.store')
 
-@section('title', 'FUJEIRA | Remeras de diseño propio, cuadros y arte futbolero')
-@section('description', 'FUJEIRA: remeras de diseño propio de Fujeira Retro Series y cuadros de arte futbolero. Edición limitada, con envío que se confirma por WhatsApp.')
+@section('title', 'FUJEIRA | Remeras de diseño propio Retro Series')
+@section('description', 'FUJEIRA: remeras de diseño propio de Fujeira Retro Series. Edición limitada, con envío que se confirma por WhatsApp.')
 @section('canonical', \App\Support\Site::url('/'))
-@section('og-image', \App\Support\Site::imageAbsolute('assets/catalogo/novedades/manchester_city/manchester_city01.jpg'))
+@section('og-image', \App\Support\Site::imageAbsolute('assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png'))
 @section('body-class', 'home-page')
 
 @push('head')
   <link rel="preload" as="image" href="{{ \App\Support\Site::image('assets/img/Logolima_transparente.png') }}">
-  <link rel="preload" as="image" href="{{ \App\Support\Site::image('assets/catalogo/novedades/manchester_city/manchester_city01.jpg') }}" fetchpriority="high">
+  <link rel="preload" as="image" href="{{ \App\Support\Site::image('assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png') }}" fetchpriority="high">
 @endpush
 
 @section('content')
 @php
   $slides = [
     [
-      'modifier' => 'city',
-      'codigo' => 'FU-NOV-01',
-      'tag' => 'Novedades',
-      'title' => 'MANCHESTER<br><span>CITY</span>',
-      'subtitle' => 'Novedades',
-      'desc' => 'Celeste clásico, cuello polo y el sponsor Brother.',
-      'feature' => 'assets/catalogo/novedades/manchester_city/manchester_city01.jpg',
-      'featureAlt' => 'Manchester City – Retro 90s Brother',
-      'left' => 'assets/catalogo/novedades/palmeiras/palmeiras01.jpg',
-      'leftAlt' => 'Palmeiras – Retro 90s Parmalat',
-      'right' => 'assets/catalogo/novedades/nigeria/nigeria01.jpg',
-      'rightAlt' => 'Nigeria – Retro 90s Super Eagles',
+      'modifier' => 'diablos',
+      'codigo' => 'FU-01',
+      'tag' => 'Nueva colección',
+      'title' => 'LOS<br><span>DIABLOS</span><br>ROJOS',
+      'subtitle' => 'Fujeira Retro Series',
+      'desc' => 'Rey de Copas desde 1905. Edición limitada disponible.',
+      'feature' => 'assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png',
+      'featureAlt' => 'Remera Fujeira Retro Series Diablos Rojos',
+      'left' => 'assets/catalogo/retro_series/los xeneixes/boca01.png',
+      'leftAlt' => 'Remera Fujeira Retro Series Los Xeneizes',
+      'right' => 'assets/catalogo/retro_series/cuervos/cuervos01.png',
+      'rightAlt' => 'Remera Fujeira Retro Series Cuervos',
       'eager' => true,
     ],
     [
-      'modifier' => 'palmeiras',
-      'codigo' => 'FU-NOV-02',
-      'tag' => 'Novedades',
-      'title' => '<span>PALMEIRAS</span>',
-      'subtitle' => 'Novedades',
-      'desc' => 'Franjas verdes y blancas, y el sponsor Parmalat.',
-      'feature' => 'assets/catalogo/novedades/palmeiras/palmeiras01.jpg',
-      'featureAlt' => 'Palmeiras – Retro 90s Parmalat',
-      'left' => 'assets/catalogo/novedades/nigeria/nigeria01.jpg',
-      'leftAlt' => 'Nigeria – Retro 90s Super Eagles',
-      'right' => 'assets/catalogo/novedades/manchester_city/manchester_city01.jpg',
-      'rightAlt' => 'Manchester City – Retro 90s Brother',
+      'modifier' => 'xeneizes',
+      'codigo' => 'FU-PREV-02',
+      'tag' => 'Retro Series',
+      'title' => 'LOS<br><span>XENEIZES</span>',
+      'subtitle' => 'Fujeira Retro Series',
+      'desc' => 'Azul y oro en el pecho. Diseño propio, mística de La Boca.',
+      'feature' => 'assets/catalogo/retro_series/los xeneixes/boca01.png',
+      'featureAlt' => 'Remera Fujeira Retro Series Los Xeneizes',
+      'left' => 'assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png',
+      'leftAlt' => 'Remera Fujeira Retro Series Diablos Rojos',
+      'right' => 'assets/catalogo/retro_series/cuervos/cuervos01.png',
+      'rightAlt' => 'Remera Fujeira Retro Series Cuervos',
       'eager' => false,
     ],
     [
-      'modifier' => 'nigeria',
-      'codigo' => 'FU-NOV-05',
-      'tag' => 'Novedades',
-      'title' => '<span>NIGERIA</span>',
-      'subtitle' => 'Novedades',
-      'desc' => 'Verde intenso, cuello en V y el águila nigeriana.',
-      'feature' => 'assets/catalogo/novedades/nigeria/nigeria01.jpg',
-      'featureAlt' => 'Nigeria – Retro 90s Super Eagles',
-      'left' => 'assets/catalogo/novedades/manchester_city/manchester_city01.jpg',
-      'leftAlt' => 'Manchester City – Retro 90s Brother',
-      'right' => 'assets/catalogo/novedades/palmeiras/palmeiras01.jpg',
-      'rightAlt' => 'Palmeiras – Retro 90s Parmalat',
+      'modifier' => 'cuervos',
+      'codigo' => 'FU-PREV-03',
+      'tag' => 'Retro Series',
+      'title' => '<span>CUERVOS</span>',
+      'subtitle' => 'Fujeira Retro Series',
+      'desc' => 'El Ciclón de Boedo. Azulgrana y alma de tribuna.',
+      'feature' => 'assets/catalogo/retro_series/cuervos/cuervos01.png',
+      'featureAlt' => 'Remera Fujeira Retro Series Cuervos',
+      'left' => 'assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png',
+      'leftAlt' => 'Remera Fujeira Retro Series Diablos Rojos',
+      'right' => 'assets/catalogo/retro_series/los xeneixes/boca01.png',
+      'rightAlt' => 'Remera Fujeira Retro Series Los Xeneizes',
       'eager' => false,
     ],
   ];
 @endphp
 
 <header id="hero" class="hero-photo">
-  <h1 class="visually-hidden">FUJEIRA: remeras de diseño propio, cuadros y arte futbolero</h1>
+  <h1 class="visually-hidden">FUJEIRA: remeras de diseño propio Retro Series</h1>
   <button class="hero-nav hero-nav--prev" type="button" aria-label="Anterior">
     <i class="bi bi-chevron-left"></i>
   </button>
@@ -118,47 +118,17 @@
   </div>
 </section>
 
-<section id="novedades" class="section-destacados pt-4 pb-2">
-  <div class="container">
-    <h2 class="section-title text-center mb-2">Novedades</h2>
-    <p class="home-kicker text-center mb-4">Remeras nuevas</p>
-    @if ($novedades->isEmpty())
-      <p class="text-center mb-4">Las próximas remeras van a aparecer acá.</p>
-    @else
-      <div class="row g-4 mb-4">
-        @foreach ($novedades as $producto)
-          <div class="col-6 col-md-4">@include('partials.product-card', ['producto' => $producto, 'cardClass' => 'featured-card', 'loading' => 'eager'])</div>
-        @endforeach
-      </div>
-    @endif
-    <div class="text-center mt-3">
-      <a href="{{ route('catalogo', ['categoria' => 'novedades']) }}" class="cta-fujeira">Ver novedades</a>
-    </div>
-  </div>
-</section>
-
 <section id="destacados" class="section-destacados pt-4 pb-5">
   <div class="container">
-    <h2 class="section-title text-center mb-2">Destacados</h2>
-    <p class="home-kicker text-center mb-4">Fujeira Retro Series</p>
+    <h2 class="section-title text-center mb-2">Retro Series</h2>
+    <p class="home-kicker text-center mb-4">Remeras de diseño propio</p>
     <div class="row g-4 mb-4">
       @foreach ($remeras as $producto)
-        <div class="col-6 col-md-3">@include('partials.product-card', ['producto' => $producto, 'cardClass' => 'featured-card'])</div>
+        <div class="col-6 col-md-3">@include('partials.product-card', ['producto' => $producto, 'cardClass' => 'featured-card', 'loading' => 'eager'])</div>
       @endforeach
     </div>
     <div class="text-center mt-3">
-      <a href="{{ route('catalogo', ['categoria' => 'Fujeira Retro Series']) }}" class="cta-fujeira">Ver Retro Series</a>
-    </div>
-  </div>
-</section>
-
-<section class="section-featured-cuadros py-5">
-  <div class="container">
-    <h2 class="section-title text-light mb-4">Cuadros destacados</h2>
-    <div class="row g-4">
-      @foreach ($cuadros as $producto)
-        <div class="col-6 col-md-3">@include('partials.product-card', ['producto' => $producto, 'cardClass' => 'cuadro-card'])</div>
-      @endforeach
+      <a href="{{ route('catalogo') }}" class="cta-fujeira">Ver catálogo</a>
     </div>
   </div>
 </section>
@@ -187,7 +157,7 @@
         ['assets/img/ig1.png', 'Post de FUJEIRA: remera Retro Series Diablos Rojos'],
         ['assets/img/ig2.png', 'Post de FUJEIRA: detalle de diseño Retro Series'],
         ['assets/img/ig3.png', 'Post de FUJEIRA: comunidad de hinchas con sus remeras'],
-        ['assets/img/ig4.png', 'Post de FUJEIRA: nueva colección de cuadros'],
+        ['assets/img/ig4.png', 'Post de FUJEIRA: detalle de una remera Retro Series'],
         ['assets/img/ig5.png', 'Post de FUJEIRA: remera Retro Series Los Xeneizes'],
         ['assets/img/ig6.png', 'Post de FUJEIRA: detrás de escena del proceso de diseño'],
       ] as [$foto, $alt])
