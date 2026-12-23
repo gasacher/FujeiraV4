@@ -7,9 +7,9 @@
 
 @php
   $faqs = [
-      ['q' => '¿Qué voy a encontrar en FUJEIRA?', 'a' => 'Dos líneas: Fujeira Retro Series, remeras de diseño propio, y cuadros de arte para el espacio del hincha.'],
+      ['q' => '¿Qué voy a encontrar en FUJEIRA?', 'a' => 'Dos líneas: Fujeira Retro Series, remeras de diseño propio en edición limitada, y cuadros de arte para el espacio del hincha.'],
       ['q' => '¿El catálogo muestra el stock?', 'a' => 'Sí. En cada remera se habilitan solo los talles con unidades. La confirmación final del pedido se coordina antes del despacho.'],
-      ['q' => '¿Cómo es la compra y el envío?', 'a' => 'Elegís el producto, lo sumás al carrito, completás tus datos y pagás con Mercado Pago. Enviamos a CABA, Gran Buenos Aires y Provincia de Buenos Aires. El envío lo paga el comprador y suele demorar entre 5 y 7 días hábiles.'],
+      ['q' => '¿Cómo es la compra y el envío?', 'a' => 'Elegís el producto, lo sumás al carrito, completás tus datos y pagás con Mercado Pago. Enviamos a CABA, Gran Buenos Aires y Provincia de Buenos Aires. El envío lo paga el comprador y suele demorar entre 5 y 7 días hábiles. Después del pago te escribimos por WhatsApp para coordinarlo.'],
       ['q' => '¿Puedo cambiar una camiseta?', 'a' => 'Sí, si está en las mismas condiciones en que fue entregada. El cambio de talle o modelo se coordina por WhatsApp.'],
   ];
   $faqLd = [
@@ -24,10 +24,13 @@
 @endphp
 
 @section('content')
-<section class="section-faqs">
+<section class="section-faqs page-shell">
   <div class="container">
-    <h1 class="section-title text-center mb-2">Preguntas frecuentes</h1>
-    <p class="text-center mb-5">Todo lo que necesitás saber antes de elegir tu próxima retro.</p>
+    <header class="page-hero">
+      <p class="eyebrow">Simple y directo</p>
+      <h1 class="section-title text-center mb-2">Preguntas frecuentes</h1>
+      <p class="page-hero__lead text-center mb-5">Todo lo que necesitás saber antes de elegir tu próxima Retro Series.</p>
+    </header>
     <div class="accordion" id="faqList">
       @foreach ($faqs as $index => $faq)
         <div class="accordion-item {{ $index > 0 ? 'mt-3' : '' }}">

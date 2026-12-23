@@ -11,8 +11,11 @@ class StorefrontController extends Controller
 {
     public function home(Catalog $catalog): View
     {
+        $retro = $catalog->deCategoria('Fujeira Retro Series');
+
         return view('home', [
-            'remeras' => $catalog->deCategoria('Fujeira Retro Series')->take(4),
+            'heroProductos' => $retro->take(3)->values(),
+            'remeras' => $retro->take(4),
             'cuadros' => $catalog->destacados()
                 ->filter(fn ($product) => $product->categoria === 'cuadros')
                 ->take(4)
@@ -23,6 +26,12 @@ class StorefrontController extends Controller
                 'categoria' => $product->categoria,
                 'url' => route('producto.show', $product->codigo),
             ])->values(),
+            'totalRetro' => $retro->count(),
+            'heroCopy' => [
+                'FU-01' => 'Rey de Copas desde 1905. Ilustración propia en serigrafía vintage sobre algodón 100%.',
+                'FU-PREV-02' => 'Azul y oro en el pecho. Diseño propio, mística de La Boca.',
+                'FU-PREV-03' => 'El Ciclón de Boedo. Azulgrana y alma de tribuna.',
+            ],
         ]);
     }
 

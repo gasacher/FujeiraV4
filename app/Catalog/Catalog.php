@@ -36,6 +36,18 @@ class Catalog
             ->values();
     }
 
+    public function numeroSerie(Product $product): ?int
+    {
+        if (strcasecmp($product->categoria, 'Fujeira Retro Series') !== 0) {
+            return null;
+        }
+
+        $index = $this->deCategoria('Fujeira Retro Series')
+            ->search(fn (Product $otro) => $otro->codigo === $product->codigo);
+
+        return $index === false ? null : $index + 1;
+    }
+
     /** @return Collection<string, Product> */
     private function load(): Collection
     {

@@ -77,6 +77,18 @@ class StorefrontTest extends TestCase
             ->assertDontSee('Román');
     }
 
+    public function test_secondary_pages_keep_the_shared_dark_layout(): void
+    {
+        foreach (['/catalogo', '/producto/FU-01', '/nosotros', '/faqs', '/contacto', '/carrito'] as $path) {
+            $this->get($path)
+                ->assertOk()
+                ->assertSee('DISEÑOS PROPIOS EN EDICIÓN LIMITADA · ENVÍOS A CABA, GBA Y TODO EL PAÍS')
+                ->assertSee('css/main.css?v=tienda4', false)
+                ->assertSee('Carrito')
+                ->assertDontSee('25%');
+        }
+    }
+
     public function test_faqs_expose_faqpage_schema(): void
     {
         $this->get('/faqs')
@@ -106,7 +118,8 @@ class StorefrontTest extends TestCase
         $this->get('/checkout')
             ->assertOk()
             ->assertSee('Talle L')
-            ->assertSee('El envío se confirma por WhatsApp después del pago');
+            ->assertSee('El envío se confirma por WhatsApp después del pago')
+            ->assertDontSee('El precio lo define el catálogo del servidor.');
     }
 
     public function test_checkout_summary_shows_the_frame(): void

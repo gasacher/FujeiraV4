@@ -39,7 +39,10 @@
 @endphp
 
 @section('content')
-<section class="py-5">
+@php
+  $serieNumero = app(\App\Catalog\Catalog::class)->numeroSerie($producto);
+@endphp
+<section class="page-shell product-shell">
   <div class="container">
     <nav class="product-breadcrumb mb-4" aria-label="Migas de pan">
       <a href="{{ route('home') }}">Inicio</a>
@@ -54,8 +57,15 @@
           <div class="product-gallery__hero">
             @if ($producto->preventa)
               <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
+            @elseif ($producto->sinStock())
+              <span class="catalog-card__badge catalog-card__badge--no-stock">Sin stock</span>
+            @elseif (strcasecmp($producto->categoria, 'Fujeira Retro Series') === 0)
+              <span class="card__tag">Edición limitada</span>
             @endif
-            <img id="mainProductImg" src="{{ $producto->fotoPublica() }}" alt="{{ $producto->nombreVisible() }}" class="product-main-img" width="800" height="1000" fetchpriority="high" decoding="async">
+            @if ($serieNumero)
+              <span class="card__num">Nº{{ str_pad((string) $serieNumero, 2, '0', STR_PAD_LEFT) }}</span>
+            @endif
+            <img id="mainProductImg" src="{{ $producto->fotoPublica() }}" alt="{{ $producto->nombreVisible() }}" class="product-main-img" width="800" height="1200" fetchpriority="high" decoding="async">
           </div>
           @if (count($producto->fotos) > 1)
             <div class="product-thumbs mt-3">
@@ -68,8 +78,8 @@
           @endif
         </div>
       </div>
-      <div class="col-md-6 text-light">
-        <p class="catalog-product-category">{{ $producto->categoria }}</p>
+      <div class="col-md-6 text-light product-panel">
+        <p class="eyebrow">{{ $producto->categoria }}</p>
         <h1 class="product-title">{{ $producto->nombreVisible() }}</h1>
         <p class="price-text">${{ number_format($producto->precio, 0, ',', '.') }}</p>
         <p class="product-code">Código {{ $producto->codigo }}</p>
@@ -153,7 +163,7 @@
     </div>
 
     <div class="related-section mt-5">
-      <h2 class="text-light mb-3">También te puede interesar</h2>
+      <h2 class="section-title mb-3">También te puede interesar</h2>
       <div class="row g-4">
         @forelse ($relacionados as $relacionado)
           <div class="col-6 col-md-3">

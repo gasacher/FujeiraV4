@@ -3,43 +3,51 @@
 @section('title', 'Carrito | FUJEIRA')
 @section('description', 'Tu carrito en FUJEIRA. El envío se confirma por WhatsApp después del pago.')
 @section('canonical', \App\Support\Site::url('/carrito'))
+@section('body-class', 'cart-page')
 
 @section('content')
-<section class="py-5">
+<section class="page-shell">
   <div class="container">
-    <h1 class="section-title mb-4">Tu carrito</h1>
+    <header class="page-hero">
+      <p class="eyebrow">Tu pedido</p>
+      <h1 class="section-title mb-4">Tu carrito</h1>
+    </header>
     @if ($lineas === [])
-      <p>Tu carrito está vacío.</p>
-      <a class="cta-fujeira" href="{{ route('catalogo') }}">Ver catálogo</a>
+      <div class="cart-empty">
+        <p>Tu carrito está vacío.</p>
+        <a class="cta-fujeira" href="{{ route('catalogo') }}">Ver catálogo</a>
+      </div>
     @else
-      @foreach ($lineas as $index => $linea)
-        <div class="cart-item d-flex gap-3 align-items-center mb-3">
-          <img src="{{ $linea['product']->fotoPublica() }}" alt="" width="72" class="cart-item-img">
-          <div class="flex-grow-1">
-            <p class="cart-item-name mb-1">{{ $linea['product']->nombreVisible() }}</p>
-            <p class="mb-1">
-              @if ($linea['marco']) Marco: {{ $linea['marco'] }} @elseif ($linea['talle']) Talle: {{ $linea['talle'] }} @endif
-            </p>
-            <p class="mb-0">${{ number_format($linea['subtotal'], 0, ',', '.') }}</p>
+      <div class="cart-panel">
+        @foreach ($lineas as $index => $linea)
+          <div class="cart-item d-flex gap-3 align-items-center mb-3">
+            <img src="{{ $linea['product']->fotoPublica() }}" alt="" width="72" class="cart-item-img">
+            <div class="flex-grow-1">
+              <p class="cart-item-name mb-1">{{ $linea['product']->nombreVisible() }}</p>
+              <p class="mb-1">
+                @if ($linea['marco']) Marco: {{ $linea['marco'] }} @elseif ($linea['talle']) Talle: {{ $linea['talle'] }} @endif
+              </p>
+              <p class="mb-0">${{ number_format($linea['subtotal'], 0, ',', '.') }}</p>
+            </div>
+            <form method="POST" action="{{ route('carrito.update', $index) }}" class="d-flex gap-2">
+              @csrf
+              @method('PATCH')
+              <input class="form-control" style="width:5rem" type="number" name="cantidad" min="0" max="10" value="{{ $linea['cantidad'] }}">
+              <button class="btn btn-outline-light" type="submit">Actualizar</button>
+            </form>
+            <form method="POST" action="{{ route('carrito.remove', $index) }}">
+              @csrf
+              @method('DELETE')
+              <button class="btn btn-outline-danger" type="submit">Quitar</button>
+            </form>
           </div>
-          <form method="POST" action="{{ route('carrito.update', $index) }}" class="d-flex gap-2">
-            @csrf
-            @method('PATCH')
-            <input class="form-control" style="width:5rem" type="number" name="cantidad" min="0" max="10" value="{{ $linea['cantidad'] }}">
-            <button class="btn btn-outline-light" type="submit">Actualizar</button>
-          </form>
-          <form method="POST" action="{{ route('carrito.remove', $index) }}">
-            @csrf
-            @method('DELETE')
-            <button class="btn btn-outline-danger" type="submit">Quitar</button>
-          </form>
+        @endforeach
+        <p class="fs-4 text-end">Total: ${{ number_format($total, 0, ',', '.') }}</p>
+        <p class="text-end small mb-3">El envío se confirma por WhatsApp después del pago.</p>
+        <div class="d-flex justify-content-end flex-wrap gap-3">
+          <a class="cta-fujeira-outline" href="{{ route('catalogo') }}">Seguir comprando</a>
+          <a class="cta-fujeira" href="{{ route('checkout.show') }}">Pagar con Mercado Pago</a>
         </div>
-      @endforeach
-      <p class="fs-4 text-end">Total: ${{ number_format($total, 0, ',', '.') }}</p>
-      <p class="text-end small mb-3">El envío se confirma por WhatsApp después del pago.</p>
-      <div class="d-flex justify-content-end flex-wrap gap-3">
-        <a class="cta-fujeira-outline" href="{{ route('catalogo') }}">Seguir comprando</a>
-        <a class="cta-fujeira" href="{{ route('checkout.show') }}">Pagar con Mercado Pago</a>
       </div>
     @endif
   </div>

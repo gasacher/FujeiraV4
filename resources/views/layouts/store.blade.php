@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,6 +21,13 @@
         $ogImage = \App\Support\Site::imageAbsolute('assets/img/Logolima_transparente.png');
     }
     $ogType = trim($__env->yieldContent('og-type')) ?: 'website';
+    $navItems = [
+        ['route' => 'home', 'label' => 'Inicio', 'match' => ['home']],
+        ['route' => 'catalogo', 'label' => 'Catálogo', 'match' => ['catalogo', 'producto.show']],
+        ['route' => 'nosotros', 'label' => 'Nosotros', 'match' => ['nosotros']],
+        ['route' => 'faqs', 'label' => 'FAQs', 'match' => ['faqs']],
+        ['route' => 'contacto', 'label' => 'Contacto', 'match' => ['contacto']],
+    ];
   @endphp
   <title>{{ $pageTitle }}</title>
   <meta name="description" content="{{ $pageDescription }}">
@@ -42,76 +49,80 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&family=League+Spartan:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda2">
+  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda4">
   @stack('head')
 </head>
 <body class="@yield('body-class')">
   <a class="skip-to-content" href="#contenido-principal">Saltar al contenido</a>
 
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-fujeira">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
-        <img src="{{ \App\Support\Site::image('assets/img/Logolima_transparente.png') }}" class="logo-fujeira" alt="FUJEIRA Logo" width="64" height="64">
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-end" id="mainNav">
-        <ul class="navbar-nav align-items-lg-center gap-lg-3">
-          <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ route('catalogo') }}">Catálogo</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ route('nosotros') }}">Nosotros</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ route('faqs') }}">FAQs</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ route('contacto') }}">Contacto</a></li>
-          <li class="nav-item ms-lg-2">
-            <a class="cta-fujeira-outline" href="{{ route('carrito.show') }}">
-              Carrito <span class="badge bg-warning text-dark">{{ $cartCount }}</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+  <div class="announce">DISEÑOS PROPIOS EN EDICIÓN LIMITADA · ENVÍOS A CABA, GBA Y TODO EL PAÍS</div>
 
-  <main id="contenido-principal" class="pt-5">
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-fujeira">
+      <div class="wrap nav__in">
+        <a class="navbar-brand nav__logo" href="{{ route('home') }}">
+          <img src="{{ \App\Support\Site::image('assets/img/Logolima_transparente.png') }}" class="logo-fujeira" alt="FUJEIRA Retro Store" width="64" height="64">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav nav__links">
+            @foreach ($navItems as $item)
+              <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs(...$item['match']) ? 'is-active' : '' }}" href="{{ route($item['route']) }}">{{ $item['label'] }}</a>
+              </li>
+            @endforeach
+          </ul>
+          <a class="nav__cart" href="{{ route('carrito.show') }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            Carrito <span id="cartCount">({{ $cartCount }})</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido-principal">
     @if ($errors->any())
-      <div class="container mt-4">
+      <div class="wrap mt-4">
         <div class="alert alert-warning" role="alert">{{ $errors->first() }}</div>
       </div>
     @endif
     @if (session('ok'))
-      <div class="container mt-4">
+      <div class="wrap mt-4">
         <div class="alert alert-success" role="alert">{{ session('ok') }}</div>
       </div>
     @endif
     @yield('content')
   </main>
 
-  <footer class="footer-fujeira mt-5">
-    <div class="container py-4">
-      <div class="row g-4 align-items-center">
-        <div class="col-md-3 text-center text-md-start">
-          <img src="{{ \App\Support\Site::image('assets/img/Logo_negro.png') }}" class="footer-logo mb-2" alt="FUJEIRA Logo" width="64" height="64" loading="lazy" decoding="async">
-          <p class="footer-claim small mt-2 mb-0">“FUJEIRA. Como lo dijo el Diego.<br>Si así lo dijo, así queda.”</p>
+  <footer class="footer-fujeira">
+    <div class="wrap">
+      <div class="footer__in">
+        <div class="footer__brand">
+          <img src="{{ \App\Support\Site::image('assets/img/Logolima_transparente.png') }}" class="footer-logo" alt="FUJEIRA Retro Store" width="74" height="74" loading="lazy" decoding="async">
+          <p class="footer-claim">“FUJEIRA. Como lo dijo el Diego.<br>Si así lo dijo, así queda.”</p>
         </div>
-        <div class="col-md-6 text-center">
-          <nav class="footer-links-line d-flex justify-content-center align-items-center gap-4 flex-wrap">
-            <a href="{{ route('catalogo') }}" class="footer-link">Catálogo</a>
-            <a href="{{ route('faqs') }}" class="footer-link">Preguntas frecuentes</a>
-            <a href="{{ route('contacto') }}" class="footer-link">Contacto</a>
-          </nav>
-        </div>
-        <div class="col-md-3 text-center">
-          <p class="small mb-1">fujeiraretrostore@gmail.com</p>
-          <div class="d-flex justify-content-center gap-3 mt-2">
-            <a href="https://instagram.com/fujeirastore" target="_blank" rel="noopener noreferrer" class="footer-social"><i class="bi bi-instagram"></i></a>
-            <a href="https://wa.me/5491130124589" target="_blank" rel="noopener noreferrer" class="footer-social"><i class="bi bi-whatsapp"></i></a>
-          </div>
+        <nav class="footer__links" aria-label="Pie de página">
+          <a href="{{ route('home') }}" class="footer-link">Inicio</a>
+          <a href="{{ route('catalogo') }}" class="footer-link">Catálogo</a>
+          <a href="{{ route('nosotros') }}" class="footer-link">Nosotros</a>
+          <a href="{{ route('faqs') }}" class="footer-link">FAQs</a>
+          <a href="{{ route('contacto') }}" class="footer-link">Contacto</a>
+        </nav>
+        <div class="footer__contact">
+          <a href="mailto:fujeiraretrostore@gmail.com">fujeiraretrostore@gmail.com</a>
+          <span>
+            <a href="https://instagram.com/fujeirastore" target="_blank" rel="noopener noreferrer">Instagram</a>
+            ·
+            <a href="https://wa.me/5491130124589" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </span>
         </div>
       </div>
-      <div class="footer-copy">© {{ date('Y') }} FUJEIRA Retro Store — Hecho con alma de potrero.</div>
+      <div class="footer-copy">© {{ date('Y') }} FUJEIRA Retro Store — Hecho con alma de potrero · Design by hilo</div>
     </div>
   </footer>
 
@@ -152,6 +163,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="{{ asset('js/tienda.js') }}?v=tienda2"></script>
+  <script src="{{ asset('js/tienda.js') }}?v=tienda4"></script>
 </body>
 </html>

@@ -87,17 +87,73 @@
     });
   });
 
-  const hero = document.querySelector(".hero-photo");
-  const slides = hero ? Array.from(hero.querySelectorAll(".hero-slide")) : [];
-  if (hero && slides.length > 1) {
-    let indice = 0;
-    const mostrar = (siguiente) => {
-      hero.classList.add("is-manual");
-      indice = (siguiente + slides.length) % slides.length;
-      slides.forEach((slide, posicion) => slide.classList.toggle("is-active", posicion === indice));
+  const heroPhoto = document.querySelector(".hero-photo");
+  const photoSlides = heroPhoto ? Array.from(heroPhoto.querySelectorAll(".hero-slide")) : [];
+  if (heroPhoto && photoSlides.length > 1) {
+    let indiceFoto = 0;
+    const mostrarFoto = (siguiente) => {
+      heroPhoto.classList.add("is-manual");
+      indiceFoto = (siguiente + photoSlides.length) % photoSlides.length;
+      photoSlides.forEach((slide, posicion) => slide.classList.toggle("is-active", posicion === indiceFoto));
     };
-    hero.querySelector(".hero-nav--prev")?.addEventListener("click", () => mostrar(indice - 1));
-    hero.querySelector(".hero-nav--next")?.addEventListener("click", () => mostrar(indice + 1));
+    heroPhoto.querySelector(".hero-nav--prev")?.addEventListener("click", () => mostrarFoto(indiceFoto - 1));
+    heroPhoto.querySelector(".hero-nav--next")?.addEventListener("click", () => mostrarFoto(indiceFoto + 1));
+  }
+
+  const hero = document.querySelector("[data-hero-series]");
+  if (hero) {
+    const slides = Array.from(hero.querySelectorAll("[data-hero-slide]"));
+    const medias = Array.from(hero.querySelectorAll("[data-hero-media]"));
+    const names = Array.from(hero.querySelectorAll("[data-hero-goto]"));
+    const current = hero.querySelector("[data-hero-current]");
+    const progress = hero.querySelector("[data-hero-progress]");
+    const total = slides.length;
+    let indice = 0;
+    let timer = null;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const mostrar = (siguiente) => {
+      if (!total) return;
+      indice = (siguiente + total) % total;
+      slides.forEach((slide, posicion) => {
+        const activo = posicion === indice;
+        slide.classList.toggle("is-active", activo);
+        slide.hidden = !activo;
+      });
+      medias.forEach((media, posicion) => {
+        const activo = posicion === indice;
+        media.classList.toggle("is-active", activo);
+        media.hidden = !activo;
+      });
+      names.forEach((boton, posicion) => boton.classList.toggle("is-active", posicion === indice));
+      if (current) current.textContent = String(indice + 1).padStart(2, "0");
+      if (progress) progress.style.width = ((indice + 1) / total) * 100 + "%";
+    };
+
+    const detener = () => {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    };
+
+    const arrancar = () => {
+      if (reduceMotion || total < 2) return;
+      detener();
+      timer = window.setInterval(() => mostrar(indice + 1), 6500);
+    };
+
+    names.forEach((boton) => {
+      boton.addEventListener("click", () => {
+        mostrar(Number(boton.dataset.heroGoto || 0));
+        arrancar();
+      });
+    });
+
+    hero.addEventListener("mouseenter", detener);
+    hero.addEventListener("mouseleave", arrancar);
+    hero.addEventListener("focusin", detener);
+    hero.addEventListener("focusout", arrancar);
+    mostrar(0);
+    arrancar();
   }
 
   const drawer = document.getElementById("cartDrawer");

@@ -17,9 +17,13 @@
 @endphp
 
 @section('content')
-<section class="py-5">
+<section class="page-shell catalog-shell">
   <div class="container">
-    <h1 class="section-title text-center mb-4">Catálogo</h1>
+    <header class="page-hero">
+      <p class="eyebrow">Diseños propios · edición limitada</p>
+      <h1 class="section-title">Catálogo</h1>
+      <p class="page-hero__lead">Remeras Retro Series y cuadros de arte futbolero. Buscá por nombre, diseño o código.</p>
+    </header>
     <form class="catalog-search mb-4 d-flex justify-content-center" action="{{ route('catalogo') }}" method="get" role="search">
       @if ($categoria !== '')
         <input type="hidden" name="categoria" value="{{ $categoria }}">
