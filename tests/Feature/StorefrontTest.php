@@ -42,7 +42,9 @@ class StorefrontTest extends TestCase
             ->assertSee('Guía de talles')
             ->assertSee('48 cm ancho × 70 cm largo')
             ->assertSee('¿No ves tu talle disponible?')
-            ->assertSee('También te puede interesar')
+            ->assertSee('También te puede gustar')
+            ->assertDontSee('Nº01')
+            ->assertSee('Sumar al carrito')
             ->assertSee('mainProductImg', false)
             ->assertSee('data-full', false)
             ->assertSee('property="og:image"', false)
@@ -88,7 +90,9 @@ class StorefrontTest extends TestCase
             $this->get($path)
                 ->assertOk()
                 ->assertSee('DISEÑOS PROPIOS EN EDICIÓN LIMITADA · ENVÍOS A CABA, GBA Y TODO EL PAÍS')
-                ->assertSee('css/main.css?v=tienda7', false)
+                ->assertSee('css/main.css?v=tienda8', false)
+                ->assertSee('Space+Grotesk', false)
+                ->assertDontSee('Bebas+Neue', false)
                 ->assertSee('bi-instagram', false)
                 ->assertSee('hilo-mark', false)
                 ->assertSee('Carrito')
@@ -101,7 +105,9 @@ class StorefrontTest extends TestCase
         $this->get('/faqs')
             ->assertOk()
             ->assertSee('FAQPage', false)
-            ->assertSee('¿Qué voy a encontrar en FUJEIRA?');
+            ->assertSee('¿Qué voy a encontrar en FUJEIRA?')
+            ->assertSee('¿Puedo cambiar una remera?')
+            ->assertDontSee('camiseta');
     }
 
     public function test_cart_keeps_a_way_back_and_checkout_shows_the_variant(): void
@@ -125,7 +131,7 @@ class StorefrontTest extends TestCase
         $this->get('/checkout')
             ->assertOk()
             ->assertSee('Talle L')
-            ->assertSee('El envío se confirma por WhatsApp después del pago')
+            ->assertSee('Después del pago te escribimos por WhatsApp para coordinar el envío')
             ->assertDontSee('El precio lo define el catálogo del servidor.');
     }
 

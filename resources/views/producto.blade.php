@@ -39,9 +39,6 @@
 @endphp
 
 @section('content')
-@php
-  $serieNumero = app(\App\Catalog\Catalog::class)->numeroSerie($producto);
-@endphp
 <section class="page-shell product-shell">
   <div class="container">
     <nav class="product-breadcrumb mb-4" aria-label="Migas de pan">
@@ -59,9 +56,6 @@
               <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
             @elseif ($producto->sinStock())
               <span class="catalog-card__badge catalog-card__badge--no-stock">Sin stock</span>
-            @endif
-            @if ($serieNumero)
-              <span class="card__num">Nº{{ str_pad((string) $serieNumero, 2, '0', STR_PAD_LEFT) }}</span>
             @endif
             <img id="mainProductImg" src="{{ $producto->fotoPublica() }}" alt="{{ $producto->nombreVisible() }}" class="product-main-img" width="800" height="1200" fetchpriority="high" decoding="async">
           </div>
@@ -117,12 +111,12 @@
               <li>XL: 56 cm ancho × 79 cm largo</li>
               <li>XXL: 58 cm ancho × 82 cm largo</li>
             </ul>
-            <p class="small mb-0">Calce clásico. Tomá una remera que te quede bien y comparala con estas medidas.</p>
+            <p class="small mb-0">Calce clásico. Compará estas medidas con una remera que te quede bien.</p>
           </div>
         @endif
 
         @if ($producto->sinStock())
-          <p class="mt-4">Esta remera no tiene stock en este momento.</p>
+          <p class="mt-4">Esta remera no tiene stock ahora.</p>
           <p class="size-availability-note small">
             <a href="{{ $producto->whatsappTalle() }}" target="_blank" rel="noopener noreferrer">¿No ves tu talle disponible?</a>
           </p>
@@ -154,14 +148,14 @@
             @endif
             <label class="form-label" for="cantidad">Cantidad</label>
             <input class="form-control mb-3" id="cantidad" name="cantidad" type="number" min="1" max="10" value="1" required>
-            <button class="cta-fujeira" type="submit">Agregar al carrito</button>
+            <button class="cta-fujeira" type="submit">Sumar al carrito</button>
           </form>
         @endif
       </div>
     </div>
 
     <div class="related-section mt-5">
-      <h2 class="section-title mb-3">También te puede interesar</h2>
+      <h2 class="section-title mb-3">También te puede gustar</h2>
       <div class="row g-4">
         @forelse ($relacionados as $relacionado)
           <div class="col-6 col-md-3">
@@ -171,7 +165,7 @@
             </a>
           </div>
         @empty
-          <p class="text-light">No hay productos relacionados.</p>
+          <p class="text-light">No hay otros productos para mostrar.</p>
         @endforelse
       </div>
     </div>

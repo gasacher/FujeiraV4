@@ -1,7 +1,7 @@
 @extends('layouts.store')
 
-@section('title', 'FUJEIRA | Remeras de diseño propio, cuadros y arte futbolero')
-@section('description', 'FUJEIRA: remeras de diseño propio de Fujeira Retro Series y cuadros de arte futbolero. Edición limitada, con envío que se confirma por WhatsApp.')
+@section('title', 'FUJEIRA | Remeras Retro Series de diseño propio')
+@section('description', 'FUJEIRA: remeras Retro Series de diseño propio y cuadros de arte futbolero. Edición limitada, con envío que se coordina por WhatsApp.')
 @section('canonical', \App\Support\Site::url('/'))
 @section('og-image', $heroProductos->first()?->fotoAbsoluta() ?? \App\Support\Site::imageAbsolute('assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png'))
 @section('body-class', 'home-page')
@@ -51,7 +51,7 @@
             @endif
             <p class="hero__sub">{{ $bajada }}</p>
             <div class="hero__ctas">
-              <a class="cta-fujeira btn--primary" href="{{ route('producto.show', $producto->codigo) }}">VER MODELO <span>→</span></a>
+              <a class="cta-fujeira btn--primary" href="{{ route('producto.show', $producto->codigo) }}">Ver modelo <span>→</span></a>
               <a class="link-underline" href="#retro-series">Ver toda la Retro Series</a>
             </div>
           </div>
@@ -92,7 +92,7 @@
     <div class="catalog__head">
       <div>
         <div class="eyebrow">Colección 2026 · {{ $remeras->count() }} modelos</div>
-        <h2 class="catalog__title">RETRO SERIES</h2>
+        <h2 class="catalog__title">Retro Series</h2>
         <p class="catalog__sub">El apodo. La fecha. La mística que nunca se estampó.</p>
       </div>
       <a class="link-underline catalog__all" href="{{ route('catalogo', ['categoria' => 'Fujeira Retro Series']) }}">Ver catálogo completo →</a>
@@ -102,7 +102,6 @@
         @include('partials.product-card', [
           'producto' => $producto,
           'cardClass' => $loop->first ? 'card--feature' : '',
-          'serieNumero' => app(\App\Catalog\Catalog::class)->numeroSerie($producto),
         ])
       @endforeach
     </div>
@@ -113,7 +112,7 @@
   <div class="wrap">
     <div class="how__head">
       <div class="eyebrow">Simple y directo</div>
-      <h2 class="how__title">CÓMO FUNCIONA</h2>
+      <h2 class="how__title">Cómo funciona</h2>
     </div>
     <div class="how__grid">
       <div class="step" tabindex="0"><span class="step__n">01</span><h3 class="step__t">Elegís tu remera</h3><p class="step__d">Diseños propios en edición limitada. La que te representa.</p></div>
@@ -128,7 +127,7 @@
   <div class="wrap">
     <div class="instagram-strip__head">
       <div>
-        <div class="eyebrow">Comunidad FUJEIRA</div>
+        <div class="eyebrow">Comunidad Fujeira</div>
         <h2 class="catalog__title">Seguinos en Instagram</h2>
       </div>
       <a href="https://instagram.com/fujeirastore" target="_blank" rel="noopener noreferrer" class="cta-fujeira">@fujeirastore</a>

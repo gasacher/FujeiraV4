@@ -1,7 +1,7 @@
 @extends('layouts.store')
 
-@section('title', 'Checkout | FUJEIRA')
-@section('description', 'Datos de envío y pago con Mercado Pago. FUJEIRA confirma el envío por WhatsApp después del pago.')
+@section('title', 'Tus datos | FUJEIRA')
+@section('description', 'Completá tus datos y pagá con Mercado Pago. Después coordinamos el envío por WhatsApp.')
 @section('canonical', \App\Support\Site::url('/checkout'))
 @section('body-class', 'checkout-page')
 
@@ -55,7 +55,7 @@
             @endforeach
           </ul>
           <p class="fs-4">Total: ${{ number_format($total, 0, ',', '.') }}</p>
-          <p class="small">El precio es el del catálogo. El envío se confirma por WhatsApp después del pago.</p>
+          <p class="small">El precio es el del catálogo. Después del pago te escribimos por WhatsApp para coordinar el envío.</p>
         </div>
       </div>
     </div>

@@ -6,7 +6,7 @@
   --muted: #9BA3AE;
   --hairline: rgba(255, 255, 255, 0.08);
   --font-body: "Inter", system-ui, sans-serif;
-  --font-display: "Bebas Neue", sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
 }
 
 body {
@@ -17,7 +17,7 @@ body {
 }
 
 .section-title {
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   margin-bottom: 0.4rem;
@@ -554,7 +554,7 @@ body {
 }
 
 .hero-slide__title {
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: clamp(3rem, 6.5vw, 5.5rem);
   line-height: 1;
   color: #f5f0ee;
@@ -574,7 +574,7 @@ body {
 }
 
 .hero-slide__subtitle {
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 1.05rem;
   letter-spacing: 4px;
   color: #c4b8b8;
@@ -975,7 +975,7 @@ body {
 }
 
 .cart-msg-title {
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 1.2rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -1195,7 +1195,7 @@ body {
 }
 
 .section-title {
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   margin-bottom: 0.4rem;
@@ -1226,7 +1226,7 @@ body {
   opacity: 0.8;
 }
 .hero-photo .hero-content h1 {
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-size: clamp(2rem, 6vw, 3.6rem);
@@ -1317,7 +1317,7 @@ body {
 }
 
 .howto-title {
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   letter-spacing: 0.14em;
   font-size: 1.6rem;
   text-transform: uppercase;
@@ -1464,7 +1464,7 @@ body {
   flex-grow: 1;
 }
 #destacados .catalog-product-name {
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 1.2rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1537,7 +1537,7 @@ body {
 }
 
 .cuadro-card .catalog-product-name {
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 1.35rem;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -1591,7 +1591,7 @@ body {
 }
 
 .nosotros-hero__title {
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: clamp(2.1rem, 5.5vw, 2.85rem);
   letter-spacing: 0.32em;
   text-transform: uppercase;
@@ -1645,7 +1645,7 @@ body {
   position: relative;
   z-index: 2;
   margin: 0 0 1.35rem;
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0.38em;
   text-transform: uppercase;
@@ -1872,7 +1872,7 @@ body {
 }
 
 .section-faqs .section-title {
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: clamp(2rem, 5vw, 2.6rem);
   letter-spacing: 0.32em;
   text-transform: uppercase;
@@ -2010,7 +2010,7 @@ body {
   text-align: center;
 }
 .catalog-page .catalog-product-name {
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 1.1rem;
   letter-spacing: 0.06em;
   color: #fff;
@@ -2215,7 +2215,7 @@ body {
 }
 
 .product-title {
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 2.3rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2313,7 +2313,7 @@ body {
 
 .product-material-callout__value {
   margin: 0;
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: clamp(0.98rem, 2.2vw, 1.2rem);
   letter-spacing: 0.045em;
   text-transform: uppercase;
@@ -2493,7 +2493,7 @@ body {
   margin-top: 80px;
 }
 .related-section h3 {
-  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 1.4rem;
   margin-bottom: 24px;
   text-transform: uppercase;
@@ -3968,4 +3968,167 @@ img {
 .faqs-page .accordion-button,
 .faqs-page .accordion-body {
   border-radius: 0;
+}
+
+/* Camino A — Geométrica dark: Space Grotesk */
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 4.4vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 24px 0 22px;
+  text-transform: uppercase;
+}
+
+.catalog__title,
+.how__title,
+.section-title,
+.page-hero .section-title,
+.catalog-page .section-title,
+.faqs-page .section-title,
+.contact-page .section-title,
+.cart-page .section-title,
+.checkout-page .section-title,
+.pago-page .section-title,
+.nosotros-hero__title,
+.nosotros-page .nosotros-hero__title,
+.product-page .product-title,
+.related-section .section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 2.6vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
+
+.catalog__title,
+.how__title,
+.instagram-strip .catalog__title {
+  font-size: clamp(1.85rem, 2.6vw, 2.25rem);
+  line-height: 1.1;
+  margin-top: 14px;
+}
+
+.card__title,
+.catalog-product-name,
+.catalog-page .catalog-product-name,
+.product-page .related-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-transform: none;
+}
+
+.btn--primary,
+.cta-fujeira,
+.cta-fujeira-outline,
+.card__cta {
+  letter-spacing: -0.005em;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.hero__media {
+  border-radius: 16px;
+}
+
+.how__grid {
+  gap: 20px;
+}
+
+.step {
+  background: #141619;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 28px 26px 30px;
+  min-height: 220px;
+}
+
+.step__n {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  background: rgba(204, 255, 0, 0.08);
+  color: var(--fujeira-accent);
+}
+
+.step__t {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.015em;
+}
+
+.instagram-strip {
+  padding: 72px 0 104px;
+}
+
+.instagram-strip .insta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.instagram-strip .insta-item {
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1B1E22;
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+
+.instagram-strip .insta-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.instagram-strip .insta-item:hover img {
+  transform: none;
+}
+
+@media (max-width: 991px) {
+  .instagram-strip .insta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero__title {
+    font-size: clamp(2.35rem, 8vw, 3.25rem);
+  }
+}
+
+@media (max-width: 575px) {
+  .hero__title {
+    font-size: clamp(2.2rem, 11vw, 2.75rem);
+  }
+
+  .catalog__title,
+  .how__title,
+  .section-title,
+  .page-hero .section-title,
+  .instagram-strip .catalog__title {
+    font-size: 1.75rem;
+  }
+
+  .card__title,
+  .catalog-product-name {
+    font-size: 16px;
+  }
+
+  .instagram-strip {
+    padding: 48px 0 72px;
+  }
 }

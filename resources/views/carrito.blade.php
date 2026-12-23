@@ -1,7 +1,7 @@
 @extends('layouts.store')
 
 @section('title', 'Carrito | FUJEIRA')
-@section('description', 'Tu carrito en FUJEIRA. El envío se confirma por WhatsApp después del pago.')
+@section('description', 'Tu carrito en FUJEIRA. Después del pago coordinamos el envío por WhatsApp.')
 @section('canonical', \App\Support\Site::url('/carrito'))
 @section('body-class', 'cart-page')
 
@@ -14,8 +14,8 @@
     </header>
     @if ($lineas === [])
       <div class="cart-empty">
-        <p>Tu carrito está vacío.</p>
-        <a class="cta-fujeira" href="{{ route('catalogo') }}">Ver catálogo</a>
+        <p>Todavía no sumaste nada.</p>
+        <a class="cta-fujeira" href="{{ route('catalogo') }}">Ver el catálogo</a>
       </div>
     @else
       <div class="cart-panel">
@@ -43,7 +43,7 @@
           </div>
         @endforeach
         <p class="fs-4 text-end">Total: ${{ number_format($total, 0, ',', '.') }}</p>
-        <p class="text-end small mb-3">El envío se confirma por WhatsApp después del pago.</p>
+        <p class="text-end small mb-3">Después del pago te escribimos por WhatsApp para coordinar el envío.</p>
         <div class="d-flex justify-content-end flex-wrap gap-3">
           <a class="cta-fujeira-outline" href="{{ route('catalogo') }}">Seguir comprando</a>
           <a class="cta-fujeira" href="{{ route('checkout.show') }}">Pagar con Mercado Pago</a>

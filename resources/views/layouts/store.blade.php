@@ -6,11 +6,11 @@
   @php
     $pageTitle = trim($__env->yieldContent('title'));
     if ($pageTitle === '') {
-        $pageTitle = 'FUJEIRA | Remeras de diseño propio, cuadros y arte futbolero';
+        $pageTitle = 'FUJEIRA | Remeras Retro Series de diseño propio';
     }
     $pageDescription = trim($__env->yieldContent('description'));
     if ($pageDescription === '') {
-        $pageDescription = 'FUJEIRA: remeras de diseño propio, cuadros y arte futbolero. Fujeira Retro Series y envíos en Argentina.';
+        $pageDescription = 'FUJEIRA: remeras Retro Series de diseño propio y cuadros de arte futbolero. Edición limitada, con envío que se coordina por WhatsApp.';
     }
     $canonical = trim($__env->yieldContent('canonical'));
     if ($canonical === '') {
@@ -49,9 +49,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda7">
+  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda8">
   @stack('head')
 </head>
 <body class="@yield('body-class')">
@@ -183,7 +183,7 @@
           </div>
         </div>
       @empty
-        <p>Tu carrito está vacío.</p>
+        <p>Todavía no sumaste nada.</p>
       @endforelse
       <p class="text-end fs-5 mt-auto">Total: ${{ number_format($cartTotal, 0, ',', '.') }}</p>
       <div class="d-flex flex-column gap-2">
@@ -194,6 +194,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="{{ asset('js/tienda.js') }}?v=tienda7"></script>
+  <script src="{{ asset('js/tienda.js') }}?v=tienda8"></script>
 </body>
 </html>

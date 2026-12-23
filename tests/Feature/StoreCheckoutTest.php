@@ -15,14 +15,14 @@ class StoreCheckoutTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Los diablos rojos')
+            ->assertSee('Los Diablos Rojos')
             ->assertSee('Los Xeneizes')
-            ->assertSee('RETRO SERIES')
-            ->assertSee('CÓMO FUNCIONA')
+            ->assertSee('Retro Series')
+            ->assertSee('Cómo funciona')
             ->assertSee('DISEÑOS PROPIOS EN EDICIÓN LIMITADA · ENVÍOS A CABA, GBA Y TODO EL PAÍS')
             ->assertSee('data-hero-series', false)
             ->assertSee('id="retro-series"', false)
-            ->assertSee('Nº01')
+            ->assertDontSee('Nº01')
             ->assertSee('$30.000')
             ->assertDontSee('$40.000')
             ->assertDontSee('Sin permiso')
@@ -30,7 +30,9 @@ class StoreCheckoutTest extends TestCase
             ->assertSee('Carrito')
             ->assertSee('(0)')
             ->assertDontSee('25%')
-            ->assertSee('css/main.css?v=tienda7', false)
+            ->assertSee('css/main.css?v=tienda8', false)
+            ->assertSee('Space+Grotesk', false)
+            ->assertDontSee('Bebas+Neue', false)
             ->assertSee('Seguinos en Instagram')
             ->assertSee('assets/img/ig1.webp', false)
             ->assertDontSee('>Edición limitada<', false)
@@ -44,7 +46,7 @@ class StoreCheckoutTest extends TestCase
         $this->get('/catalogo?categoria=Fujeira%20Retro%20Series')
             ->assertOk()
             ->assertSee('catalog-page', false)
-            ->assertSee('Los diablos rojos')
+            ->assertSee('Los Diablos Rojos')
             ->assertDontSee('Román')
             ->assertDontSee('Sin permiso')
             ->assertSee('$30.000');
@@ -58,7 +60,7 @@ class StoreCheckoutTest extends TestCase
             'cantidad' => 1,
         ])->assertRedirect()->assertSessionHasErrors('carrito');
 
-        $this->get('/carrito')->assertSee('Tu carrito está vacío');
+        $this->get('/carrito')->assertSee('Todavía no sumaste nada');
     }
 
     public function test_checkout_charges_the_catalog_price_and_redirects_to_mercado_pago(): void

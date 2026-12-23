@@ -1,6 +1,3 @@
-@php
-  $serieNumero = $serieNumero ?? app(\App\Catalog\Catalog::class)->numeroSerie($producto);
-@endphp
 <article class="catalog-product-card {{ $cardClass ?? '' }} {{ $producto->sinStock() ? 'catalog-product-card--no-stock' : '' }}" data-search="{{ $producto->nombreVisible() }} {{ $producto->codigo }} {{ $producto->categoria }}">
   <a href="{{ route('producto.show', $producto->codigo) }}" class="catalog-card-link text-decoration-none">
     <figure class="card__media catalog-img-wrapper mb-0">
@@ -9,9 +6,6 @@
         <span class="card__tag catalog-card__badge catalog-card__badge--no-stock">Sin stock</span>
       @elseif ($producto->preventa)
         <span class="card__tag catalog-card__badge catalog-card__badge--preventa">Preventa</span>
-      @endif
-      @if ($serieNumero)
-        <span class="card__num">Nº{{ str_pad((string) $serieNumero, 2, '0', STR_PAD_LEFT) }}</span>
       @endif
     </figure>
     <div class="card__info catalog-info">
