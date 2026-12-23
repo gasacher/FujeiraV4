@@ -1289,6 +1289,51 @@ body {
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
 }
 
+.pay-strip {
+  background: #0d0f12;
+  border-top: 1px solid rgba(204, 255, 0, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 1.35rem 0 1.45rem;
+}
+
+.pay-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.pay-strip__item {
+  text-align: center;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+}
+
+.pay-strip__kicker {
+  margin: 0 0 0.25rem;
+  font-family: "Bebas Neue", system-ui, sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #CCFF00;
+  line-height: 1.2;
+}
+
+.pay-strip__text {
+  margin: 0;
+  font-family: "Roboto", system-ui, sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@media (max-width: 768px) {
+  .pay-strip__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .section-how {
   background: #0d0f12;
   padding: 4rem 0;
@@ -1613,14 +1658,25 @@ body {
 }
 
 .nosotros-hero__tagline {
+  font-family: "Roboto", system-ui, sans-serif;
   font-style: italic;
   font-size: clamp(1rem, 2.2vw, 1.12rem);
   color: rgba(255, 255, 255, 0.78);
   line-height: 1.6;
-  max-width: 22rem;
+  max-width: 32rem;
   padding-top: 1rem;
   margin-top: 0.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nosotros-copy p {
+  font-family: "Roboto", system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1rem;
 }
 
 .nosotros-mystique {

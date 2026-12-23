@@ -108,6 +108,25 @@
   @endforeach
 </header>
 
+<section class="pay-strip" aria-label="Medios de pago">
+  <div class="container">
+    <div class="pay-strip__grid">
+      <div class="pay-strip__item">
+        <p class="pay-strip__kicker">3 cuotas sin interés</p>
+        <p class="pay-strip__text">Con cualquier tarjeta, en pesos.</p>
+      </div>
+      <div class="pay-strip__item">
+        <p class="pay-strip__kicker">Mercado Pago</p>
+        <p class="pay-strip__text">Pagás online con cualquier tarjeta.</p>
+      </div>
+      <div class="pay-strip__item">
+        <p class="pay-strip__kicker">Transferencia bancaria</p>
+        <p class="pay-strip__text">La coordinamos por WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="destacados" class="section-destacados pt-4 pb-5">
   <div class="container">
     <h2 class="section-title text-center mb-2">Destacados</h2>
@@ -150,7 +169,7 @@
     <div class="howto-header"><h2 class="howto-title">Cómo funciona</h2></div>
     <div class="howto-grid">
       <div class="howto-step"><span class="step-number">01</span><h3 class="step-title">Elegís la remera</h3><p class="step-caption">No cualquiera. La que te encuentra.</p></div>
-      <div class="howto-step"><span class="step-number">02</span><h3 class="step-title">La sumás al carrito</h3><p class="step-caption">Abonás por Mercado Pago.</p></div>
+      <div class="howto-step"><span class="step-number">02</span><h3 class="step-title">La sumás al carrito</h3><p class="step-caption">Abonás en 3 cuotas sin interés por Mercado Pago, o por transferencia bancaria.</p></div>
       <div class="howto-step"><span class="step-number">03</span><h3 class="step-title">Nos WhatsAppeamos</h3><p class="step-caption">Confirmamos los detalles de tu pedido.</p></div>
       <div class="howto-step"><span class="step-number">04</span><h3 class="step-title">Llega tu Fujeira</h3><p class="step-caption">Recibís tu pedido con el sello Retro Series.</p></div>
     </div>

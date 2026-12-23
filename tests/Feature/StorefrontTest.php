@@ -139,6 +139,11 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertSee('Elegís la remera')
             ->assertDontSee('Elegís la camiseta')
+            ->assertSee('3 cuotas sin interés')
+            ->assertSee('Mercado Pago')
+            ->assertSee('Transferencia bancaria')
+            ->assertSee('La coordinamos por WhatsApp.')
+            ->assertSee('Abonás en 3 cuotas sin interés por Mercado Pago, o por transferencia bancaria.')
             ->assertSee('$40.000')
             ->assertSee('$30.000')
             ->assertSee('25% OFF')
@@ -148,7 +153,10 @@ class StorefrontTest extends TestCase
 
         $this->get('/nosotros')
             ->assertOk()
+            ->assertSee('Diseños que nacen de nosotros.')
             ->assertSee('«FUJEIRA. Como lo dijo el Diego. Si así lo dijo, así queda.»')
+            ->assertSee('nosotros-hero__lead', false)
+            ->assertSee('nosotros-copy', false)
             ->assertSee('Fujeira nació entre partidos viejos, charlas de sobremesa y ganas de ponerse algo que diga de qué cuadro sos sin caer en la camiseta de siempre.')
             ->assertSee('En Retro Series agarramos un apodo, una fecha y la mística de cada tribuna para ilustrarlos desde cero en serigrafía vintage sobre remeras oversize 100% algodón.');
 
