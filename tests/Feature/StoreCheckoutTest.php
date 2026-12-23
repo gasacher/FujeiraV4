@@ -27,7 +27,7 @@ class StoreCheckoutTest extends TestCase
             ->assertSee('Carrito')
             ->assertSee('(0)')
             ->assertDontSee('25%')
-            ->assertSee('css/main.css?v=tienda4', false)
+            ->assertSee('css/main.css?v=tienda5', false)
             ->assertDontSee('Rebajado')
             ->assertSee('rel="preconnect"', false);
     }

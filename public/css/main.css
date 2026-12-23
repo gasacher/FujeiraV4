@@ -3369,10 +3369,14 @@ img {
   color: var(--text);
 }
 
-.product-page,
+.product-page {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
 .contact-page .section-contact,
 .faqs-page .section-faqs {
-  padding-top: 48px;
+  padding-top: 56px;
 }
 
 .catalog-page .section-title,
@@ -3511,7 +3515,6 @@ img {
   .hero__media-stack {
     width: min(100%, 360px);
     margin: 0 auto;
-    order: -1;
   }
 
   .hero__slides {
@@ -3646,9 +3649,25 @@ img {
 }
 
 .product-page .product-main-img {
+  width: 100%;
+  height: auto;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   background: #1B1E22;
+}
+
+.catalog-page .js-product-col,
+.catalog-product-card,
+.card__info,
+.card__title,
+.catalog-product-name {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.card__title,
+.catalog-product-name {
+  overflow-wrap: anywhere;
 }
 
 .product-page .product-title {

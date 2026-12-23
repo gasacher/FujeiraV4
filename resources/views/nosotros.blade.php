@@ -16,7 +16,7 @@
         <p class="nosotros-hero__tagline text-center mb-0 mx-auto">El apodo. La fecha. La mística que nunca se estampó.</p>
       </div>
     </header>
-    <div class="row g-4 mt-4 align-items-center">
+    <div class="row g-4 mt-4 align-items-start">
       <div class="col-md-6">
         <figure class="nosotros-figure">
           <img src="{{ \App\Support\Site::image('assets/img/retroseries_serie01.png') }}" alt="Fujeira Retro Series" class="img-fluid" width="900" height="1200" loading="lazy" decoding="async">

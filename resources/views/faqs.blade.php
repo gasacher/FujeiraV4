@@ -33,7 +33,7 @@
     </header>
     <div class="accordion" id="faqList">
       @foreach ($faqs as $index => $faq)
-        <div class="accordion-item {{ $index > 0 ? 'mt-3' : '' }}">
+        <div class="accordion-item">
           <h2 class="accordion-header">
             <button class="accordion-button {{ $index > 0 ? 'collapsed' : '' }}" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ $index + 1 }}">{{ $faq['q'] }}</button>
           </h2>
