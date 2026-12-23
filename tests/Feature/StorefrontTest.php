@@ -29,7 +29,8 @@ class StorefrontTest extends TestCase
             ->assertSee('https://fujeiraretrostore.com/producto/DEC-CUA-16', false)
             ->assertSee('https://fujeiraretrostore.com/catalogo', false)
             ->assertDontSee('github.io', false)
-            ->assertDontSee('.html', false);
+            ->assertDontSee('.html', false)
+            ->assertDontSee('FU-PREV-SP1', false);
     }
 
     public function test_product_page_restores_the_shop_details(): void
@@ -48,7 +49,11 @@ class StorefrontTest extends TestCase
             ->assertSee('https://fujeiraretrostore.com/', false)
             ->assertSee('"priceCurrency":"ARS"', false)
             ->assertSee('BreadcrumbList', false)
-            ->assertSee('InStock', false);
+            ->assertSee('InStock', false)
+            ->assertSee('$30.000')
+            ->assertDontSee('$40.000');
+
+        $this->get('/producto/FU-PREV-SP1')->assertNotFound();
 
         $this->get('/producto/DEC-CUA-16')
             ->assertOk()

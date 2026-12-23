@@ -23,7 +23,10 @@ class StoreCheckoutTest extends TestCase
             ->assertSee('data-hero-series', false)
             ->assertSee('id="retro-series"', false)
             ->assertSee('Nº01')
-            ->assertSee('$40.000')
+            ->assertSee('$30.000')
+            ->assertDontSee('$40.000')
+            ->assertDontSee('Sin permiso')
+            ->assertDontSee('FU-PREV-SP1')
             ->assertSee('Carrito')
             ->assertSee('(0)')
             ->assertDontSee('25%')
@@ -38,7 +41,9 @@ class StoreCheckoutTest extends TestCase
             ->assertOk()
             ->assertSee('catalog-page', false)
             ->assertSee('Los diablos rojos')
-            ->assertDontSee('Román');
+            ->assertDontSee('Román')
+            ->assertDontSee('Sin permiso')
+            ->assertSee('$30.000');
     }
 
     public function test_out_of_stock_size_cannot_be_added(): void
@@ -81,7 +86,7 @@ class StoreCheckoutTest extends TestCase
 
         $order = Order::first();
         $this->assertNotNull($order);
-        $this->assertSame(80000, $order->total);
+        $this->assertSame(60000, $order->total);
         $this->assertSame('pref-1', $order->mp_preference_id);
         $this->assertSame('pendiente_pago', $order->estado);
 
@@ -89,7 +94,7 @@ class StoreCheckoutTest extends TestCase
             $item = $request->data()['items'][0];
 
             return $request->hasHeader('Authorization', 'Bearer TEST-placeholder-token')
-                && (float) $item['unit_price'] === 40000.0
+                && (float) $item['unit_price'] === 30000.0
                 && $item['quantity'] === 2
                 && $item['currency_id'] === 'ARS';
         });
