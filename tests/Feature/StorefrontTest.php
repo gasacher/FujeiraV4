@@ -36,11 +36,21 @@ class StorefrontTest extends TestCase
     {
         $this->get('/producto/FU-01')
             ->assertOk()
-            ->assertSee('Diseños que nacen de nosotros.')
+            ->assertSee('El Rey de Copas en clave vintage.')
             ->assertSee('100% algodón')
             ->assertSee('Guía de talles')
-            ->assertSee('48 cm ancho × 70 cm largo')
-            ->assertSee('¿No ves tu talle disponible?')
+            ->assertSee('Calce oversize · Disponible en talles L y XL')
+            ->assertSee('54 cm ancho × 76 cm largo')
+            ->assertSee('56 cm ancho × 79 cm largo')
+            ->assertDontSee('Calce clásico')
+            ->assertDontSee('S — sin stock')
+            ->assertDontSee('48 cm ancho × 70 cm largo')
+            ->assertSee('¿Tenés una duda con el talle?')
+            ->assertSee('$40.000')
+            ->assertSee('$30.000')
+            ->assertSee('25% OFF')
+            ->assertSee('3 cuotas sin interés de $10.000')
+            ->assertSee('transferencia bancaria')
             ->assertSee('También te puede interesar')
             ->assertSee('mainProductImg', false)
             ->assertSee('data-full', false)
@@ -82,7 +92,9 @@ class StorefrontTest extends TestCase
         $this->get('/faqs')
             ->assertOk()
             ->assertSee('FAQPage', false)
-            ->assertSee('¿Qué voy a encontrar en FUJEIRA?');
+            ->assertSee('¿Qué voy a encontrar en FUJEIRA?')
+            ->assertSee('¿Puedo cambiar una remera?')
+            ->assertDontSee('camiseta');
     }
 
     public function test_cart_keeps_a_way_back_and_checkout_shows_the_variant(): void
@@ -106,7 +118,8 @@ class StorefrontTest extends TestCase
         $this->get('/checkout')
             ->assertOk()
             ->assertSee('Talle L')
-            ->assertSee('El envío se confirma por WhatsApp después del pago');
+            ->assertSee('El envío se coordina por WhatsApp después del pago')
+            ->assertDontSee('El precio lo define el catálogo del servidor');
     }
 
     public function test_checkout_summary_shows_the_frame(): void
@@ -118,5 +131,34 @@ class StorefrontTest extends TestCase
         ]);
 
         $this->get('/checkout')->assertOk()->assertSee('Marco Negro');
+    }
+
+    public function test_home_nosotros_and_catalog_show_promo_copy_and_current_instagram(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Elegís la remera')
+            ->assertDontSee('Elegís la camiseta')
+            ->assertSee('$40.000')
+            ->assertSee('$30.000')
+            ->assertSee('25% OFF')
+            ->assertSee('Rebajado')
+            ->assertSee('El Fortín Retro Series en un bar de Vélez')
+            ->assertSee('remera Cuervos en la calle');
+
+        $this->get('/nosotros')
+            ->assertOk()
+            ->assertSee('«FUJEIRA. Como lo dijo el Diego. Si así lo dijo, así queda.»')
+            ->assertSee('Fujeira nació entre partidos viejos, charlas de sobremesa y ganas de ponerse algo que diga de qué cuadro sos sin caer en la camiseta de siempre.')
+            ->assertSee('En Retro Series agarramos un apodo, una fecha y la mística de cada tribuna para ilustrarlos desde cero en serigrafía vintage sobre remeras oversize 100% algodón.');
+
+        $this->get('/producto/FU-PREV-02')->assertOk()->assertSee('La mitad más uno, versión tribuna retro.');
+        $this->get('/producto/FU-PREV-03')->assertOk()->assertSee('El Ciclón de Boedo con estética de póster clásico.');
+        $this->get('/producto/FU-PREV-04')->assertOk()->assertSee('Orgullo de Liniers en edición limitada.');
+        $this->get('/producto/DEC-CUA-01')
+            ->assertOk()
+            ->assertSee('$40.000')
+            ->assertSee('$30.000')
+            ->assertSee('25% OFF');
     }
 }

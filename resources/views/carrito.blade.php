@@ -36,7 +36,8 @@
         </div>
       @endforeach
       <p class="fs-4 text-end">Total: ${{ number_format($total, 0, ',', '.') }}</p>
-      <p class="text-end small mb-3">El envío se confirma por WhatsApp después del pago.</p>
+      <p class="text-end small mb-1">3 cuotas sin interés de {{ \App\Catalog\Product::formatearPesos((int) round($total / 3)) }} con cualquier tarjeta vía Mercado Pago.</p>
+      <p class="text-end small mb-3">También aceptamos transferencia bancaria. El envío se coordina por WhatsApp después del pago.</p>
       <div class="d-flex justify-content-end flex-wrap gap-3">
         <a class="cta-fujeira-outline" href="{{ route('catalogo') }}">Seguir comprando</a>
         <a class="cta-fujeira" href="{{ route('checkout.show') }}">Pagar con Mercado Pago</a>

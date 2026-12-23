@@ -1,7 +1,7 @@
 @extends('layouts.store')
 
 @section('title', $producto->nombreVisible().' | FUJEIRA')
-@section('description', $producto->nombreVisible().'. '.$producto->descripcionPublica().' $'.number_format($producto->precio, 0, ',', '.').' ARS.')
+@section('description', $producto->nombreVisible().'. '.$producto->descripcionPublica().' '.$producto->precioFormateado().' ARS.')
 @section('canonical', \App\Support\Site::url('/producto/'.$producto->codigo))
 @section('og-type', 'product')
 @section('og-image', $producto->fotoAbsoluta())
@@ -54,6 +54,8 @@
           <div class="product-gallery__hero">
             @if ($producto->preventa)
               <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
+            @elseif ($producto->tieneRebaja())
+              <span class="catalog-card__badge catalog-card__badge--rebaja">Rebajado</span>
             @endif
             <img id="mainProductImg" src="{{ $producto->fotoPublica() }}" alt="{{ $producto->nombreVisible() }}" class="product-main-img" width="800" height="1000" fetchpriority="high" decoding="async">
           </div>
@@ -71,7 +73,8 @@
       <div class="col-md-6 text-light">
         <p class="catalog-product-category">{{ $producto->categoria }}</p>
         <h1 class="product-title">{{ $producto->nombreVisible() }}</h1>
-        <p class="price-text">${{ number_format($producto->precio, 0, ',', '.') }}</p>
+        @include('partials.price', ['producto' => $producto, 'priceClass' => 'price-text', 'showCuotas' => true])
+        <p class="product-pay-note small">Con cualquier tarjeta vía Mercado Pago. También aceptamos transferencia bancaria: la coordinamos por WhatsApp.</p>
         <p class="product-code">Código {{ $producto->codigo }}</p>
 
         @if ($producto->descripcionEsIdentidadRetro())
@@ -103,20 +106,22 @@
           <div class="mt-3">
             <p class="fw-bold mb-1">Guía de talles</p>
             <ul class="small ps-3 mb-2">
-              <li>S: 48 cm ancho × 70 cm largo</li>
-              <li>M: 50 cm ancho × 73 cm largo</li>
-              <li>L: 54 cm ancho × 76 cm largo</li>
-              <li>XL: 56 cm ancho × 79 cm largo</li>
-              <li>XXL: 58 cm ancho × 82 cm largo</li>
+              @foreach ($producto->guiaDeTalles() as $talle => $medida)
+                <li>{{ $talle }}: {{ $medida }}</li>
+              @endforeach
             </ul>
-            <p class="small mb-0">Calce clásico. Tomá una remera que te quede bien y comparala con estas medidas.</p>
+            @if ($producto->esOversize())
+              <p class="small mb-0">Calce oversize · Disponible en talles L y XL. Tomá una remera que te quede bien y comparala con estas medidas.</p>
+            @else
+              <p class="small mb-0">Calce clásico. Tomá una remera que te quede bien y comparala con estas medidas.</p>
+            @endif
           </div>
         @endif
 
         @if ($producto->sinStock())
           <p class="mt-4">Esta remera no tiene stock en este momento.</p>
           <p class="size-availability-note small">
-            <a href="{{ $producto->whatsappTalle() }}" target="_blank" rel="noopener noreferrer">¿No ves tu talle disponible?</a>
+            <a href="{{ $producto->whatsappTalle() }}" target="_blank" rel="noopener noreferrer">{{ $producto->esOversize() ? '¿Tenés una duda con el talle?' : '¿No ves tu talle disponible?' }}</a>
           </p>
           <a class="cta-fujeira" target="_blank" rel="noopener noreferrer" href="https://wa.me/5491130124589?text={{ rawurlencode('Hola FUJEIRA! Me interesa '.$producto->nombre.' y vi que está sin stock.') }}">Avisame cuando vuelva</a>
         @else
@@ -127,13 +132,13 @@
               <label class="form-label" for="talle">Talle</label>
               <select class="form-select mb-2" id="talle" name="talle" required>
                 <option value="">Elegí un talle</option>
-                @foreach ($producto->talles as $talle)
+                @foreach ($producto->tallesParaMostrar() as $talle)
                   @php $stock = $producto->stockDe($talle); @endphp
                   <option value="{{ $talle }}" @disabled($stock < 1)>{{ $talle }}{{ $stock < 1 ? ' — sin stock' : '' }}</option>
                 @endforeach
               </select>
               <p class="size-availability-note small mb-3">
-                <a href="{{ $producto->whatsappTalle() }}" target="_blank" rel="noopener noreferrer">¿No ves tu talle disponible?</a>
+                <a href="{{ $producto->whatsappTalle() }}" target="_blank" rel="noopener noreferrer">{{ $producto->esOversize() ? '¿Tenés una duda con el talle?' : '¿No ves tu talle disponible?' }}</a>
               </p>
             @elseif ($producto->marcos !== [])
               <label class="form-label" for="marco">Marco</label>

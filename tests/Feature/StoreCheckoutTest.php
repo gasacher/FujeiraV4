@@ -74,7 +74,7 @@ class StoreCheckoutTest extends TestCase
 
         $order = Order::first();
         $this->assertNotNull($order);
-        $this->assertSame(80000, $order->total);
+        $this->assertSame(60000, $order->total);
         $this->assertSame('pref-1', $order->mp_preference_id);
         $this->assertSame('pendiente_pago', $order->estado);
 
@@ -82,7 +82,7 @@ class StoreCheckoutTest extends TestCase
             $item = $request->data()['items'][0];
 
             return $request->hasHeader('Authorization', 'Bearer TEST-placeholder-token')
-                && (float) $item['unit_price'] === 40000.0
+                && (float) $item['unit_price'] === 30000.0
                 && $item['quantity'] === 2
                 && $item['currency_id'] === 'ARS';
         });

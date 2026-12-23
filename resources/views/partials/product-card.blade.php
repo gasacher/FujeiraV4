@@ -6,12 +6,14 @@
         <span class="catalog-card__badge catalog-card__badge--no-stock">Sin stock</span>
       @elseif ($producto->preventa)
         <span class="catalog-card__badge catalog-card__badge--preventa">Preventa</span>
+      @elseif ($producto->tieneRebaja())
+        <span class="catalog-card__badge catalog-card__badge--rebaja">Rebajado</span>
       @endif
     </figure>
     <div class="catalog-info">
       <p class="catalog-product-name">{{ $producto->nombreVisible() }}</p>
       <p class="catalog-product-category {{ $producto->esRemera() ? 'catalog-product-category--retro-series' : '' }}">{{ $producto->categoria }}</p>
-      <p class="catalog-product-name">${{ number_format($producto->precio, 0, ',', '.') }}</p>
+      @include('partials.price', ['producto' => $producto, 'priceClass' => 'catalog-product-name catalog-product-price', 'showCuotas' => true])
     </div>
   </a>
 </article>

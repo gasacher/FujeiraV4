@@ -1,7 +1,7 @@
 @extends('layouts.store')
 
 @section('title', 'Catálogo | FUJEIRA')
-@section('description', 'Catálogo FUJEIRA: remeras Fujeira Retro Series y cuadros de arte futbolero. Buscá por nombre, diseño o código.')
+@section('description', 'Catálogo FUJEIRA: remeras oversize Fujeira Retro Series y cuadros de arte futbolero. Buscá por nombre, diseño o código.')
 @section('canonical', \App\Support\Site::url('/catalogo'))
 @section('body-class', 'catalog-page')
 
