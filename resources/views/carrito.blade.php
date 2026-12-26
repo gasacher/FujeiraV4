@@ -38,6 +38,8 @@
         </div>
       @endforeach
       <p class="fs-4 text-end">Total: ${{ number_format($total, 0, ',', '.') }}</p>
+      <p class="text-end small mb-1">3 cuotas sin interés de {{ \App\Catalog\Product::formatearPesos((int) round($total / 3)) }} con cualquier tarjeta vía Mercado Pago.</p>
+      <p class="text-end small mb-3">También aceptamos transferencia bancaria. El envío se coordina por WhatsApp después del pago.</p>
       <p class="text-end small mb-3">Enviamos a CABA, GBA y Provincia de Buenos Aires. El envío lo paga el comprador, demora 5 a 7 días hábiles y el costo se confirma por WhatsApp antes del despacho.</p>
       <div class="d-flex justify-content-end flex-wrap gap-3">
         <a class="cta-fujeira-outline" href="{{ route('catalogo') }}">Seguir comprando</a>

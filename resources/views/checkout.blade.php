@@ -50,6 +50,7 @@
           @endforeach
         </ul>
         <p class="fs-4">Total: ${{ number_format($total, 0, ',', '.') }}</p>
+        <p class="small mb-1">3 cuotas sin interés con cualquier tarjeta vía Mercado Pago. También podés pagar por transferencia bancaria: lo coordinamos por WhatsApp.</p>
         <p class="small">Enviamos a CABA, GBA y Provincia de Buenos Aires. El envío lo paga el comprador, demora 5 a 7 días hábiles y el costo se confirma por WhatsApp antes del despacho.</p>
       </div>
     </div>

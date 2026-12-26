@@ -21,12 +21,7 @@
     <div class="catalog-info">
       <p class="catalog-product-name">{{ $producto->nombreVisible() }}</p>
       <p class="catalog-product-category {{ $producto->esRemera() ? 'catalog-product-category--retro-series' : '' }}">{{ $producto->categoria }}</p>
-      <p class="catalog-product-name">
-        @if ($producto->precioAnterior)
-          <span class="catalog-price__before">${{ number_format($producto->precioAnterior, 0, ',', '.') }}</span>
-        @endif
-        ${{ number_format($producto->precio, 0, ',', '.') }}
-      </p>
+      @include('partials.price', ['producto' => $producto, 'priceClass' => 'catalog-product-name catalog-product-price', 'showCuotas' => true])
     </div>
   </a>
 </article>
