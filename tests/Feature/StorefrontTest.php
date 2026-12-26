@@ -153,7 +153,8 @@ class StorefrontTest extends TestCase
             ->assertSee('25% OFF')
             ->assertSee('Rebajado')
             ->assertSee('El Fortín Retro Series en un bar de Vélez')
-            ->assertSee('remera Cuervos en la calle');
+            ->assertSee('remera Cuervos en la calle')
+            ->assertSee('insta-item__overlay', false);
 
         $this->get('/nosotros')
             ->assertOk()

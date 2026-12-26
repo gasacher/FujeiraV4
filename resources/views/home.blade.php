@@ -194,7 +194,8 @@
       ] as [$foto, $alt])
         <div class="insta-item">
           <a class="insta-link" href="https://instagram.com/fujeirastore" target="_blank" rel="noopener noreferrer" aria-label="{{ $alt }}">
-            <img src="{{ \App\Support\Site::image($foto) }}" alt="{{ $alt }}" width="600" height="600" loading="lazy" decoding="async">
+            <img src="{{ \App\Support\Site::image($foto) }}?v=cards3" alt="{{ $alt }}" width="800" height="800" loading="lazy" decoding="async">
+            <span class="insta-item__overlay" aria-hidden="true"><i class="bi bi-instagram"></i></span>
           </a>
         </div>
       @endforeach

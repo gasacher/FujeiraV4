@@ -895,38 +895,26 @@ body {
 
 .insta-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 0.75rem;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  gap: 1rem;
 }
 
 .insta-item img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: 0.3s;
-}
-
-.insta-item:hover img {
-  transform: scale(1.08);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center;
+  background: #0b0c0e;
+  transition: transform 0.3s ease;
 }
 
 @media (max-width: 576px) {
   .insta-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.4rem;
-  }
-}
-@media (max-width: 576px) {
-  .insta-item {
-    aspect-ratio: 1/1;
-  }
-  .insta-item img {
-    object-fit: cover;
-  }
-}
-@media (hover: hover) {
-  .insta-item:hover img {
-    transform: scale(1.08);
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.7rem;
   }
 }
 .btn-whatsapp {
@@ -2779,7 +2767,13 @@ body .text-secondary {
 
 .instagram-strip {
   background: #050608;
-  padding: 4rem 0 1rem;
+  padding: 4rem 0 2.5rem;
+}
+
+@media (max-width: 576px) {
+  .instagram-strip {
+    padding-bottom: 5.5rem;
+  }
 }
 
 .fj-pill {
@@ -2793,15 +2787,42 @@ body .text-secondary {
 
 .insta-item {
   position: relative;
-  aspect-ratio: 1 / 1;
   overflow: hidden;
-  border-radius: 0.6rem;
-  background: #111;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0b0c0e;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.insta-item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(204, 255, 0, 0.55);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
 .insta-link {
   display: block;
-  height: 100%;
+  position: relative;
+  line-height: 0;
+}
+
+.insta-item__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 6, 8, 0.42);
+  color: #CCFF00;
+  font-size: 1.6rem;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.insta-item:hover .insta-item__overlay,
+.insta-item:focus-within .insta-item__overlay {
+  opacity: 1;
 }
 
 .product-thumb-btn {
