@@ -18,7 +18,7 @@ class StoreCheckoutTest extends TestCase
             ->assertSee('Los diablos rojos')
             ->assertSee('hero-slide__mockup', false)
             ->assertSee('id="destacados"', false)
-            ->assertDontSee('Cuadros destacados')
+            ->assertSee('Cuadros destacados')
             ->assertDontSee('Novedades')
             ->assertSee('hero-nav--next', false)
             ->assertSee('instagram-strip', false)
@@ -34,6 +34,46 @@ class StoreCheckoutTest extends TestCase
             ->assertSee('catalog-page', false)
             ->assertSee('Los diablos rojos')
             ->assertDontSee('Román');
+    }
+
+    public function test_checkout_charges_the_cuadro_sale_price(): void
+    {
+        config(['services.mercadopago.access_token' => 'TEST-placeholder-token']);
+
+        Http::fake([
+            'https://api.mercadopago.com/checkout/preferences' => Http::response([
+                'id' => 'pref-cuadro',
+                'sandbox_init_point' => 'https://sandbox.mercadopago.com.ar/checkout/v1/redirect?pref_id=pref-cuadro',
+            ], 201),
+        ]);
+
+        $this->from('/producto/DEC-CUA-01')->post('/carrito', [
+            'codigo' => 'DEC-CUA-01',
+            'marco' => 'Blanco',
+            'cantidad' => 1,
+        ])->assertRedirect('/producto/DEC-CUA-01')->assertSessionHas('agregado');
+
+        $response = $this->post('/checkout', [
+            'nombre' => 'Ana',
+            'apellido' => 'Pérez',
+            'email' => 'ana@example.com',
+            'telefono' => '1112345678',
+            'direccion' => 'Calle 123, CABA',
+        ]);
+
+        $response->assertRedirect('https://sandbox.mercadopago.com.ar/checkout/v1/redirect?pref_id=pref-cuadro');
+
+        $order = Order::first();
+        $this->assertNotNull($order);
+        $this->assertSame(30000, $order->total);
+
+        Http::assertSent(function ($request) {
+            $item = $request->data()['items'][0];
+
+            return (float) $item['unit_price'] === 30000.0
+                && $item['quantity'] === 1
+                && $item['currency_id'] === 'ARS';
+        });
     }
 
     public function test_out_of_stock_size_cannot_be_added(): void

@@ -13,6 +13,10 @@ class StorefrontController extends Controller
     {
         return view('home', [
             'remeras' => $catalog->deCategoria('Fujeira Retro Series')->values(),
+            'cuadros' => $catalog->destacados()
+                ->filter(fn (Product $product) => $product->esCuadro())
+                ->take(4)
+                ->values(),
             'indice' => $catalog->all()->map(fn (Product $product) => [
                 'nombre' => $product->nombreVisible(),
                 'codigo' => $product->codigo,
@@ -24,11 +28,12 @@ class StorefrontController extends Controller
 
     public function catalogo(Request $request, Catalog $catalog): View
     {
+        $categoria = $request->string('categoria')->toString();
         $q = trim($request->string('q')->toString());
 
         return view('catalogo', [
-            'productos' => $catalog->buscar(null, $q),
-            'categoria' => '',
+            'productos' => $catalog->buscar($categoria !== '' ? $categoria : null, $q),
+            'categoria' => $categoria,
             'q' => $q,
         ]);
     }

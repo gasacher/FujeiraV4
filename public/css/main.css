@@ -1769,7 +1769,8 @@ body {
   padding: 1.4rem 1.4rem 2rem;
 }
 
-.cuadro-card .cta-fujeira-outline {
+.cuadro-card .cta-fujeira-outline,
+.cuadro-card .catalog-card-cta {
   margin-top: 1.6rem;
 }
 

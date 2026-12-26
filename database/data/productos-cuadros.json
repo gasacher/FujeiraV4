@@ -17,7 +17,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_diego02.jpg",
       "assets/catalogo/cuadros/cuadro_diego01.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-02",
@@ -37,7 +39,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_roman03.jpg",
       "assets/catalogo/cuadros/cuadro_roman04.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-03",
@@ -57,7 +61,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_bati02.jpg",
       "assets/catalogo/cuadros/cuadro_bati01.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-04",
@@ -77,7 +83,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_messi03.jpg",
       "assets/catalogo/cuadros/cuadro_messi04.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-05",
@@ -97,7 +105,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_arg02.jpg",
       "assets/catalogo/cuadros/cuadro_arg01.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-06",
@@ -117,7 +127,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_boca_lib02.jpg",
       "assets/catalogo/cuadros/cuadro_boca_lib01.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-07",
@@ -137,7 +149,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_boca_inter02.jpg",
       "assets/catalogo/cuadros/cuadro_boca_inter01.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-08",
@@ -157,7 +171,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_rojo02.jpg",
       "assets/catalogo/cuadros/cuadro_rojo01.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-09",
@@ -177,7 +193,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_diego_goldelsiglo02.jpg",
       "assets/catalogo/cuadros/cuadro_diego_goldelsiglo01.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-10",
@@ -197,7 +215,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_tevez02.jpg",
       "assets/catalogo/cuadros/cuadro_tevez01.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-11",
@@ -217,7 +237,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_cantona02.jpg",
       "assets/catalogo/cuadros/cuadro_cantona01.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-12",
@@ -237,7 +259,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_bati03.jpg",
       "assets/catalogo/cuadros/cuadro_bati04.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-13",
@@ -257,7 +281,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_zidane02.jpg",
       "assets/catalogo/cuadros/cuadro_zidane01.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-14",
@@ -277,7 +303,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_river02.jpg",
       "assets/catalogo/cuadros/cuadro_river01.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-15",
@@ -297,7 +325,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_messi02.jpg",
       "assets/catalogo/cuadros/cuadro_messi01.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-16",
@@ -317,7 +347,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_dinho02.jpg",
       "assets/catalogo/cuadros/cuadro_dinho01.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-17",
@@ -337,7 +369,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_roman01.jpg",
       "assets/catalogo/cuadros/cuadro_roman02.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-18",
@@ -357,7 +391,9 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_diego03.jpg",
       "assets/catalogo/cuadros/cuadro_diego04.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   },
   {
     "codigo": "DEC-CUA-19",
@@ -377,6 +413,8 @@
     "fotos": [
       "assets/catalogo/cuadros/cuadro_diego06.jpg",
       "assets/catalogo/cuadros/cuadro_diego05.jpg"
-    ]
+    ],
+    "precio_anterior": 40000,
+    "rebajado": true
   }
 ]

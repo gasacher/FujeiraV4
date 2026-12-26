@@ -56,6 +56,7 @@ class Catalog
 
         foreach ([
             database_path('data/productos-retroseries.json') => false,
+            database_path('data/productos-cuadros.json') => false,
         ] as $path => $marcarNovedad) {
             $decoded = json_decode((string) file_get_contents($path), true);
 
