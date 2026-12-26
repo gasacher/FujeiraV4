@@ -166,6 +166,13 @@ class StorefrontTest extends TestCase
             ->assertSee('Fujeira nació entre partidos viejos, charlas de sobremesa y ganas de ponerse algo que diga de qué cuadro sos sin caer en la camiseta de siempre.')
             ->assertSee('En Retro Series agarramos un apodo, una fecha y la mística de cada tribuna para ilustrarlos desde cero en serigrafía vintage sobre remeras oversize 100% algodón.');
 
+        foreach (['/', '/catalogo', '/nosotros', '/faqs', '/contacto', '/carrito', '/producto/FU-01'] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('promo-banner', false)
+                ->assertSee('25% OFF en toda la tienda');
+        }
+
         $this->get('/producto/FU-PREV-02')->assertOk()->assertSee('La mitad más uno, versión tribuna retro.');
         $this->get('/producto/FU-PREV-03')->assertOk()->assertSee('El Ciclón de Boedo con estética de póster clásico.');
         $this->get('/producto/FU-PREV-04')->assertOk()->assertSee('Orgullo de Liniers en edición limitada.');

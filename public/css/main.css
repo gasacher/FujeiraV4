@@ -1,12 +1,53 @@
 :root {
   --fujeira-accent: #CCFF00;
+  --promo-banner-h: 2.25rem;
 }
 
 body {
   background: radial-gradient(circle at top left, #20252b, #050608);
   color: #f8f9fa;
   font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  padding-top: 70px;
+  padding-top: calc(70px + var(--promo-banner-h));
+}
+
+.promo-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1045;
+  height: var(--promo-banner-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.75rem;
+  background: #CCFF00;
+  color: #050608;
+  font-family: "League Spartan", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  line-height: 1;
+}
+
+.promo-banner:hover,
+.promo-banner:focus-visible {
+  background: #d6ff4a;
+  color: #050608;
+}
+
+.navbar-fujeira.fixed-top {
+  top: var(--promo-banner-h);
+}
+
+@media (max-width: 576px) {
+  .promo-banner {
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+  }
 }
 
 .section-title {
@@ -21,7 +62,7 @@ body {
 }
 
 .page {
-  padding-top: 96px; /* altura real del navbar */
+  padding-top: calc(96px + var(--promo-banner-h)); /* altura real del navbar */
   background: #000;
   color: #fff;
 }
@@ -71,7 +112,7 @@ body {
 }
 
 .faqs-page .section-faqs {
-  padding-top: 120px;
+  padding-top: calc(120px + var(--promo-banner-h));
   padding-bottom: 100px;
 }
 .faqs-page .accordion,
@@ -1186,7 +1227,7 @@ body {
   background: radial-gradient(circle at top left, #20252b, #050608);
   color: #f8f9fa;
   font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  padding-top: 70px;
+  padding-top: calc(70px + var(--promo-banner-h));
 }
 
 .hero-photo .hero-overlay {
@@ -2001,7 +2042,7 @@ body {
   z-index: 2;
 }
 .contact-page .section-contact {
-  padding-top: 140px;
+  padding-top: calc(140px + var(--promo-banner-h));
   padding-bottom: 100px;
 }
 .contact-page .section-title {
@@ -2265,7 +2306,7 @@ body {
 }
 
 .product-page {
-  padding-top: 110px;
+  padding-top: calc(110px + var(--promo-banner-h));
   padding-bottom: 60px;
   color: #f8f9fa;
 }
