@@ -1,16 +1,16 @@
 @extends('layouts.store')
 
 @section('title', 'Preguntas frecuentes | FUJEIRA')
-@section('description', 'Preguntas frecuentes de FUJEIRA: qué hay en el catálogo, cómo se ve el stock, cómo es el pago con Mercado Pago y el envío, y cómo cambiar una camiseta.')
+@section('description', 'Preguntas frecuentes de FUJEIRA: remeras oversize Retro Series, talles, pago con Mercado Pago o transferencia, envío y cambios.')
 @section('canonical', \App\Support\Site::url('/faqs'))
 @section('body-class', 'faqs-page')
 
 @php
   $faqs = [
-      ['q' => '¿Qué voy a encontrar en FUJEIRA?', 'a' => 'Dos líneas: Fujeira Retro Series, remeras de diseño propio, y cuadros de arte para el espacio del hincha.'],
-      ['q' => '¿El catálogo muestra el stock?', 'a' => 'Sí. En cada remera se habilitan solo los talles con unidades. La confirmación final del pedido se coordina antes del despacho.'],
-      ['q' => '¿Cómo es la compra y el envío?', 'a' => 'Elegís el producto, lo sumás al carrito, completás tus datos y pagás con Mercado Pago. Enviamos a CABA, Gran Buenos Aires y Provincia de Buenos Aires. El envío lo paga el comprador y suele demorar entre 5 y 7 días hábiles.'],
-      ['q' => '¿Puedo cambiar una camiseta?', 'a' => 'Sí, si está en las mismas condiciones en que fue entregada. El cambio de talle o modelo se coordina por WhatsApp.'],
+      ['q' => '¿Qué voy a encontrar en FUJEIRA?', 'a' => 'Fujeira Retro Series: remeras oversize de diseño propio, con estética retro y referencias de la tribuna.'],
+      ['q' => '¿Qué talles hay en Retro Series?', 'a' => 'Las remeras Retro Series son de calce oversize y están disponibles en L y XL. Si tenés una duda con el talle, escribinos por WhatsApp.'],
+      ['q' => '¿Cómo es la compra y el envío?', 'a' => 'Elegís el producto, lo sumás al carrito y completás tus datos. Podés pagar con Mercado Pago, en 3 cuotas sin interés con cualquier tarjeta, o por transferencia bancaria coordinada por WhatsApp. Enviamos a CABA, Gran Buenos Aires y Provincia de Buenos Aires. El envío lo paga el comprador y suele demorar entre 5 y 7 días hábiles.'],
+      ['q' => '¿Puedo cambiar una remera?', 'a' => 'Sí, si está en las mismas condiciones en que fue entregada. El cambio de talle o modelo se coordina por WhatsApp.'],
   ];
   $faqLd = [
       '@context' => 'https://schema.org',

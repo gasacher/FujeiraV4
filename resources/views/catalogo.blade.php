@@ -19,19 +19,8 @@
 @section('content')
 <section class="py-5">
   <div class="container">
+    <div class="mb-4">@include('partials.catalog-search', ['categoria' => $categoria])</div>
     <h1 class="section-title text-center mb-4">Catálogo</h1>
-    <form class="catalog-search mb-4 d-flex justify-content-center" action="{{ route('catalogo') }}" method="get" role="search">
-      @if ($categoria !== '')
-        <input type="hidden" name="categoria" value="{{ $categoria }}">
-      @endif
-      <div class="search-field">
-        <label class="visually-hidden" for="searchInput">Buscar en el catálogo</label>
-        <div class="input-group">
-          <span class="input-group-text bg-dark text-light border-secondary"><i class="bi bi-search"></i></span>
-          <input type="search" id="searchInput" name="q" value="{{ $q }}" class="form-control bg-dark text-light border-secondary" placeholder="Buscar remera, cuadro, diseño..." autocomplete="off">
-        </div>
-      </div>
-    </form>
     <div class="catalog-filters d-flex flex-wrap justify-content-center gap-2 mb-4">
       <a class="btn btn-sm btn-outline-light {{ $categoria === '' ? 'active' : '' }}" href="{{ route('catalogo') }}">Todos</a>
       <a class="btn btn-sm btn-outline-light btn-filter-retro-series {{ $categoria === 'Fujeira Retro Series' ? 'active' : '' }}" href="{{ route('catalogo', ['categoria' => 'Fujeira Retro Series']) }}">Retro Series</a>

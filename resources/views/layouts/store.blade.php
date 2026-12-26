@@ -42,13 +42,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&family=League+Spartan:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&family=League+Spartan:wght@400;600;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda2">
+  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda16">
   @stack('head')
 </head>
 <body class="@yield('body-class')">
   <a class="skip-to-content" href="#contenido-principal">Saltar al contenido</a>
+
+  <a class="promo-banner" href="{{ route('catalogo') }}">Descuento del 25% en toda la web</a>
 
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-fujeira">
     <div class="container">
@@ -111,7 +113,10 @@
           </div>
         </div>
       </div>
-      <div class="footer-copy">© {{ date('Y') }} FUJEIRA Retro Store — Hecho con alma de potrero.</div>
+      <div class="footer-copy">
+        <span>© {{ date('Y') }} FUJEIRA Retro Store — Hecho con alma de potrero.</span>
+        @include('partials.hilo-mark')
+      </div>
     </div>
   </footer>
 

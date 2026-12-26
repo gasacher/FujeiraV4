@@ -32,6 +32,10 @@ return [
         'access_token' => env('MP_ACCESS_TOKEN'),
     ],
 
+    'hilo' => [
+        'url' => env('HILO_URL'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

@@ -25,10 +25,19 @@ class Catalog
         return $this->all()->filter(fn (Product $product) => $product->destacado)->values();
     }
 
+    public function novedades(): Collection
+    {
+        return $this->all()->filter(fn (Product $product) => $product->novedad)->values();
+    }
+
     public function deCategoria(?string $categoria): Collection
     {
-        if ($categoria === null || $categoria === '' || $categoria === 'todos') {
+        if ($categoria === null || $categoria === '' || strcasecmp($categoria, 'todos') === 0) {
             return $this->all();
+        }
+
+        if (strcasecmp($categoria, 'novedades') === 0) {
+            return $this->novedades();
         }
 
         return $this->all()
@@ -46,9 +55,9 @@ class Catalog
         $products = collect();
 
         foreach ([
-            database_path('data/productos-retroseries.json'),
-            database_path('data/productos-cuadros.json'),
-        ] as $path) {
+            database_path('data/productos-retroseries.json') => false,
+            database_path('data/productos-cuadros.json') => false,
+        ] as $path => $marcarNovedad) {
             $decoded = json_decode((string) file_get_contents($path), true);
 
             if (! is_array($decoded)) {
@@ -58,6 +67,10 @@ class Catalog
             foreach ($decoded as $row) {
                 if (! is_array($row) || empty($row['codigo'])) {
                     continue;
+                }
+
+                if ($marcarNovedad) {
+                    $row['novedad'] = true;
                 }
 
                 $product = Product::fromArray($row);

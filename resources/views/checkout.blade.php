@@ -1,7 +1,7 @@
 @extends('layouts.store')
 
 @section('title', 'Checkout | FUJEIRA')
-@section('description', 'Datos de envío y pago con Mercado Pago. FUJEIRA confirma el envío por WhatsApp después del pago.')
+@section('description', 'Datos de envío y pago con Mercado Pago. Envíos a CABA, GBA y Provincia de Buenos Aires.')
 @section('canonical', \App\Support\Site::url('/checkout'))
 
 @section('content')
@@ -50,7 +50,8 @@
           @endforeach
         </ul>
         <p class="fs-4">Total: ${{ number_format($total, 0, ',', '.') }}</p>
-        <p class="small">El precio lo define el catálogo del servidor. El envío se confirma por WhatsApp después del pago.</p>
+        <p class="small mb-1">3 cuotas sin interés con cualquier tarjeta vía Mercado Pago. También podés pagar por transferencia bancaria: lo coordinamos por WhatsApp.</p>
+        <p class="small">Enviamos a CABA, GBA y Provincia de Buenos Aires. El envío lo paga el comprador, demora 5 a 7 días hábiles y el costo se confirma por WhatsApp antes del despacho.</p>
       </div>
     </div>
   </div>

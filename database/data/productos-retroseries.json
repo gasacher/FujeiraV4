@@ -4,7 +4,9 @@
     "proveedor": "retro_series",
     "nombre": "Los diablos rojos",
     "categoria": "Fujeira Retro Series",
-    "precio": 40000,
+    "precio": 30000,
+    "precio_anterior": 40000,
+    "descripcion": "El Rey de Copas en clave vintage. Ilustración propia inspirada en la mística de Avellaneda y el apodo que cruzó generaciones, estampada en serigrafía sobre algodón 100% de calce oversize.",
     "destacado": true,
     "fotos": [
       "assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png",
@@ -13,15 +15,30 @@
       "assets/catalogo/retro_series/diablos_rojos/diablos_rojos05.png",
       "assets/catalogo/retro_series/diablos_rojos/diablos_rojos01.png"
     ],
-    "talles": ["S", "M", "L", "XL", "XXL"],
-    "stock": { "S": 0, "M": 0, "L": 5, "XL": 5, "XXL": 0 }
+    "talles": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock": {
+      "S": 0,
+      "M": 0,
+      "L": 5,
+      "XL": 5,
+      "XXL": 0
+    },
+    "rebajado": true
   },
   {
     "codigo": "FU-PREV-02",
     "proveedor": "retro_series",
     "nombre": "Los Xeneizes",
     "categoria": "Fujeira Retro Series",
-    "precio": 40000,
+    "precio": 30000,
+    "precio_anterior": 40000,
+    "descripcion": "La mitad más uno, versión tribuna retro. Arte original con guiños bosteros de época, pensado para llevar el barrio y la historia en la espalda sobre algodón 100% oversize.",
     "destacado": false,
     "fotos": [
       "assets/catalogo/retro_series/los xeneixes/boca01.png",
@@ -30,15 +47,30 @@
       "assets/catalogo/retro_series/los xeneixes/boca02.png",
       "assets/catalogo/retro_series/los xeneixes/boca03.png"
     ],
-    "talles": ["S", "M", "L", "XL", "XXL"],
-    "stock": { "S": 0, "M": 0, "L": 5, "XL": 5, "XXL": 0 }
+    "talles": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock": {
+      "S": 0,
+      "M": 0,
+      "L": 5,
+      "XL": 5,
+      "XXL": 0
+    },
+    "rebajado": true
   },
   {
     "codigo": "FU-PREV-03",
     "proveedor": "retro_series",
     "nombre": "Cuervos",
     "categoria": "Fujeira Retro Series",
-    "precio": 40000,
+    "precio": 30000,
+    "precio_anterior": 40000,
+    "descripcion": "El Ciclón de Boedo con estética de póster clásico. Ilustración propia en serigrafía vintage sobre remera oversize 100% algodón, hecha para los que llevan la mística azulgrana a todos lados.",
     "destacado": false,
     "fotos": [
       "assets/catalogo/retro_series/cuervos/cuervos01.png",
@@ -47,38 +79,50 @@
       "assets/catalogo/retro_series/cuervos/cuervos04.png",
       "assets/catalogo/retro_series/cuervos/cuervos05.png"
     ],
-    "talles": ["S", "M", "L", "XL", "XXL"],
-    "stock": { "S": 0, "M": 0, "L": 2, "XL": 5, "XXL": 0 }
+    "talles": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock": {
+      "S": 0,
+      "M": 0,
+      "L": 2,
+      "XL": 5,
+      "XXL": 0
+    },
+    "rebajado": true
   },
   {
     "codigo": "FU-PREV-04",
     "proveedor": "retro_series",
     "nombre": "El Fortín",
     "categoria": "Fujeira Retro Series",
-    "precio": 40000,
+    "precio": 30000,
+    "precio_anterior": 40000,
+    "descripcion": "Orgullo de Liniers en edición limitada. Diseño ilustrado desde cero con sello retro futbolero, estampado sobre algodón 100% de calce oversize.",
     "destacado": false,
     "fotos": [
       "assets/catalogo/retro_series/el_fortin/el_fortin01.png",
       "assets/catalogo/retro_series/el_fortin/el_fortin03.png",
       "assets/catalogo/retro_series/el_fortin/el_fortin02.png"
     ],
-    "talles": ["S", "M", "L", "XL", "XXL"],
-    "stock": { "S": 0, "M": 0, "L": 5, "XL": 5, "XXL": 0 }
-  },
-  {
-    "codigo": "FU-PREV-SP1",
-    "proveedor": "retro_series",
-    "nombre": "Sin permiso",
-    "categoria": "Fujeira Retro Series",
-    "precio": 40000,
-    "destacado": false,
-    "fotos": [
-      "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov1_blanca.png",
-      "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov1.png",
-      "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov2.png",
-      "assets/catalogo/retro_series/las_sin_permiso_version1/sinpermisov3.png"
+    "talles": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
     ],
-    "talles": ["S", "M", "L", "XL", "XXL"],
-    "stock": { "S": 0, "M": 0, "L": 5, "XL": 5, "XXL": 0 }
+    "stock": {
+      "S": 0,
+      "M": 0,
+      "L": 5,
+      "XL": 5,
+      "XXL": 0
+    },
+    "rebajado": true
   }
 ]

@@ -19,9 +19,11 @@ class StoreCheckoutTest extends TestCase
             ->assertSee('hero-slide__mockup', false)
             ->assertSee('id="destacados"', false)
             ->assertSee('Cuadros destacados')
+            ->assertDontSee('Novedades')
             ->assertSee('hero-nav--next', false)
             ->assertSee('instagram-strip', false)
             ->assertSee('id="searchInput"', false)
+            ->assertSee('Buscar en todo el catálogo')
             ->assertSee('rel="preconnect"', false);
     }
 
@@ -32,6 +34,46 @@ class StoreCheckoutTest extends TestCase
             ->assertSee('catalog-page', false)
             ->assertSee('Los diablos rojos')
             ->assertDontSee('Román');
+    }
+
+    public function test_checkout_charges_the_cuadro_sale_price(): void
+    {
+        config(['services.mercadopago.access_token' => 'TEST-placeholder-token']);
+
+        Http::fake([
+            'https://api.mercadopago.com/checkout/preferences' => Http::response([
+                'id' => 'pref-cuadro',
+                'sandbox_init_point' => 'https://sandbox.mercadopago.com.ar/checkout/v1/redirect?pref_id=pref-cuadro',
+            ], 201),
+        ]);
+
+        $this->from('/producto/DEC-CUA-01')->post('/carrito', [
+            'codigo' => 'DEC-CUA-01',
+            'marco' => 'Blanco',
+            'cantidad' => 1,
+        ])->assertRedirect('/producto/DEC-CUA-01')->assertSessionHas('agregado');
+
+        $response = $this->post('/checkout', [
+            'nombre' => 'Ana',
+            'apellido' => 'Pérez',
+            'email' => 'ana@example.com',
+            'telefono' => '1112345678',
+            'direccion' => 'Calle 123, CABA',
+        ]);
+
+        $response->assertRedirect('https://sandbox.mercadopago.com.ar/checkout/v1/redirect?pref_id=pref-cuadro');
+
+        $order = Order::first();
+        $this->assertNotNull($order);
+        $this->assertSame(30000, $order->total);
+
+        Http::assertSent(function ($request) {
+            $item = $request->data()['items'][0];
+
+            return (float) $item['unit_price'] === 30000.0
+                && $item['quantity'] === 1
+                && $item['currency_id'] === 'ARS';
+        });
     }
 
     public function test_out_of_stock_size_cannot_be_added(): void
@@ -74,7 +116,7 @@ class StoreCheckoutTest extends TestCase
 
         $order = Order::first();
         $this->assertNotNull($order);
-        $this->assertSame(80000, $order->total);
+        $this->assertSame(60000, $order->total);
         $this->assertSame('pref-1', $order->mp_preference_id);
         $this->assertSame('pendiente_pago', $order->estado);
 
@@ -82,7 +124,7 @@ class StoreCheckoutTest extends TestCase
             $item = $request->data()['items'][0];
 
             return $request->hasHeader('Authorization', 'Bearer TEST-placeholder-token')
-                && (float) $item['unit_price'] === 40000.0
+                && (float) $item['unit_price'] === 30000.0
                 && $item['quantity'] === 2
                 && $item['currency_id'] === 'ARS';
         });
@@ -93,8 +135,8 @@ class StoreCheckoutTest extends TestCase
         Http::fake();
 
         $this->post('/carrito', [
-            'codigo' => 'DEC-CUA-01',
-            'marco' => 'Negro',
+            'codigo' => 'FU-01',
+            'talle' => 'L',
             'cantidad' => 1,
         ]);
 

@@ -12,9 +12,9 @@ class StorefrontController extends Controller
     public function home(Catalog $catalog): View
     {
         return view('home', [
-            'remeras' => $catalog->deCategoria('Fujeira Retro Series')->take(4),
+            'remeras' => $catalog->deCategoria('Fujeira Retro Series')->values(),
             'cuadros' => $catalog->destacados()
-                ->filter(fn ($product) => $product->categoria === 'cuadros')
+                ->filter(fn (Product $product) => $product->esCuadro())
                 ->take(4)
                 ->values(),
             'indice' => $catalog->all()->map(fn (Product $product) => [

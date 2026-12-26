@@ -19,11 +19,12 @@
       'codigo' => 'FU-01',
       'tag' => 'Nueva colección',
       'title' => 'LOS<br><span>DIABLOS</span><br>ROJOS',
+      'subtitle' => 'Fujeira Retro Series',
       'desc' => 'Rey de Copas desde 1905. Edición limitada disponible.',
       'feature' => 'assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png',
       'featureAlt' => 'Remera Fujeira Retro Series Diablos Rojos',
       'left' => 'assets/catalogo/retro_series/los xeneixes/boca01.png',
-      'leftAlt' => 'Remera Fujeira Retro Series Los Xeneixes',
+      'leftAlt' => 'Remera Fujeira Retro Series Los Xeneizes',
       'right' => 'assets/catalogo/retro_series/cuervos/cuervos01.png',
       'rightAlt' => 'Remera Fujeira Retro Series Cuervos',
       'eager' => true,
@@ -33,9 +34,10 @@
       'codigo' => 'FU-PREV-02',
       'tag' => 'Retro Series',
       'title' => 'LOS<br><span>XENEIZES</span>',
+      'subtitle' => 'Fujeira Retro Series',
       'desc' => 'Azul y oro en el pecho. Diseño propio, mística de La Boca.',
       'feature' => 'assets/catalogo/retro_series/los xeneixes/boca01.png',
-      'featureAlt' => 'Remera Fujeira Retro Series Los Xeneixes',
+      'featureAlt' => 'Remera Fujeira Retro Series Los Xeneizes',
       'left' => 'assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png',
       'leftAlt' => 'Remera Fujeira Retro Series Diablos Rojos',
       'right' => 'assets/catalogo/retro_series/cuervos/cuervos01.png',
@@ -47,13 +49,14 @@
       'codigo' => 'FU-PREV-03',
       'tag' => 'Retro Series',
       'title' => '<span>CUERVOS</span>',
+      'subtitle' => 'Fujeira Retro Series',
       'desc' => 'El Ciclón de Boedo. Azulgrana y alma de tribuna.',
       'feature' => 'assets/catalogo/retro_series/cuervos/cuervos01.png',
       'featureAlt' => 'Remera Fujeira Retro Series Cuervos',
       'left' => 'assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png',
       'leftAlt' => 'Remera Fujeira Retro Series Diablos Rojos',
       'right' => 'assets/catalogo/retro_series/los xeneixes/boca01.png',
-      'rightAlt' => 'Remera Fujeira Retro Series Los Xeneixes',
+      'rightAlt' => 'Remera Fujeira Retro Series Los Xeneizes',
       'eager' => false,
     ],
   ];
@@ -96,7 +99,7 @@
         <div class="hero-slide__left">
           <span class="hero-slide__tag">{{ $slide['tag'] }}</span>
           <h2 class="hero-slide__title">{!! $slide['title'] !!}</h2>
-          <p class="hero-slide__subtitle">Fujeira Retro Series</p>
+          <p class="hero-slide__subtitle">{{ $slide['subtitle'] }}</p>
           <div class="hero-slide__divider"></div>
           <p class="hero-slide__desc">{{ $slide['desc'] }}</p>
         </div>
@@ -108,28 +111,43 @@
   @endforeach
 </header>
 
+<section class="pay-strip" aria-label="Medios de pago">
+  <div class="container">
+    <div class="pay-strip__grid">
+      <div class="pay-strip__item">
+        <p class="pay-strip__kicker">3 cuotas sin interés</p>
+        <p class="pay-strip__text">Con cualquier tarjeta.</p>
+      </div>
+      <div class="pay-strip__item">
+        <p class="pay-strip__kicker">Mercado Pago</p>
+        <p class="pay-strip__text">Pagás online con cualquier tarjeta.</p>
+      </div>
+      <div class="pay-strip__item">
+        <p class="pay-strip__kicker">Transferencia bancaria</p>
+        <p class="pay-strip__text">La coordinamos por WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="buscador" class="pt-4 pb-2">
+  <div class="container">
+    @include('partials.catalog-search', ['live' => true])
+    <script type="application/json" id="catalogIndex">{!! json_encode($indice, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+  </div>
+</section>
+
 <section id="destacados" class="section-destacados pt-4 pb-5">
   <div class="container">
-    <h2 class="section-title text-center mb-2">Destacados</h2>
-    <p class="home-kicker text-center mb-4">Fujeira Retro Series</p>
-    <form class="catalog-search mb-4 d-flex justify-content-center" action="{{ route('catalogo') }}" method="get" role="search">
-      <div class="search-field">
-        <label class="visually-hidden" for="searchInput">Buscar en la tienda</label>
-        <div class="input-group">
-          <span class="input-group-text bg-dark text-light border-secondary"><i class="bi bi-search"></i></span>
-          <input type="search" id="searchInput" name="q" class="form-control bg-dark text-light border-secondary" placeholder="Buscar remera, cuadro, diseño..." autocomplete="off">
-        </div>
-        <div id="searchLive" class="search-live" hidden></div>
-      </div>
-    </form>
-    <script type="application/json" id="catalogIndex">{!! json_encode($indice, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+    <h2 class="section-title text-center mb-2">Retro Series</h2>
+    <p class="home-kicker text-center mb-4">Remeras de diseño propio</p>
     <div class="row g-4 mb-4">
       @foreach ($remeras as $producto)
-        <div class="col-6 col-md-3">@include('partials.product-card', ['producto' => $producto, 'cardClass' => 'featured-card'])</div>
+        <div class="col-6 col-md-3">@include('partials.product-card', ['producto' => $producto, 'cardClass' => 'featured-card', 'loading' => 'eager'])</div>
       @endforeach
     </div>
     <div class="text-center mt-3">
-      <a href="{{ route('catalogo', ['categoria' => 'Fujeira Retro Series']) }}" class="cta-fujeira">Ver Retro Series</a>
+      <a href="{{ route('catalogo') }}" class="cta-fujeira">Ver catálogo</a>
     </div>
   </div>
 </section>
@@ -149,8 +167,8 @@
   <div class="container">
     <div class="howto-header"><h2 class="howto-title">Cómo funciona</h2></div>
     <div class="howto-grid">
-      <div class="howto-step"><span class="step-number">01</span><h3 class="step-title">Elegís la camiseta</h3><p class="step-caption">No cualquiera. La que te encuentra.</p></div>
-      <div class="howto-step"><span class="step-number">02</span><h3 class="step-title">La sumás al carrito</h3><p class="step-caption">Abonás por Mercado Pago.</p></div>
+      <div class="howto-step"><span class="step-number">01</span><h3 class="step-title">Elegís la remera</h3><p class="step-caption">No cualquiera. La que te encuentra.</p></div>
+      <div class="howto-step"><span class="step-number">02</span><h3 class="step-title">La sumás al carrito</h3><p class="step-caption">Abonás en 3 cuotas sin interés por Mercado Pago, o por transferencia bancaria.</p></div>
       <div class="howto-step"><span class="step-number">03</span><h3 class="step-title">Nos WhatsAppeamos</h3><p class="step-caption">Confirmamos los detalles de tu pedido.</p></div>
       <div class="howto-step"><span class="step-number">04</span><h3 class="step-title">Llega tu Fujeira</h3><p class="step-caption">Recibís tu pedido con el sello Retro Series.</p></div>
     </div>
@@ -166,16 +184,17 @@
     </div>
     <div class="insta-grid">
       @foreach ([
-        ['assets/img/ig1.png', 'Post de FUJEIRA: remera Retro Series Diablos Rojos'],
-        ['assets/img/ig2.png', 'Post de FUJEIRA: detalle de diseño Retro Series'],
-        ['assets/img/ig3.png', 'Post de FUJEIRA: comunidad de hinchas con sus remeras'],
-        ['assets/img/ig4.png', 'Post de FUJEIRA: nueva colección de cuadros'],
-        ['assets/img/ig5.png', 'Post de FUJEIRA: remera Retro Series Los Xeneizes'],
-        ['assets/img/ig6.png', 'Post de FUJEIRA: detrás de escena del proceso de diseño'],
+        ['assets/img/ig1.png', 'Post de FUJEIRA: El Fortín Retro Series en un bar de Vélez'],
+        ['assets/img/ig2.png', 'Post de FUJEIRA: remera El Fortín en la tribuna'],
+        ['assets/img/ig3.png', 'Post de FUJEIRA: ilustración El Fortín, Orgullo de Liniers'],
+        ['assets/img/ig4.png', 'Post de FUJEIRA: remera Retro Series en un bar de San Lorenzo'],
+        ['assets/img/ig5.png', 'Post de FUJEIRA: ilustración Cuervos, El Ciclón de Boedo'],
+        ['assets/img/ig6.png', 'Post de FUJEIRA: remera Cuervos en la calle'],
       ] as [$foto, $alt])
         <div class="insta-item">
           <a class="insta-link" href="https://instagram.com/fujeirastore" target="_blank" rel="noopener noreferrer" aria-label="{{ $alt }}">
-            <img src="{{ \App\Support\Site::image($foto) }}" alt="{{ $alt }}" width="600" height="600" loading="lazy" decoding="async">
+            <img src="{{ \App\Support\Site::image($foto) }}?v=cards3" alt="{{ $alt }}" width="800" height="800" loading="lazy" decoding="async">
+            <span class="insta-item__overlay" aria-hidden="true"><i class="bi bi-instagram"></i></span>
           </a>
         </div>
       @endforeach
