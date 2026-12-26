@@ -113,7 +113,7 @@
     <div class="pay-strip__grid">
       <div class="pay-strip__item">
         <p class="pay-strip__kicker">3 cuotas sin interés</p>
-        <p class="pay-strip__text">Con cualquier tarjeta, en pesos.</p>
+        <p class="pay-strip__text">Con cualquier tarjeta.</p>
       </div>
       <div class="pay-strip__item">
         <p class="pay-strip__kicker">Mercado Pago</p>

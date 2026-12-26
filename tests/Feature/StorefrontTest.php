@@ -52,6 +52,8 @@ class StorefrontTest extends TestCase
             ->assertSee('3 cuotas sin interés de $10.000')
             ->assertSee('transferencia bancaria')
             ->assertSee('También te puede interesar')
+            ->assertSee('catalog-product-card', false)
+            ->assertSee('3 cuotas sin interés de $10.000')
             ->assertSee('mainProductImg', false)
             ->assertSee('data-full', false)
             ->assertSee('property="og:image"', false)
@@ -140,6 +142,8 @@ class StorefrontTest extends TestCase
             ->assertSee('Elegís la remera')
             ->assertDontSee('Elegís la camiseta')
             ->assertSee('3 cuotas sin interés')
+            ->assertSee('Con cualquier tarjeta.')
+            ->assertDontSee('Con cualquier tarjeta, en pesos.')
             ->assertSee('Mercado Pago')
             ->assertSee('Transferencia bancaria')
             ->assertSee('La coordinamos por WhatsApp.')
@@ -157,6 +161,7 @@ class StorefrontTest extends TestCase
             ->assertSee('«FUJEIRA. Como lo dijo el Diego. Si así lo dijo, así queda.»')
             ->assertSee('nosotros-hero__lead', false)
             ->assertSee('nosotros-copy', false)
+            ->assertSee('League+Spartan', false)
             ->assertSee('Fujeira nació entre partidos viejos, charlas de sobremesa y ganas de ponerse algo que diga de qué cuadro sos sin caer en la camiseta de siempre.')
             ->assertSee('En Retro Series agarramos un apodo, una fecha y la mística de cada tribuna para ilustrarlos desde cero en serigrafía vintage sobre remeras oversize 100% algodón.');
 
