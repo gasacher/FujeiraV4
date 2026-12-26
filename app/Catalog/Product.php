@@ -227,8 +227,67 @@ class Product
 
     public function whatsappTalle(): string
     {
-        $texto = 'Hola FUJEIRA! Me interesa '.$this->nombre.' y no veo mi talle disponible. ¿Me avisan cuando vuelva?';
+        $texto = $this->esOversize()
+            ? 'Hola FUJEIRA! Me interesa '.$this->nombre.' y tengo una duda con el talle oversize. ¿Me ayudan?'
+            : 'Hola FUJEIRA! Me interesa '.$this->nombre.' y no veo mi talle disponible. ¿Me avisan cuando vuelva?';
 
         return 'https://wa.me/5491130124589?text='.rawurlencode($texto);
+    }
+
+    public function porcentajeOff(): int
+    {
+        if ($this->precioAnterior === null || $this->precioAnterior <= $this->precio) {
+            return 0;
+        }
+
+        return (int) round((1 - ($this->precio / $this->precioAnterior)) * 100);
+    }
+
+    public function cuotaSinInteres(): int
+    {
+        return (int) round($this->precio / 3);
+    }
+
+    public function textoCuotas(): string
+    {
+        return '3 cuotas sin interés de '.self::formatearPesos($this->cuotaSinInteres());
+    }
+
+    public function esOversize(): bool
+    {
+        return $this->esRemera() && strcasecmp($this->categoria, 'Fujeira Retro Series') === 0;
+    }
+
+    /** @return list<string> */
+    public function tallesParaMostrar(): array
+    {
+        if (! $this->esOversize()) {
+            return $this->talles;
+        }
+
+        return array_values(array_intersect($this->talles, ['L', 'XL']));
+    }
+
+    /** @return array<string, string> */
+    public function guiaDeTalles(): array
+    {
+        $guia = [
+            'S' => '48 cm ancho × 70 cm largo',
+            'M' => '50 cm ancho × 73 cm largo',
+            'L' => '54 cm ancho × 76 cm largo',
+            'XL' => '56 cm ancho × 79 cm largo',
+            'XXL' => '58 cm ancho × 82 cm largo',
+        ];
+
+        if (! $this->esOversize()) {
+            return $guia;
+        }
+
+        return array_intersect_key($guia, array_flip($this->tallesParaMostrar()));
+    }
+
+    public static function formatearPesos(int $monto): string
+    {
+        return '$'.number_format($monto, 0, ',', '.');
     }
 }

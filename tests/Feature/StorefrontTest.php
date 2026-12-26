@@ -37,11 +37,14 @@ class StorefrontTest extends TestCase
     {
         $this->get('/producto/FU-01')
             ->assertOk()
-            ->assertSee('Diseños que nacen de nosotros.')
+            ->assertSee('El Rey de Copas en clave vintage.')
             ->assertSee('100% algodón')
             ->assertSee('Guía de talles')
-            ->assertSee('48 cm ancho × 70 cm largo')
-            ->assertSee('¿No ves tu talle disponible?')
+            ->assertSee('54 cm ancho × 76 cm largo')
+            ->assertSee('Calce oversize · Disponible en talles L y XL')
+            ->assertSee('¿Tenés una duda con el talle?')
+            ->assertSee('3 cuotas sin interés')
+            ->assertSee('transferencia bancaria')
             ->assertSee('También te puede interesar')
             ->assertSee('catalog-product-card', false)
             ->assertDontSee('related-card', false)
@@ -102,11 +105,23 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertSee('Rebajado')
             ->assertSee('$30.000')
-            ->assertDontSee('$40.000');
+            ->assertSee('$40.000')
+            ->assertSee('25% OFF');
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('Descuento del 25% en toda la web');
+            ->assertSee('Descuento del 25% en toda la web')
+            ->assertSee('3 cuotas sin interés')
+            ->assertSee('Con cualquier tarjeta.')
+            ->assertSee('Transferencia bancaria')
+            ->assertSee('Elegís la remera')
+            ->assertSee('El Fortín Retro Series en un bar de Vélez')
+            ->assertSee('insta-item__overlay', false);
+
+        $this->get('/nosotros')
+            ->assertOk()
+            ->assertSee('Fujeira nació entre partidos viejos')
+            ->assertSee('nosotros-copy', false);
     }
 
     public function test_catalog_search_filters_on_the_server(): void
