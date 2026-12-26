@@ -1,7 +1,7 @@
 @extends('layouts.store')
 
-@section('title', 'FUJEIRA | Remeras de diseño propio Retro Series')
-@section('description', 'FUJEIRA: remeras de diseño propio de Fujeira Retro Series. Edición limitada, con envío que se confirma por WhatsApp.')
+@section('title', 'FUJEIRA | Remeras de diseño propio, cuadros y arte futbolero')
+@section('description', 'FUJEIRA: remeras de diseño propio de Fujeira Retro Series y cuadros de arte futbolero. Edición limitada, con envío que se confirma por WhatsApp.')
 @section('canonical', \App\Support\Site::url('/'))
 @section('og-image', \App\Support\Site::imageAbsolute('assets/catalogo/retro_series/diablos_rojos/diablos_rojos02.png'))
 @section('body-class', 'home-page')
@@ -63,7 +63,7 @@
 @endphp
 
 <header id="hero" class="hero-photo">
-  <h1 class="visually-hidden">FUJEIRA: remeras de diseño propio Retro Series</h1>
+  <h1 class="visually-hidden">FUJEIRA: remeras de diseño propio, cuadros y arte futbolero</h1>
   <button class="hero-nav hero-nav--prev" type="button" aria-label="Anterior">
     <i class="bi bi-chevron-left"></i>
   </button>
@@ -148,6 +148,17 @@
     </div>
     <div class="text-center mt-3">
       <a href="{{ route('catalogo') }}" class="cta-fujeira">Ver catálogo</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-featured-cuadros py-5">
+  <div class="container">
+    <h2 class="section-title text-light mb-4">Cuadros destacados</h2>
+    <div class="row g-4">
+      @foreach ($cuadros as $producto)
+        <div class="col-6 col-md-3">@include('partials.product-card', ['producto' => $producto, 'cardClass' => 'cuadro-card'])</div>
+      @endforeach
     </div>
   </div>
 </section>

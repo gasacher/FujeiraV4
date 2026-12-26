@@ -26,8 +26,8 @@ class StorefrontTest extends TestCase
             ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
             ->assertSee('https://fujeiraretrostore.com/producto/FU-01', false)
             ->assertSee('https://fujeiraretrostore.com/producto/FU-PREV-02', false)
+            ->assertSee('https://fujeiraretrostore.com/producto/DEC-CUA-01', false)
             ->assertSee('https://fujeiraretrostore.com/catalogo', false)
-            ->assertDontSee('DEC-CUA-', false)
             ->assertDontSee('FU-NOV-', false)
             ->assertDontSee('github.io', false)
             ->assertDontSee('.html', false);
@@ -60,7 +60,7 @@ class StorefrontTest extends TestCase
             ->assertSee('CABA, Gran Buenos Aires y Provincia de Buenos Aires');
     }
 
-    public function test_store_only_sells_retro_series(): void
+    public function test_store_sells_retro_series_and_cuadros(): void
     {
         $this->get('/')
             ->assertOk()
@@ -81,10 +81,10 @@ class StorefrontTest extends TestCase
             ->assertSee('diablos_rojos02', false)
             ->assertSee('Design by')
             ->assertSee('hilo')
+            ->assertSee('Cuadros destacados')
+            ->assertSee('Román')
             ->assertDontSee('Novedades')
-            ->assertDontSee('Manchester City')
-            ->assertDontSee('Cuadros destacados')
-            ->assertDontSee('Román');
+            ->assertDontSee('Manchester City');
 
         $inicio = $this->get('/')->getContent();
         $this->assertLessThan(strpos($inicio, 'id="destacados"'), strpos($inicio, 'id="buscador"'));
@@ -92,19 +92,30 @@ class StorefrontTest extends TestCase
         $this->get('/catalogo')
             ->assertOk()
             ->assertSee('Los diablos rojos')
+            ->assertSee('Román')
             ->assertSee('catalog-card-cta', false)
             ->assertSee('Comprar')
+            ->assertSee('Cuadros')
             ->assertDontSee('Manchester City')
-            ->assertDontSee('Román')
             ->assertDontSee('Novedades');
+
+        $this->get('/catalogo?categoria=cuadros')
+            ->assertOk()
+            ->assertSee('Román')
+            ->assertSee('Diego')
+            ->assertDontSee('Los diablos rojos');
+
+        $this->get('/catalogo?categoria=Fujeira%20Retro%20Series')
+            ->assertOk()
+            ->assertSee('Los diablos rojos')
+            ->assertDontSee('Román');
 
         $this->get('/catalogo?categoria=novedades')
             ->assertOk()
-            ->assertSee('Los diablos rojos')
-            ->assertDontSee('Manchester City');
+            ->assertDontSee('Manchester City')
+            ->assertDontSee('Los diablos rojos');
 
         $this->get('/producto/FU-NOV-01')->assertNotFound();
-        $this->get('/producto/DEC-CUA-01')->assertNotFound();
         $this->get('/producto/FU-PREV-SP1')->assertNotFound();
 
         $this->get('/producto/FU-01')
@@ -112,7 +123,23 @@ class StorefrontTest extends TestCase
             ->assertSee('Rebajado')
             ->assertSee('$30.000')
             ->assertSee('$40.000')
-            ->assertSee('25% OFF');
+            ->assertSee('25% OFF')
+            ->assertSee('Calce oversize · Disponible en talles L y XL');
+
+        $this->get('/producto/DEC-CUA-01')
+            ->assertOk()
+            ->assertSee('Diego')
+            ->assertSee('Rebajado')
+            ->assertSee('$30.000')
+            ->assertSee('$40.000')
+            ->assertSee('25% OFF')
+            ->assertSee('3 cuotas sin interés de $10.000')
+            ->assertSee('Medidas')
+            ->assertSee('30×40 cm')
+            ->assertSee('Elegí un marco')
+            ->assertDontSee('Calce oversize · Disponible en talles L y XL')
+            ->assertDontSee('100% algodón')
+            ->assertDontSee('Guía de talles');
 
         $this->get('/')
             ->assertOk()
@@ -140,6 +167,11 @@ class StorefrontTest extends TestCase
         $this->get('/catalogo?q=Manchester')
             ->assertOk()
             ->assertDontSee('Manchester City')
+            ->assertDontSee('Los diablos rojos');
+
+        $this->get('/catalogo?q=Román')
+            ->assertOk()
+            ->assertSee('Román')
             ->assertDontSee('Los diablos rojos');
     }
 
@@ -177,6 +209,22 @@ class StorefrontTest extends TestCase
             ->assertSee('Talle L')
             ->assertSee('CABA, GBA y Provincia de Buenos Aires')
             ->assertDontSee('El precio lo define el catálogo del servidor');
+    }
+
+    public function test_cuadro_can_be_added_to_the_cart_at_the_sale_price(): void
+    {
+        $this->from('/producto/DEC-CUA-01')->post('/carrito', [
+            'codigo' => 'DEC-CUA-01',
+            'marco' => 'Negro',
+            'cantidad' => 1,
+        ])->assertRedirect('/producto/DEC-CUA-01');
+
+        $this->get('/carrito')
+            ->assertOk()
+            ->assertSee('Diego')
+            ->assertSee('Marco: Negro')
+            ->assertSee('$30.000')
+            ->assertDontSee('$40.000');
     }
 
     public function test_expired_form_returns_to_the_product_with_a_message(): void

@@ -6,11 +6,11 @@
   @php
     $pageTitle = trim($__env->yieldContent('title'));
     if ($pageTitle === '') {
-        $pageTitle = 'FUJEIRA | Remeras de diseño propio Retro Series';
+        $pageTitle = 'FUJEIRA | Remeras de diseño propio, cuadros y arte futbolero';
     }
     $pageDescription = trim($__env->yieldContent('description'));
     if ($pageDescription === '') {
-        $pageDescription = 'FUJEIRA: remeras de diseño propio Fujeira Retro Series. Envíos en Argentina.';
+        $pageDescription = 'FUJEIRA: remeras de diseño propio, cuadros y arte futbolero. Fujeira Retro Series y envíos en Argentina.';
     }
     $canonical = trim($__env->yieldContent('canonical'));
     if ($canonical === '') {
@@ -44,7 +44,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&family=League+Spartan:wght@400;600;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda15">
+  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda16">
   @stack('head')
 </head>
 <body class="@yield('body-class')">
