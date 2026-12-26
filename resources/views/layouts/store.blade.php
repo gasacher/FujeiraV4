@@ -6,11 +6,11 @@
   @php
     $pageTitle = trim($__env->yieldContent('title'));
     if ($pageTitle === '') {
-        $pageTitle = 'FUJEIRA | Remeras de diseño propio, cuadros y arte futbolero';
+        $pageTitle = 'FUJEIRA | Remeras oversize Retro Series y cuadros';
     }
     $pageDescription = trim($__env->yieldContent('description'));
     if ($pageDescription === '') {
-        $pageDescription = 'FUJEIRA: remeras de diseño propio, cuadros y arte futbolero. Fujeira Retro Series y envíos en Argentina.';
+        $pageDescription = 'FUJEIRA: remeras oversize de diseño propio, cuadros y arte futbolero. Fujeira Retro Series y envíos en Argentina.';
     }
     $canonical = trim($__env->yieldContent('canonical'));
     if ($canonical === '') {
@@ -44,11 +44,13 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&family=League+Spartan:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda2">
+  <link rel="stylesheet" href="{{ asset('css/main.css') }}?v=tienda11">
   @stack('head')
 </head>
 <body class="@yield('body-class')">
   <a class="skip-to-content" href="#contenido-principal">Saltar al contenido</a>
+
+  <a class="promo-banner" href="{{ route('catalogo') }}">25% OFF en toda la tienda</a>
 
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-fujeira">
     <div class="container">

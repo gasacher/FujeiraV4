@@ -22,10 +22,13 @@ class Product
         public readonly ?string $descripcion = null,
         public readonly ?string $preventaDetalle = null,
         public readonly ?string $etiqueta = null,
+        public readonly ?int $precioOriginal = null,
     ) {}
 
     public static function fromArray(array $row): self
     {
+        $precioOriginal = isset($row['precio_original']) ? (int) $row['precio_original'] : null;
+
         return new self(
             codigo: (string) $row['codigo'],
             nombre: (string) $row['nombre'],
@@ -41,6 +44,7 @@ class Product
             medidas: array_values($row['medidas'] ?? []),
             descripcion: isset($row['descripcion']) ? (string) $row['descripcion'] : null,
             preventaDetalle: isset($row['preventa_detalle']) ? (string) $row['preventa_detalle'] : null,
+            precioOriginal: $precioOriginal !== null && $precioOriginal > 0 ? $precioOriginal : null,
         );
     }
 
@@ -62,6 +66,7 @@ class Product
             descripcion: $this->descripcion,
             preventaDetalle: $this->preventaDetalle,
             etiqueta: $etiqueta,
+            precioOriginal: $this->precioOriginal,
         );
     }
 
@@ -134,10 +139,6 @@ class Product
 
     public function descripcionPublica(): string
     {
-        if ($this->precio === 80000) {
-            return 'Camisetas importadas calidad G5';
-        }
-
         if ($this->descripcion) {
             return $this->descripcion;
         }
@@ -210,8 +211,87 @@ class Product
 
     public function whatsappTalle(): string
     {
-        $texto = 'Hola FUJEIRA! Me interesa '.$this->nombre.' y no veo mi talle disponible. ¿Me avisan cuando vuelva?';
+        $texto = $this->esOversize()
+            ? 'Hola FUJEIRA! Me interesa '.$this->nombre.' y tengo una duda con el talle oversize. ¿Me ayudan?'
+            : 'Hola FUJEIRA! Me interesa '.$this->nombre.' y no veo mi talle disponible. ¿Me avisan cuando vuelva?';
 
         return 'https://wa.me/5491130124589?text='.rawurlencode($texto);
+    }
+
+    public function tieneRebaja(): bool
+    {
+        return $this->precioOriginal !== null && $this->precioOriginal > $this->precio;
+    }
+
+    public function porcentajeOff(): int
+    {
+        if (! $this->tieneRebaja()) {
+            return 0;
+        }
+
+        return (int) round((1 - ($this->precio / $this->precioOriginal)) * 100);
+    }
+
+    public function precioFormateado(): string
+    {
+        return self::formatearPesos($this->precio);
+    }
+
+    public function precioOriginalFormateado(): string
+    {
+        return self::formatearPesos((int) $this->precioOriginal);
+    }
+
+    public function cuotaSinInteres(): int
+    {
+        return (int) round($this->precio / 3);
+    }
+
+    public function cuotaFormateada(): string
+    {
+        return self::formatearPesos($this->cuotaSinInteres());
+    }
+
+    public function textoCuotas(): string
+    {
+        return '3 cuotas sin interés de '.$this->cuotaFormateada();
+    }
+
+    public function esOversize(): bool
+    {
+        return $this->esRemera() && strcasecmp($this->categoria, 'Fujeira Retro Series') === 0;
+    }
+
+    /** @return list<string> */
+    public function tallesParaMostrar(): array
+    {
+        if (! $this->esOversize()) {
+            return $this->talles;
+        }
+
+        return array_values(array_intersect($this->talles, ['L', 'XL']));
+    }
+
+    /** @return array<string, string> */
+    public function guiaDeTalles(): array
+    {
+        $guia = [
+            'S' => '48 cm ancho × 70 cm largo',
+            'M' => '50 cm ancho × 73 cm largo',
+            'L' => '54 cm ancho × 76 cm largo',
+            'XL' => '56 cm ancho × 79 cm largo',
+            'XXL' => '58 cm ancho × 82 cm largo',
+        ];
+
+        if (! $this->esOversize()) {
+            return $guia;
+        }
+
+        return array_intersect_key($guia, array_flip($this->tallesParaMostrar()));
+    }
+
+    public static function formatearPesos(int $monto): string
+    {
+        return '$'.number_format($monto, 0, ',', '.');
     }
 }
