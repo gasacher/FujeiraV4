@@ -24,4 +24,5 @@
       @include('partials.price', ['producto' => $producto, 'priceClass' => 'catalog-product-name catalog-product-price', 'showCuotas' => true])
     </div>
   </a>
+  <a href="{{ route('producto.show', $producto->codigo) }}" class="cta-fujeira catalog-card-cta">Comprar</a>
 </article>
